@@ -1,0 +1,82 @@
+name: Revert Black Friday Promo & Deploy
+
+on:
+  schedule:
+    # Run on December 3 at 00:05 PST (08:05 UTC) — immediately after December 2 ends
+    - cron: '5 8 3 12 *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force revert immediately even if before December 3 PST'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: autonomous-website-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  revert-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts
+          pip install requests google-auth
+
+      - name: Revert comma referral promo from $200 to $50
+        id: revert
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            node scripts/revert_black_friday_promo.mjs --force
+          else
+            node scripts/revert_black_friday_promo.mjs
+          fi
+
+      - name: Run quality checks and production build verification
+        if: steps.revert.outputs.changed == 'true'
+        run: |
+          npm test
+          npm run i18n:check
+          npm run build
+
+      - name: Commit and push reverted promo copy
+        if: steps.revert.outputs.changed == 'true'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add components/GlobalControls.tsx components/SessionDonateModal.tsx locales/ scripts/update_locales.mjs
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "chore: revert comma referral discount from \$200 to \$50 after Black Friday"
+          git pull --rebase origin main
+          git push
+
+      - name: Deploy updated site to Cloud Run
+        if: steps.revert.outputs.changed == 'true'
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          mkdir -p ~/.config/gcp
+          echo "$GCP_SA_KEY" > ~/.config/gcp/sunnylink-wiki-key.json
+          python3 scripts/deploy.py

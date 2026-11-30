@@ -44,7 +44,7 @@ function runStep(name, cmd, args, { required = false } = {}) {
 
 function getModifiedFiles() {
     try {
-        const out = execFileSync('git', ['status', '--porcelain', 'data/', 'locales/', 'app/', 'components/'], {
+        const out = execFileSync('git', ['status', '--porcelain', 'data/', 'locales/', 'app/', 'components/', 'scripts/update_locales.mjs'], {
             cwd: ROOT,
             encoding: 'utf8',
         });
@@ -70,6 +70,15 @@ function readClaritySummary() {
 
 async function main() {
     const results = [];
+
+    // 0. Scheduled promo revert (reverts Black Friday $200 -> $50 after Dec 2, 2026 PST)
+    results.push(
+        runStep(
+            '0. Check Scheduled Promo Revert (Dec 3 PST)',
+            'node',
+            ['scripts/revert_black_friday_promo.mjs']
+        )
+    );
 
     if (!OFFLINE) {
         // 1. Upstream sunnypilot & sunnylink docs/settings

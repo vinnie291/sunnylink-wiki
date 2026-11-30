@@ -81,7 +81,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ locales/ app/ components/
+          git add data/ locales/ app/ components/ scripts/update_locales.mjs
           git diff --cached --quiet && echo "No changes to commit" && exit 0
           FIX_NOTES=$(node -e 'const fs=require("fs"); try{const d=JSON.parse(fs.readFileSync("data/clarity_insights.json","utf8")); const f=d.autoFixesApplied||[]; if(f.length){console.log("\nClarity Auto-Fixes Applied:\n"+f.map(x=>"- "+JSON.stringify(x)).join("\n"));}}catch{}')
           git commit -m "chore(autonomy): sync upstream settings, models, clarity insights, and community sentiment [skip ci]" -m "$FIX_NOTES"
