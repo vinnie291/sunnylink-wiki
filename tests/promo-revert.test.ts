@@ -8,6 +8,96 @@ import { revertBlackFridayPromo, REVERT_AT_ISO } from '../scripts/revert_black_f
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
+const PROMO_LOCALE_DATA: Record<string, { donateComma: string; shortText: string; longText: string }> = {
+    en: {
+        donateComma: 'Save $200 on a comma four',
+        shortText: 'Save $200 comma 4',
+        longText: 'Save $200 on comma four',
+    },
+    de: {
+        donateComma: 'Sparen Sie 200 $ bei einem comma 4',
+        shortText: 'Sparen Sie 200 $ comma 4',
+        longText: 'Sparen Sie 200 $ bei comma four',
+    },
+    es: {
+        donateComma: 'Ahorre $200 en un comma four',
+        shortText: 'Ahorre $200 comma 4',
+        longText: 'Ahorre $200 en comma four',
+    },
+    fr: {
+        donateComma: 'Économisez 200 $ sur un comma four',
+        shortText: 'Économisez 200 $ comma 4',
+        longText: 'Économisez 200\u00a0$ sur le comma four',
+    },
+    ko: {
+        donateComma: 'comma four 구매 시 $200 할인',
+        shortText: 'comma 4 구매 시 $200 할인',
+        longText: 'comma four에서 $200 할인',
+    },
+    zh: {
+        donateComma: '購買 comma four 立省 $200',
+        shortText: '節省 200 美元 comma 4',
+        longText: '購買 comma four 節省 200 美元',
+    },
+};
+
+function replaceInFile(filePath: string, replacements: Array<[string, string]>) {
+    let content = fs.readFileSync(filePath, 'utf8');
+    for (const [from, to] of replacements) {
+        content = content.split(from).join(to);
+    }
+    fs.writeFileSync(filePath, content, 'utf8');
+}
+
+function seedBlackFridayPromoFixture(tmpRoot: string) {
+    replaceInFile(path.join(tmpRoot, 'components', 'GlobalControls.tsx'), [
+        ['Save $50 comma 4', 'Save $200 comma 4'],
+        ['Save $50 on comma four', 'Save $200 on comma four'],
+    ]);
+    replaceInFile(path.join(tmpRoot, 'components', 'SessionDonateModal.tsx'), [
+        ['Save $50 on a comma four', 'Save $200 on a comma four'],
+    ]);
+    replaceInFile(path.join(tmpRoot, 'scripts', 'update_locales.mjs'), [
+        ['Save $50 on a comma four', 'Save $200 on a comma four'],
+        ['Sparen Sie 50 $ bei einem comma 4', 'Sparen Sie 200 $ bei einem comma 4'],
+        ['Ahorre $50 en un comma four', 'Ahorre $200 en un comma four'],
+        ['Économisez 50 $ sur un comma four', 'Économisez 200 $ sur un comma four'],
+        ['comma four 구매 시 $50 할인', 'comma four 구매 시 $200 할인'],
+        ['購買 comma four 立省 $50', '購買 comma four 立省 $200'],
+    ]);
+
+    for (const [locale, spec] of Object.entries(PROMO_LOCALE_DATA)) {
+        const localePath = path.join(tmpRoot, 'locales', `${locale}.json`);
+        const parsed = JSON.parse(fs.readFileSync(localePath, 'utf8')) as Record<string, string>;
+        const next: Record<string, string> = {};
+        let placedShort = false;
+        let placedLong = false;
+
+        for (const [key, value] of Object.entries(parsed)) {
+            if (key === 'donate.comma') {
+                next[key] = spec.donateComma;
+            } else if (key === 'content.e9110df1e9d5' || key === 'content.d39c3221b27d') {
+                if (!placedShort) {
+                    next['content.d39c3221b27d'] = spec.shortText;
+                    placedShort = true;
+                }
+            } else if (key === 'content.a22c5bee99de' || key === 'content.77492ecdbe89') {
+                if (!placedLong) {
+                    next['content.77492ecdbe89'] = spec.longText;
+                    placedLong = true;
+                }
+            } else {
+                next[key] = value;
+            }
+        }
+
+        if (!placedShort) next['content.d39c3221b27d'] = spec.shortText;
+        if (!placedLong) next['content.77492ecdbe89'] = spec.longText;
+
+        fs.writeFileSync(localePath, JSON.stringify(next, null, 2) + '\n', 'utf8');
+    }
+}
+
 function copyIntoTempRepo() {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'promo-revert-test-'));
     for (const dir of ['app', 'components', 'locales', 'data', 'scripts']) {
@@ -17,6 +107,9 @@ function copyIntoTempRepo() {
         });
     }
     fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(tmp, 'node_modules'), 'dir');
+    // Always seed the pre-revert $200 Black Friday copy into the isolated fixture
+    // so this test passes both before and after revert_black_friday_promo.mjs runs.
+    seedBlackFridayPromoFixture(tmp);
     return tmp;
 }
 
