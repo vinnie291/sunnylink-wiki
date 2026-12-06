@@ -26,6 +26,7 @@ import ConfidencePill from './ConfidencePill';
 import { getModelFleetStat } from '@/lib/fleetStats';
 import { calculateConfidenceScore, computeGlobalMean, scoreToStars } from '@/lib/ranking';
 import SimulatorCTA from './new-sim/SimulatorCTA';
+import ModelRecommendationBanner, { type BannerModelSummary } from './ModelRecommendationBanner';
 import { modelNameToSlug, findModelBySlugOrName } from '../lib/modelSlug';
 import { parseModelDate } from '../lib/modelMetadata';
 import { useViewMode } from '../hooks/useViewMode';
@@ -1198,6 +1199,27 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
 
             {/* Main Content Area */}
             <div className="flex-1 min-w-0">
+                <ModelRecommendationBanner
+                    allModels={categories[0]?.models || []}
+                    onOpenModelDetails={(summary: BannerModelSummary) => {
+                        const fullModel = categories[0]?.models.find((m) => m.name === summary.name);
+                        if (fullModel) openModelDetails(fullModel);
+                    }}
+                    onOpenVisualizer={handleOpenVisualizer}
+                    onJumpToModel={(modelName) => {
+                        const found = categories[0]?.models.find((m) => m.name === modelName);
+                        if (!found) return;
+                        setActiveCategory('all');
+                        setSearchQuery('');
+                        setActiveFilters((prev) => prev.filter((f) => f !== 'recommended'));
+                        setHighlightedModel(found.name);
+                        if (highlightTimeoutRef.current) clearTimeout(highlightTimeoutRef.current);
+                        highlightTimeoutRef.current = setTimeout(() => {
+                            setHighlightedModel(null);
+                        }, 4000);
+                        scrollToModel(found.name);
+                    }}
+                />
                 <div className="mb-4 lg:hidden">
                     <SimulatorCTA onOpen={() => handleOpenVisualizer(categories[0].models[0].name)} />
                 </div>

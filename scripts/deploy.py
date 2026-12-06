@@ -184,6 +184,7 @@ def deploy():
                     "--cpu", "1",
                     "--min-instances", "0",
                     "--max-instances", "3",
+                    "--update-secrets=TYPESAFE_API_KEY=typesafe-api-key:latest",
                 ],
             },
         ],

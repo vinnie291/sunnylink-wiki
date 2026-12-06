@@ -29,16 +29,29 @@ const CONTROLLERS: { id: ControllerView; label: string; hint: string }[] = [
     { id: 'compare', label: 'Compare all', hint: 'Plan and both execution paths together.' },
 ];
 
-// Lateral axis is exaggerated relative to forward distance so small offsets are visible.
+// Lateral axis is modestly exaggerated relative to forward distance so small lane
+// offsets and understeer remain readable while keeping vehicle proportions realistic.
 const VIEW_W = 320;
 const VIEW_H = 340;
-const PX_PER_M_X = 13;
-const PX_PER_M_Y = 4.2;
-const CAR_Y = 270;
-const AHEAD_M = 66;
+const PX_PER_M_X = 10.5;
+const PX_PER_M_Y = 5.6;
+const CAR_Y = 266;
+const AHEAD_M = 52;
 const BEHIND_M = 14;
+const DASH_PERIOD_M = 12;
+const DASH_LEN_M = 4.2;
+const POST_PERIOD_M = 18;
 
 const COLORS = { plan: '#22d3ee', planAlt: '#4ade80', high: '#f8fafc', limited: '#f59e0b' };
+
+function clamp(n: number, lo: number, hi: number): number {
+    return Math.min(hi, Math.max(lo, n));
+}
+
+function steerWheelDeg(fn: (s: number) => number, s: number): number {
+    const curvature = (fn(s + 2.5) - 2 * fn(s) + fn(s - 2.5)) / 6.25;
+    return clamp(curvature * 1100, -26, 26);
+}
 
 type ReplayTable = Record<string, Partial<Record<TrajectoryScenario, ModelV2ReplaySnapshot>>>;
 const REPLAYS = replayData as unknown as ReplayTable;
@@ -137,16 +150,6 @@ export default function ModelTrajectoryVisualizer({ modelName, votes }: { modelN
     // ── Current frame ─────────────────────────────────────────────────────
     const idx = Math.min(run.samples.length - 1, Math.max(0, Math.floor(currentTime / run.dt)));
     const cur = run.samples[idx];
-    const camX = run.roadAt(cur.s);
-    const px = (x: number) => VIEW_W / 2 + (x - camX) * PX_PER_M_X;
-    const py = (s: number) => CAR_Y - (s - cur.s) * PX_PER_M_Y;
-
-    const sampleS: number[] = [];
-    for (let u = -BEHIND_M; u <= AHEAD_M; u += 3) sampleS.push(cur.s + u);
-    const poly = (fn: (s: number) => number) => sampleS.map(s => `${px(fn(s)).toFixed(1)},${py(s).toFixed(1)}`).join(' ');
-    const offsetLine = (off: number) => poly(s => run.roadAt(s) + off);
-    const aheadS = sampleS.filter(s => s >= cur.s - 1);
-    const aheadPoly = (fn: (s: number) => number) => aheadS.map(s => `${px(fn(s)).toFixed(1)},${py(s).toFixed(1)}`).join(' ');
 
     const egoKind: ExecutionKind | 'plan' = controller === 'plan' ? 'plan'
         : controller === 'highTorque' ? 'highTorque'
@@ -154,31 +157,65 @@ export default function ModelTrajectoryVisualizer({ modelName, votes }: { modelN
     const egoX = egoKind === 'plan' ? cur.plan : cur[egoKind];
     const egoVisualX = controller === 'compare' ? cur.torqueLimited : egoX;
 
+    // Keep the road laterally steady in world space so the car visibly steers
+    // through curves instead of holding the car static while swerving the road.
+    // Only pan gently if an imported replay travels unusually far laterally.
+    const camX = Math.abs(egoVisualX) > 6.5
+        ? Math.sign(egoVisualX) * (Math.abs(egoVisualX) - 6.5)
+        : 0;
+    const px = (x: number) => VIEW_W / 2 + (x - camX) * PX_PER_M_X;
+    const py = (s: number) => CAR_Y - (s - cur.s) * PX_PER_M_Y;
+
+    const sampleS: number[] = [];
+    for (let u = -BEHIND_M; u <= AHEAD_M; u += 2) sampleS.push(cur.s + u);
+    const poly = (fn: (s: number) => number) => sampleS.map(s => `${px(fn(s)).toFixed(1)},${py(s).toFixed(1)}`).join(' ');
+    const offsetLine = (off: number) => poly(s => run.roadAt(s) + off);
+    const aheadS = sampleS.filter(s => s >= cur.s - 0.5);
+    const aheadPoly = (fn: (s: number) => number) => aheadS.map(s => `${px(fn(s)).toFixed(1)},${py(s).toFixed(1)}`).join(' ');
+
     const egoPathAt = (s: number) =>
         controller === 'plan' ? run.planAt(s)
         : controller === 'highTorque' ? run.execAt('highTorque', s)
         : run.execAt('torqueLimited', s);
 
     const visualHeadingDeg = (fn: (s: number) => number, s: number) => {
-        const dx = px(fn(s + 3)) - px(fn(s));
+        const dx = px(fn(s + 1.5)) - px(fn(s - 1.5));
         const dy = 3 * PX_PER_M_Y;
-        return Math.max(-18, Math.min(18, (Math.atan2(dx, dy) * 180) / Math.PI * 0.65));
+        return Math.max(-28, Math.min(28, (Math.atan2(dx, dy) * 180) / Math.PI));
     };
 
-    // Keep sleek automotive aspect ratio (~1:1.75) inside the laterally exaggerated 48px lane,
+    // Keep sleek automotive aspect ratio (~1:1.65) inside the 39px lane,
     // with front bumper anchored at exact longitudinal `frontY` (`CAR_Y` / `py(cur.lead)`).
-    const carW = 14.6;
-    const carH = 25.5;
-    const renderTopDownCar = (centerX: number, frontY: number, angleDeg: number, bodyFill: string, bodyStroke: string, isBraking: boolean) => {
+    const carW = 15.2;
+    const carH = 25.2;
+    const renderTopDownCar = (
+        centerX: number,
+        frontY: number,
+        angleDeg: number,
+        bodyFill: string,
+        bodyStroke: string,
+        isBraking: boolean,
+        steerDeg = 0,
+        isEgo = false,
+    ) => {
         const halfW = carW / 2;
         const midY = frontY + carH / 2;
         return (
             <g transform={`translate(${centerX.toFixed(2)} ${midY.toFixed(2)}) rotate(${angleDeg.toFixed(2)}) translate(0 ${(-carH / 2).toFixed(2)})`}>
+                {/* Headlight beam cones */}
+                <polygon
+                    points={`${(-halfW + 1.8).toFixed(1)},0.4 ${(-halfW - 6).toFixed(1)},-34 ${(halfW + 6).toFixed(1)},-34 ${(halfW - 1.8).toFixed(1)},0.4`}
+                    fill={`url(#${gradId}-${isEgo ? 'ego' : 'lead'}-headlight)`}
+                />
                 {/* Contact shadow */}
                 <ellipse cx="0" cy={carH * 0.52} rx={halfW + 1.8} ry={carH * 0.54} fill="#050b12" opacity="0.48" />
-                {/* Four wheels */}
-                <rect x={-halfW - 0.8} y={carH * 0.14} width="2.2" height={carH * 0.22} rx="0.9" fill="#0f172a" />
-                <rect x={halfW - 1.4} y={carH * 0.14} width="2.2" height={carH * 0.22} rx="0.9" fill="#0f172a" />
+                {/* Four wheels (front wheels pivot with steering angle) */}
+                <g transform={`translate(${(-halfW + 0.3).toFixed(1)} ${(carH * 0.25).toFixed(1)}) rotate(${steerDeg.toFixed(1)})`}>
+                    <rect x="-1.1" y={-carH * 0.11} width="2.2" height={carH * 0.22} rx="0.9" fill="#0f172a" />
+                </g>
+                <g transform={`translate(${(halfW - 0.3).toFixed(1)} ${(carH * 0.25).toFixed(1)}) rotate(${steerDeg.toFixed(1)})`}>
+                    <rect x="-1.1" y={-carH * 0.11} width="2.2" height={carH * 0.22} rx="0.9" fill="#0f172a" />
+                </g>
                 <rect x={-halfW - 0.8} y={carH * 0.66} width="2.2" height={carH * 0.22} rx="0.9" fill="#0f172a" />
                 <rect x={halfW - 1.4} y={carH * 0.66} width="2.2" height={carH * 0.22} rx="0.9" fill="#0f172a" />
                 {/* Sculpted body shell */}
@@ -198,6 +235,7 @@ export default function ModelTrajectoryVisualizer({ modelName, votes }: { modelN
                 <rect x={-halfW + 1.8} y="0.6" width="3.8" height="1.4" rx="0.7" fill="#fef9c3" />
                 <rect x={halfW - 5.6} y="0.6" width="3.8" height="1.4" rx="0.7" fill="#fef9c3" />
                 {/* Taillights / Brake glow */}
+                {isBraking && <ellipse cx="0" cy={carH + 0.5} rx={halfW + 1.2} ry="3.4" fill="#ef4444" opacity="0.35" />}
                 <rect x={-halfW + 1.6} y={carH - 1.7} width="4.4" height="1.5" rx="0.7" fill={isBraking ? '#ff3b3f' : '#991b1b'} />
                 <rect x={halfW - 6.0} y={carH - 1.7} width="4.4" height="1.5" rx="0.7" fill={isBraking ? '#ff3b3f' : '#991b1b'} />
                 {isBraking && <rect x="-3.4" y={carH - 3.3} width="6.8" height="1.0" rx="0.5" fill="#ff5252" />}
@@ -210,6 +248,35 @@ export default function ModelTrajectoryVisualizer({ modelName, votes }: { modelN
 
     const edge = LANE_WIDTH_M * 1.5;
     const roadPoly = `${poly(s => run.roadAt(s) - edge - 0.4)} ${[...sampleS].reverse().map(s => `${px(run.roadAt(s) + edge + 0.4).toFixed(1)},${py(s).toFixed(1)}`).join(' ')}`;
+
+    // World-anchored dashed lane dividers & roadside distance markers so speed,
+    // deceleration, and stopping are physically legible on every frame.
+    const laneDashes: { left: string; right: string }[] = [];
+    const firstDashS = Math.floor((cur.s - BEHIND_M) / DASH_PERIOD_M) * DASH_PERIOD_M;
+    for (let ds = firstDashS; ds <= cur.s + AHEAD_M; ds += DASH_PERIOD_M) {
+        const dashPts = (off: number) =>
+            [ds, ds + DASH_LEN_M * 0.5, ds + DASH_LEN_M]
+                .map(s => `${px(run.roadAt(s) + off).toFixed(1)},${py(s).toFixed(1)}`)
+                .join(' ');
+        laneDashes.push({
+            left: dashPts(-LANE_WIDTH_M / 2),
+            right: dashPts(LANE_WIDTH_M / 2),
+        });
+    }
+
+    const roadMarkers: { lx: number; rx: number; y: number }[] = [];
+    const firstPostS = Math.floor((cur.s - BEHIND_M) / POST_PERIOD_M) * POST_PERIOD_M;
+    for (let ps = firstPostS; ps <= cur.s + AHEAD_M; ps += POST_PERIOD_M) {
+        const cxRoad = run.roadAt(ps);
+        roadMarkers.push({
+            lx: px(cxRoad - edge - 1.7),
+            rx: px(cxRoad + edge + 1.7),
+            y: py(ps),
+        });
+    }
+
+    const egoSteerDeg = steerWheelDeg(egoPathAt, cur.s);
+    const leadBraking = run.scenario === 'highway' ? cur.t >= 3 && cur.t < 6.2 : false;
 
     const speedDisplay = Math.round(toDisplaySpeed(cur.v / 0.44704, unit));
     const accelPct = Math.min(1, Math.abs(cur.a) / 3);
@@ -289,13 +356,31 @@ export default function ModelTrajectoryVisualizer({ modelName, votes }: { modelN
                             <stop offset="0" stopColor={COLORS.planAlt} />
                             <stop offset="1" stopColor={COLORS.plan} />
                         </linearGradient>
+                        <linearGradient id={`${gradId}-ego-headlight`} x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0" stopColor="#bae6fd" stopOpacity="0.24" />
+                            <stop offset="1" stopColor="#bae6fd" stopOpacity="0" />
+                        </linearGradient>
+                        <linearGradient id={`${gradId}-lead-headlight`} x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0" stopColor="#e2e8f0" stopOpacity="0.16" />
+                            <stop offset="1" stopColor="#e2e8f0" stopOpacity="0" />
+                        </linearGradient>
                     </defs>
                     <rect width={VIEW_W} height={VIEW_H} fill="#0f1b1a" />
+                    {roadMarkers.map((m, i) => (
+                        <g key={i} opacity="0.5">
+                            <circle cx={m.lx.toFixed(1)} cy={m.y.toFixed(1)} r="2.2" fill="#334155" />
+                            <circle cx={m.rx.toFixed(1)} cy={m.y.toFixed(1)} r="2.2" fill="#334155" />
+                        </g>
+                    ))}
                     <polygon points={roadPoly} fill="#25303d" />
                     <polyline points={offsetLine(-edge)} fill="none" stroke="#e2e8f0" strokeOpacity=".78" strokeWidth="1.6" />
                     <polyline points={offsetLine(edge)} fill="none" stroke="#e2e8f0" strokeOpacity=".78" strokeWidth="1.6" />
-                    <polyline points={offsetLine(-LANE_WIDTH_M / 2)} fill="none" stroke="#cbd5e1" strokeOpacity=".55" strokeWidth="1.4" strokeDasharray="10 9" />
-                    <polyline points={offsetLine(LANE_WIDTH_M / 2)} fill="none" stroke="#cbd5e1" strokeOpacity=".55" strokeWidth="1.4" strokeDasharray="10 9" />
+                    {laneDashes.map((dash, i) => (
+                        <g key={i}>
+                            <polyline points={dash.left} fill="none" stroke="#cbd5e1" strokeOpacity=".65" strokeWidth="1.5" strokeLinecap="round" />
+                            <polyline points={dash.right} fill="none" stroke="#cbd5e1" strokeOpacity=".65" strokeWidth="1.5" strokeLinecap="round" />
+                        </g>
+                    ))}
 
                     {run.stopLineS !== undefined && py(run.stopLineS) > -10 && py(run.stopLineS) < VIEW_H && (
                         <g>
@@ -319,7 +404,7 @@ export default function ModelTrajectoryVisualizer({ modelName, votes }: { modelN
                         visualHeadingDeg(run.roadAt, cur.lead - 2.25),
                         '#94a3b8',
                         '#e2e8f0',
-                        false,
+                        leadBraking,
                     )}
 
                     {/* Ideal plan — green/cyan spline */}
@@ -335,10 +420,12 @@ export default function ModelTrajectoryVisualizer({ modelName, votes }: { modelN
                     {renderTopDownCar(
                         px(egoVisualX),
                         CAR_Y,
-                        visualHeadingDeg(egoPathAt, cur.s - 2.25),
+                        visualHeadingDeg(egoPathAt, cur.s),
                         '#38bdf8',
                         '#e0f2fe',
                         cur.a < -0.2 || cur.v < 0.2,
+                        egoSteerDeg,
+                        true,
                     )}
                 </svg>
                 <div className="pointer-events-none absolute left-2 top-2 rounded bg-black/50 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-slate-300">

@@ -250,7 +250,7 @@ export default function SettingsDatabase({
             {/* Main Content Area */}
             < div className="flex-1 min-w-0" >
                 {selectedVehicle && (
-                    <p role="status" className="mb-4 rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-4 py-3 text-sm text-cyan-100">
+                    <p role="status" className="mb-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm font-medium text-cyan-200">
                          <TranslatedText text={"Showing settings relevant to"} /> <TranslatedText text={selectedVehicle} /><TranslatedText text={". Hardware and software availability is confirmed by your connected sunnypilot device."} /> </p>
                 )}
                 {/* Sentinel: marks the search bar's natural position */}
