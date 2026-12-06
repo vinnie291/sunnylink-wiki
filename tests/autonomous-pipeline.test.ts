@@ -56,11 +56,59 @@ test('autonomous_sync.mjs --offline runs end-to-end and writes GITHUB_OUTPUT and
         const summary = fs.readFileSync(summaryFile, 'utf8');
         assert.match(summary, /Autonomous Website Sync Summary/);
         assert.match(summary, /Refresh Discourse Polls & Community Scores/);
+        assert.match(summary, /Enrich Model Evaluations from Discord Archives/);
         assert.match(summary, /Auto-Translate & Synchronize All Locale Catalogs/);
         assert.match(summary, /Audit Model Skill Ratings Calibration/);
     } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+});
+
+test('Discord forum sync matches sunnypilot and StarPilot threads, gates weekly cadence, and merges incrementally', async () => {
+    const { matchesModel, getThreadNameFromFilename } = await import('../scripts/analyze_discord_sentiment');
+    const { DISCORD_FORUMS, shouldRunWeeklySync, mergeThreadMessages, syncDiscordDiscussions } = await import('../scripts/sync_discord_discussions.mjs');
+    const { extractVehiclesFromDiscordMessages } = await import('../scripts/enrich_models_from_feedback');
+
+    // Both official forum channels are configured
+    assert.deepEqual(
+        DISCORD_FORUMS.map((f: { guildId: string; channelId: string }) => `${f.guildId}/${f.channelId}`),
+        ['880416502577266699/1182907121621278801', '1387432184121393333/1504464453863997562']
+    );
+
+    // Thread-to-model matching works across both sunnypilot and StarPilot export filenames
+    const spFile = 'sunnypilot - driving-model-discussion - Chronos (December 02, 2026) [General_Model Discussions] sunnypilot_model, model_drop [1578128569354162370].json';
+    const starFile = 'StarPilot - driving-models - Chronos [Small] [1578156090028335154].json';
+    assert.equal(getThreadNameFromFilename(spFile), 'Chronos');
+    assert.equal(getThreadNameFromFilename(starFile), 'Chronos');
+    assert.equal(matchesModel('Chronos', spFile), true);
+    assert.equal(matchesModel('Chronos', starFile), true);
+
+    // Weekly cadence gates repeat runs within 6.5 days unless --force is passed
+    const now = Date.UTC(2026, 11, 6, 12, 0, 0);
+    assert.equal(shouldRunWeeklySync({ lastSyncedAt: '2026-12-04T12:00:00.000Z' }, { now, weekly: true, force: false }), false);
+    assert.equal(shouldRunWeeklySync({ lastSyncedAt: '2026-11-28T12:00:00.000Z' }, { now, weekly: true, force: false }), true);
+    assert.equal(shouldRunWeeklySync({ lastSyncedAt: '2026-12-04T12:00:00.000Z' }, { now, weekly: true, force: true }), true);
+
+    // Incremental message merge deduplicates by ID and sorts chronologically
+    const merged = mergeThreadMessages(
+        [{ id: '100', content: 'first' }],
+        [{ id: '102', content: 'third' }, { id: '101', content: 'second' }, { id: '100', content: 'first' }]
+    );
+    assert.equal(merged.added, 2);
+    assert.deepEqual(merged.messages.map((m: { id: string }) => m.id), ['100', '101', '102']);
+
+    // Missing bot token skips gracefully without throwing
+    const skipRes = await syncDiscordDiscussions({ weekly: true, force: true, token: '' });
+    assert.equal(skipRes.skipped, true);
+    assert.equal(skipRes.reason, 'missing-token');
+
+    // Vehicle extraction parses author tags and ignores jokes/noise
+    const vehicles = extractVehiclesFromDiscordMessages([
+        { author: { name: "whoisdomi ('22 Ford Lightning)", isBot: false } },
+        { author: { name: "Nick ('04 Killdozer)", isBot: false } },
+        { author: { name: "Rockyn (23 Bolt | 22 Niro PHEV)", isBot: false } },
+    ]);
+    assert.deepEqual(vehicles, ['2022 Ford Lightning', '2023 Bolt', '2022 Niro PHEV']);
 });
 
 test('model scanner does not conflate distinct models sharing the same shortName and auto-ingests curated Deep RL drops', async () => {

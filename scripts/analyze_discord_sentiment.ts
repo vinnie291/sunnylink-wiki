@@ -139,25 +139,27 @@ const SPECIAL_ALIASES: Record<string, string[]> = {
     "SC Model": ["=south carolina sc", "=sc model"],
 };
 
-function normalize(s: string): string {
+export function normalize(s: string): string {
     return s.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-function getThreadNameFromFilename(filename: string): string {
+export function getThreadNameFromFilename(filename: string): string {
     // Filenames follow DiscordChatExporter / StarPilot UI export format:
-    //   sunnypilot - driving-model-discussion - Thread Name [ID].json
+    //   sunnypilot - driving-model-discussion - Thread Name (Date) [General_Model Discussions] ... [ID].json
     //   StarPilot - driving-models - Thread Name [Small] [ID].json
-    const match = filename.match(/^(?:sunnypilot - driving-model-discussion|StarPilot - driving-models) - (.*?) \[?\d+\]?\.json$/);
+    const match = filename.match(/^(?:sunnypilot - driving-model-discussion|StarPilot - driving-models) - (.*?) \[\d+\]\.json$/);
     if (match) {
         return match[1]
-            .replace(/\s*\[(?:Small|Big Model)\]\s*$/i, '')
             .replace(/\s*\[General_Model Discussions\].*$/i, '')
+            .replace(/\s*\[(?:Small|Big Model)\]\s*$/i, '')
+            .replace(/\s*\((?:BIG MODEL|Big Model)\)\s*/gi, ' ')
+            .replace(/\s*\((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4}\)\s*$/i, '')
             .trim();
     }
     return filename.replace('.json', '');
 }
 
-function matchesModel(modelName: string, filename: string): boolean {
+export function matchesModel(modelName: string, filename: string): boolean {
     const threadName = getThreadNameFromFilename(filename);
     const normThread = normalize(threadName);
     const normModel = normalize(modelName);
@@ -374,4 +376,6 @@ function main() {
     console.log(`\n🎉 Discord sentiment analysis sync completed successfully!`);
 }
 
-main();
+if (process.argv[1]?.endsWith('analyze_discord_sentiment.ts')) {
+    main();
+}

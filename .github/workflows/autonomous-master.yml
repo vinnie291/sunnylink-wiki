@@ -58,6 +58,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: |
           if [ "${{ inputs.force_sync }}" = "true" ]; then
             node scripts/autonomous_sync.mjs --force

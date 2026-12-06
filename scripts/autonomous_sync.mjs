@@ -99,6 +99,15 @@ async function main() {
             )
         );
 
+        // 2b. Weekly Discord forum pull (sunnypilot #driving-model-discussion & StarPilot #driving-models)
+        results.push(
+            runStep(
+                '2b. Sync Fresh Discord Model Discussions (Weekly)',
+                'node',
+                ['scripts/sync_discord_discussions.mjs', FORCE ? '--force' : '--weekly']
+            )
+        );
+
         // 3. Scan GitHub manifests for new models & research Discourse/Discord
         results.push(
             runStep(
@@ -118,17 +127,24 @@ async function main() {
         )
     );
 
-    // 5. Sync Discord sentiment & propagate translations across all 6 locales
+    // 5. Enrich tested vehicles, analyze Discord sentiment & propagate translations across all 6 locales
     results.push(
         runStep(
-            '5a. Analyze Discord Sentiment & Sync Locales',
+            '5a. Enrich Model Evaluations from Discord Archives',
+            'npx',
+            ['tsx', 'scripts/enrich_models_from_feedback.ts']
+        )
+    );
+    results.push(
+        runStep(
+            '5b. Analyze Discord Sentiment & Sync Locales',
             'npx',
             ['tsx', 'scripts/analyze_discord_sentiment.ts']
         )
     );
     results.push(
         runStep(
-            '5b. Auto-Translate & Synchronize All Locale Catalogs',
+            '5c. Auto-Translate & Synchronize All Locale Catalogs',
             'node',
             ['scripts/i18n/auto-translate-missing.mjs'],
             { required: true }
@@ -159,7 +175,7 @@ async function main() {
     );
 
     const modifiedFiles = getModifiedFiles();
-    const stateOnlyFiles = new Set(['data/upstream-docs-state.json', 'data/clarity_insights.json']);
+    const stateOnlyFiles = new Set(['data/upstream-docs-state.json', 'data/clarity_insights.json', 'data/discord-sync-state.json']);
     const deployableFiles = modifiedFiles.filter(f => !stateOnlyFiles.has(f));
     const changed = modifiedFiles.length > 0;
     const deployNeeded = deployableFiles.length > 0 || FORCE;
