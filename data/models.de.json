@@ -1,8 +1,8 @@
 {
   "appName": "Sunnylink Model Database",
   "version": "8.4",
-  "totalModels": 148,
-  "lastUpdated": "December 05, 2026",
+  "totalModels": 149,
+  "lastUpdated": "December 06, 2026",
   "vibeGuide": {
     "chestnut_gpu": {
       "title": "Die Chestnut GPU-Serie (große Modelle)",
@@ -306,11 +306,14 @@
             "Deep RL",
             "Experimental"
           ],
-          "consensus": "Ein eigener Maintainer-Forenbeitrag mit Umfrage ist jetzt verfügbar. Die Gesamtumfrage hat eine Bewertung mit 5 – Großartig und eine Stimme für den Standardstatus. Eine Bewertung reicht nicht für eine allgemeine Leistungsbeurteilung.",
-          "note": "Basiert auf openpilot-Commit bf3e363 (PR #38932); comma hat es am 18. September in master gemergt. In Model Manager unter „Master Models“ gelistet. Die Ankündigung (bearbeitet am 26. Oktober) nennt einen comma four oder einen comma 3X plus comma chestnut. Forenumfragen vergleichen es mit Mountain Dew Model v3, dem aktuellen Standard.",
-          "bestFor": "Community-Tests mit kompatibler Hardware und Software.",
+          "consensus": "Ein spezielles Maintainer-Forumsthema und eine Umfrage sind jetzt verfügbar (eine 5 – Großartige Bewertung und eine Stimme für die Festlegung als Standard), unterstützt durch sunnypilot Discord-Feedback, in dem es „die Ziege für seitliche“ Konfigurationen mit Winkellenkung (2024 Kia ​​EV9) genannt wird.",
+          "note": "Gebaut aus openpilot commit bf3e363 (PR #38932); Comma hat es am 18. September mit Master zusammengeführt. Im Model Manager unter „Master Models“ aufgeführt. In der Ankündigung (bearbeitet am 26. Oktober) sind ein comma four oder ein comma 3X sowie das comma „Chestnut“ aufgeführt. In Forumsumfragen wird es mit dem Mountain Dew Model v3, dem aktuellen Standard, verglichen.",
+          "bestFor": "Schräglenkende Autobahn und seitliches tägliches Fahren auf Chestnut.",
           "forumUrl": "https://community.sunnypilot.ai/t/cinque-terre-v3-model-september-17-2026/7608",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
+          "modelRef": "bf3e3631b3f91d92a1020a5e0dd4298b93ff4244",
+          "shortName": "CTV3M",
+          "minimumSelectorVersion": 21,
           "communityScore": 100,
           "totalVotes": 1,
           "sentiment": {
@@ -319,9 +322,13 @@
             "ok": 0,
             "bad": 0
           },
-          "modelRef": "bf3e3631b3f91d92a1020a5e0dd4298b93ff4244",
-          "shortName": "CTV3M",
-          "minimumSelectorVersion": 21
+          "testedOn": [
+            "2024 Kia EV9"
+          ],
+          "positives": [
+            "Hochgelobte Seitenkontrolle beim 2024 Kia ​​EV9 („immer noch die Ziege für Seitenführung“)"
+          ],
+          "negatives": []
         },
         {
           "name": "Cinque Terre Model",
@@ -375,13 +382,13 @@
             "Experimental",
             "Stop Line Tuning"
           ],
-          "communityScore": 82,
+          "communityScore": 83,
           "totalVotes": 7,
           "sentiment": {
-            "great": 71,
+            "great": 72,
             "good": 14,
             "ok": 0,
-            "bad": 15
+            "bad": 14
           },
           "consensus": "Direkter Nachfolger von BMRLNAP Model v4 (v5 wurde übersprungen). Erstes Community-Feedback berichtet, dass sich die Längsverzögerung und das Bremsverhalten an Ampeln im Vergleich zu Version 4 leicht verbessert haben, obwohl Fahrzeuge immer noch leicht über die Ziellinie kriechen können. Durch die Seitenstabilität bleibt das Fahrgefühl auf der Autobahn des V4 erhalten.",
           "note": "Großes Modell der Chestnut-Klasse, gebaut aus 9d683c0 in Kommaai/openpilot. Von sunnypilot selbst gebaut. Direkter Vergleich mit BMRLNAP v4 zur Bewertung der Stopplinienpräzision und der Verzögerungsabstimmung.",
@@ -421,8 +428,8 @@
           "sentiment": {
             "great": 38,
             "good": 13,
-            "ok": 13,
-            "bad": 36
+            "ok": 12,
+            "bad": 37
           },
           "consensus": "Große Weiterentwicklung der BMRLNAP-Serie, die die starken Lenkschwingungen bei niedriger Geschwindigkeit der Version 3 vollständig beseitigt. Hervorragend geeignet für Fahrten auf der Autobahn, beim Verfolgen des Fahrzeugs und beim Bewältigen plötzlicher Einbrüche mit ruhiger, allmählicher Verzögerung statt scharfem Bremsen. Die Tester stellen fest, dass das Kurvenhandling besser abschneidet, wenn die herkömmliche Kurvenverzögerung SCC-V deaktiviert wird. Allerdings kann es bei scharfen 90-Grad-Kurven an Kreuzungen aufgrund von Lenkmomentbegrenzungen immer noch zu Untersteuern kommen, und die Beschleunigung aus dem Stand bei grüner Ampel bleibt langsam.",
           "note": "Großes Modell der Chestnut-Klasse, gebaut aus f877d7a in Kommaai/openpilot. Hohes Engagement in Discord und Diskurs. Community-Berichte weisen auf eine erhebliche Empfindlichkeit der Fahrzeugsteuerung bei Toyotas hin (Torque v0 vs. v1).",
@@ -504,9 +511,9 @@
           "totalVotes": 8,
           "sentiment": {
             "great": 38,
-            "good": 13,
+            "good": 12,
             "ok": 25,
-            "bad": 24
+            "bad": 25
           },
           "consensus": "Er leidet stark unter Lenkschwingungen und Wippen bei niedriger Geschwindigkeit, die die Tester humorvoll mit den Schauspielern vergleichen, die in alten Filmen die Lenkung vortäuschen. Während das Fahren auf offener Autobahn und das Bremsen in Längsrichtung reibungslos verlaufen, war die Radschwingung bei niedriger Geschwindigkeit bei den Testfahrzeugen Prius, Civic, Accord und Rivian deutlich ausgeprägt, was die Tester dazu veranlasste, den Übergang zu Version 4 zu empfehlen.",
           "note": "Großes Modell der Chestnut-Klasse, gebaut aus 47377ac in Kommaai/openpilot. Schnelles Fahren auf der Autobahn ist akzeptabel, aber die Pendelbewegungen bei niedriger Geschwindigkeit machen es für den täglichen Gebrauch ungeeignet.",
@@ -544,13 +551,13 @@
             "Experimental",
             "Mixed Sentiment"
           ],
-          "communityScore": 69,
+          "communityScore": 70,
           "totalVotes": 9,
           "sentiment": {
-            "great": 44,
+            "great": 45,
             "good": 11,
             "ok": 33,
-            "bad": 12
+            "bad": 11
           },
           "consensus": "Zweite Iteration der BMRLNAP-Großmodellreihe. Spurhaltung auf der Autobahn, Einschaltreaktion und Kleeblattzentrierung bei hoher Geschwindigkeit sind bei den Kia EV6-, Elantra- und Camry-Testgeräten solide und natürlich. Beim Fahren in der Stadt zeigen sich jedoch gemischte Ergebnisse: Tester berichten von uneinheitlichen Bremswegen an Ampeln und einer Tendenz, zu dicht hinter vorausfahrenden Fahrzeugen anzuhalten.",
           "note": "Großes Modell der Chestnut-Klasse, verknüpft mit dem neuen GPU-Add-on von Comma. Getestet mit Kia EV6, 2022 Hyundai Elantra und 2023 Camry XSE.",
@@ -626,13 +633,13 @@
             "Highway",
             "Smooth"
           ],
-          "communityScore": 74,
+          "communityScore": 75,
           "totalVotes": 6,
           "sentiment": {
-            "great": 33,
+            "great": 34,
             "good": 33,
             "ok": 33,
-            "bad": 1
+            "bad": 0
           },
           "consensus": "Stärkste frühe Resonanz des großen Modelllaufs: 75 % „Gut“ oder „besser“ bei einer kleinen Umfrage mit vier Stimmen und das einzige einstimmige Längsschnittergebnis bisher – beide Wähler entschieden sich für „sanftes Beschleunigen und Bremsen“, ohne Stimmen für ruckartiges, hartes/spätes oder schlechtes Stop-and-Go. Gelobt für die stabile, nicht schwebende Spurhaltung und das Fahren ohne die langen Schwingungen, die Reisekrankheit verursachen. Ampeln und Stoppschilder sind die ständigen Schwachstellen, und die seitliche Abstimmung teilt sich gleichmäßig zwischen „sanft und gleichmäßig“ und Spuranpassung/Ping-Pong auf.",
           "note": "Modell der Chestnut-Klasse, gebunden an das neue GPU-Add-on von Comma. Die Stimmenzahlen sind immer noch gering (4 bei der Hauptumfrage, 2-3 bei den Detailumfragen), daher betrachten wir das Ergebnis als vorläufig. Ein Reporter ließ es auf einem am Armaturenbrett montierten C4 und einem C3X laufen; ein anderer testete einen 2023 Camry auf Landstraßen.",
@@ -762,7 +769,15 @@
             "Ungefähr eine Minute nach Beginn des Engagements wurde eine „Big Model Error“-Übernahme gemeldet"
           ],
           "routesDriven": 1,
-          "fleetRank": 93
+          "fleetRank": 93,
+          "communityScore": 52,
+          "totalVotes": 24,
+          "sentiment": {
+            "great": 4,
+            "good": 0,
+            "ok": 96,
+            "bad": 0
+          }
         },
         {
           "name": "Lebowski Model",
@@ -865,19 +880,31 @@
             "Big Model",
             "Chestnut",
             "Deep RL",
-            "Experimental"
+            "Experimental",
+            "Longitudinal"
           ],
-          "consensus": "Ein Big Model aus dem neuen Ordner „2026 Deep RL Models“ in Model Manager, getrennt von der in master gemergten Mountain-Dew-Reihe. Das Forenthema wurde am 26. Oktober eröffnet und hat noch keine Stimmen oder Antworten; weder der Wochen-Digest noch der Discord-Kanal haben es besprochen. Es gibt noch kein Fahrfeedback zusammenzufassen.",
-          "note": "Basiert auf openpilot-Commit e46b35b. In Model Manager unter „2026 Deep RL Models“ gelistet. Benötigt einen comma four oder einen comma 3X plus comma chestnut. Forenumfragen vergleichen es mit Mountain Dew Model v3, dem aktuellen Standard.",
-          "bestFor": "Frühe Tester, die die Deep-RL-Big-Model-Reihe gegen den MDv3-Standard ausprobieren wollen.",
+          "consensus": "Ein großes Model aus dem Ordner „2026 Deep RL Models“ im Model Manager mit 2 Discourse-Umfragestimmen (1 Ok, 1 Schlecht) und aktivem sunnypilot Discord-Feedback. Tester auf Elantra HEV- und britischen Straßen loben die Längskontrolle und das Anhalten bei roter Ampel (und bezeichnen ihn als stärker in Längsrichtung als Flip Flop und MDv3), während sie beim Accord Hybrid das Kurvenschneiden auf kurvigen Landstraßen, das Ausweichen auf der Mittelstraße und die Schwankungen bei niedriger Geschwindigkeit feststellen.",
+          "note": "Gebaut aus openpilot Commit e46b35b. Im Model Manager unter „2026 Deep RL Models“ aufgeführt. Benötigt ein comma four oder ein comma 3X sowie comma-Chestnut. In Forumsumfragen wird es mit dem Mountain Dew Model v3, dem aktuellen Standard, verglichen.",
+          "bestFor": "Experimentelle Längsschnitt- und Ampeltests auf Chestnut.",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/train-track-model-october-16-2026/7621",
           "modelRef": "e46b35b0dcce35761ba28ada1a7df6ae36589c30",
           "shortName": "TTM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/train-track-model-october-16-2026/7621",
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2023 Hyundai Elantra HEV",
+            "2025 Honda Accord Hybrid",
+            "Tesla (UK)",
+            "2022 Rivian R1T"
+          ],
+          "positives": [
+            "Beim Elantra HEV 2023 als bester Längsschnitt seiner Serie gelobt, übertrifft er Flip Flop und MDv3",
+            "Reibungsloses und zuverlässiges Anhalten an Ampeln"
+          ],
+          "negatives": [
+            "Wendet Kurven auf kurvenreichen Landstraßen und wandert in Richtung Straßenmitte",
+            "Beim 2025 Accord Hybrid wurden Lenkschwingungen bei niedriger Geschwindigkeit gemeldet; hatte Probleme in engen Kreisverkehren (Rivian R1T)"
+          ],
           "communityScore": 25,
           "totalVotes": 2,
           "sentiment": {
@@ -885,7 +912,8 @@
             "good": 0,
             "ok": 50,
             "bad": 50
-          }
+          },
+          "steeringFeel": "Balanced"
         },
         {
           "name": "Flip Flop Model",
@@ -897,13 +925,6 @@
             "Deep RL",
             "Experimental"
           ],
-          "consensus": "Ein experimentelles Deep-RL-Big-Model mit ersten Fahrberichten. Ein Tester mit einem Kia EV6 2022 bewertete es mit 3 – Ok, „ungefähr gleich“ wie Mountain Dew Model v3, und stimmte gegen eine Übernahme als Standard. Er berichtet von Ping-Pong in der Spur bei Reisegeschwindigkeiten über 120 km/h und von Zögern beim Abbiegen, das manuelles Eingreifen erforderte. Für den Alltag hält er Cinque Terre V3 weiterhin für die beste Wahl. Nur ein Tester – als frühes Signal werten.",
-          "note": "Basiert auf openpilot-Commit 35c5406. In Model Manager unter „2026 Deep RL Models“ gelistet. Benötigt einen comma four oder einen comma 3X plus comma chestnut. Forenumfragen vergleichen es mit Mountain Dew Model v3. Hauptumfrage: eine Stimme.",
-          "bestFor": "Nur für frühe Tester; noch nicht für schnelle Autobahnfahrten empfohlen.",
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
-          "modelRef": "35c5406aa5b03c51a6246a1f09ff84464b2a6b96",
-          "shortName": "FFM",
-          "minimumSelectorVersion": 21,
           "communityScore": 50,
           "totalVotes": 1,
           "sentiment": {
@@ -912,18 +933,27 @@
             "ok": 100,
             "bad": 0
           },
-          "testedOn": [
-            "2022 Kia EV6"
-          ],
-          "forumUrl": "https://community.sunnypilot.ai/t/flip-flop-model-october-23-2026/7622",
+          "consensus": "Ein experimentelles Deep RL-Großmodell mit gemischtem sunnypilot Discord- und Diskurs-Feedback. Ein Kia EV6-Tester aus dem Jahr 2022 bewertete ihn mit 3 – Ok, mit Ping-Pong-Bewegungen über 120 km/h und zögerlichen Kurvenfahrten, und sunnypilot Discord-Tester berichten von einem starken seitlichen Lenkzug unter 1–2 Meilen pro Stunde bei Stopps entlang der Kurvendrift, obwohl ein 2024 Camry",
+          "note": "Gebaut aus openpilot Commit 35c5406. Im Model Manager unter „2026 Deep RL Models“ aufgeführt. Benötigt ein comma four oder ein comma 3X sowie comma-Chestnut. In Forumsumfragen wird es mit dem Mountain Dew Model v3 verglichen.",
+          "bestFor": "Nur für Frühtester; Achten Sie bei Stopps und in Kurven genau auf Geschwindigkeiten unter 2 Meilen pro Stunde.",
           "steeringFeel": "Ping-pongs above ~120 km/h",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/flip-flop-model-october-23-2026/7622",
+          "modelRef": "35c5406aa5b03c51a6246a1f09ff84464b2a6b96",
+          "shortName": "FFM",
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "2022 Kia EV6",
+            "2024 Toyota Camry XSE V6"
+          ],
           "positives": [
-            "Vom ersten Tester als „ungefähr gleich“ wie der Standard Mountain Dew Model v3 bewertet"
+            "Von seinem ersten Discourse-Tester mit „ungefähr gleich“ wie Mountain Dew Model v3 bewertet",
+            "Beim Camry XSE V6 2024 wurde weniger Ping-Pong auf der Autobahn gemeldet"
           ],
           "negatives": [
-            "Ping-Pong in der Fahrspur bei Reisegeschwindigkeiten über 120 km/h",
-            "Zögert beim Abbiegen, erfordert manuelles Eingreifen",
-            "Erster Tester bevorzugt im Alltag weiterhin Cinque Terre V3"
+            "Ping-Pongs auf der Fahrbahn ab 120 km/h (EV6) und außermittiges Driften in Kurven",
+            "Lenkt beim Anhalten unter 1–2 Meilen pro Stunde stark zur Seite",
+            "Hält die Geschwindigkeitsbegrenzung strikt ein, selbst mit einem Offset des Geschwindigkeitsbegrenzungsassistenten von +5 % (Camry)"
           ]
         },
         {
@@ -936,18 +966,26 @@
             "Deep RL",
             "Experimental"
           ],
-          "consensus": "Light Speed ist ein experimentelles großes Deep-RL-Modell. Drei Personen bewerteten es im Forum jeweils einmal mit 3 – Ok, 2 – Schlecht und 1 – Sehr schlecht. Zwei frühe Berichte nennen schwaches Abbiegen sowie Kurven- oder Spurwechselverhalten; einer nennt schnelle Beschleunigung. Dies sind einzelne Erfahrungsberichte, keine allgemeine Leistungsbewertung.",
-          "note": "Basiert auf openpilot-Commit e4acf61 und steht unter „2026 Deep RL Models“. Laut Entwickler sind comma four oder comma 3X plus comma chestnut nötig. Selektor 21 oder neuer ist erforderlich.",
-          "bestFor": "Experimenteller Vergleich mit Mountain Dew Model v3; bei zögernder Lenkung übernehmen.",
+          "consensus": "Light Speed ​​ist ein experimentelles Deep RL-Großmodell (38/100 bei 4 Discourse-Stimmen; 110 sunnypilot Discord-Nachrichten). Autofahrer stellen eine bessere Reisegeschwindigkeit und ein besseres Bremsverhalten sowie fahrzeugabhängige Lenkprobleme fest: Hondas mit PID-Steuerung berichten von einem ausufernden Ping-Pong bei niedriger Geschwindigkeit und Radruckeln direkt an Haltestellen, und einige Autos bemerken Autobahnschwankungen, obwohl die Tesla-Steuerungen eine stabile Spurführung auf der Autobahn meldeten.",
+          "note": "Gebaut aus openpilot commit e4acf61; aufgeführt unter 2026 Deep RL-Modelle. Ersetzt durch Light Speed ​​2 (4. November 2026). Erfordert comma four oder comma 3X plus comma-Chestnut und Selektor 21+.",
+          "bestFor": "Experimenteller Vergleich; ersetzt durch Light Speed ​​2.",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/e001cd183c66e144cd09fcc11f5019cd6185f000/docs/driving_models_chestnut_v28.json",
           "modelRef": "e4acf619d4eb8b726fc405c264109310ac2951df",
           "shortName": "LSM",
           "minimumSelectorVersion": 21,
           "testedOn": [
-            "Kia EV6 (year not specified)"
+            "Kia EV6",
+            "Honda (PID steering)",
+            "Tesla"
           ],
-          "positives": [],
-          "negatives": [],
+          "positives": [
+            "Verbessertes Fahrgeschwindigkeitsgefühl und Bremsverhalten im Vergleich zu früheren Drops bei großen Modellen",
+            "Stabile Stabilität auf der Autobahn ohne Schwingungen der Tesla-Bedienelemente"
+          ],
+          "negatives": [
+            "Langsamer Ping-Pong und Radruck direkt an den Haltestellen auf einem Honda mit PID-Steuerung",
+            "Bei manchen Konfigurationen kam es zu einer Anhäufung von Schwingungen auf der Autobahn, und bei Kreisverkehren war die Wahrscheinlichkeit geringer als bei Train Track"
+          ],
           "forumUrl": "https://community.sunnypilot.ai/t/light-speed-model-october-29-2026/7645",
           "communityScore": 38,
           "totalVotes": 4,
@@ -991,30 +1029,51 @@
         {
           "name": "Light Speed 2",
           "date": "November 04, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "CHESTNUT DEFAULT",
           "tags": [
             "Big Model",
             "Chestnut",
             "Deep RL",
-            "Experimental"
+            "Longitudinal"
           ],
-          "communityScore": 92,
+          "communityScore": 91,
           "totalVotes": 8,
           "sentiment": {
             "great": 63,
-            "good": 38,
+            "good": 37,
             "ok": 0,
             "bad": 0
           },
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Chestnut täglicher eGPU-Test und experimenteller Längsschnitt",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "b92fc4828664f8767bce5e92f1630ed319cbe509",
           "shortName": "LS2",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/7722"
+          "testedOn": [
+            "2022 Kia EV6",
+            "2024 Kia EV9",
+            "2021 Tesla Model 3",
+            "2024 Ford Mustang Mach-E Rally",
+            "2022 Ford F-150 Lightning",
+            "2023 Hyundai Elantra",
+            "2024 Hyundai Ioniq 5",
+            "2023 Chevy Bolt 2LT"
+          ],
+          "positives": [
+            "Reibungslose experimentelle Längsbremsung und frühe Rotlichterkennung in Kurven (EV9, EV6)",
+            "Beseitigt Lenkwackeln bei niedriger Geschwindigkeit, die bei früheren großen Modellen auftraten",
+            "Stärkere Spurlinienfixierung und Stabilität als Light Speed ​​v1 und Fairy Tale v1 (F-150 Lightning, Modell 3)",
+            "Navigiert im Experimentalmodus sauber um abbiegende Fahrzeuge und Verkehr"
+          ],
+          "negatives": [
+            "Bei einigen Fahrzeugen (EV6, Modell 3) schneidet es immer noch innerhalb der Fahrspurlinien oder läuft in engeren Kurven etwas weiter.",
+            "Langsame Beschleunigung aus dem Stillstand ohne Führungsfahrzeug",
+            "Bei der Mustang Mach-E Rallye wurde über das Umfahren der Fahrbahn bei mittlerer Geschwindigkeit berichtet"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7722",
+          "consensus": "Commas Chestnut großes Standardmodell, basierend auf einem eigenen Trainingslauf mit doppelt so vielen Trainingsschritten wie Light Speed ​​v1. Erhält 92/100 bei 8 Wählern der Discourse-Umfrage (5 großartig, 3 gut; 7 von 8 stimmen für die standardmäßige Zusammenführung) und großes Lob bei 99 Beiträgen im StarPilot-Forum. Fahrer loben die reibungslose experimentelle Längssteuerung, die frühe kurvenbewusste Ampelerkennung, das reduzierte Wackeln bei niedriger Geschwindigkeit und die sichere Spurfixierung, obwohl einige immer noch berichten, dass sie in Kurven hineinschneiden oder in Kurven weit abdriften.",
+          "note": "Gebaut aus openpilot Commit b92fc48. Erfordert comma four oder comma 3X mit comma-Chestnut (oder JetLink). StarPilot-Benutzer bemerken, dass es Fairy Tale v1 in Bezug auf Stabilität und Längsgefühl übertrifft.",
+          "steeringFeel": "Stable"
         },
         {
           "name": "Fidx Driving Model",
@@ -1026,7 +1085,7 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Frühe Chestnut experimentelle Tests.",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "3471915de772c645d60a563cc3c335b17da1fe0b",
           "shortName": "FDM",
@@ -1034,6 +1093,7 @@
           "testedOn": [],
           "positives": [],
           "negatives": [],
+          "forumUrl": "https://community.sunnypilot.ai/t/7959",
           "communityScore": 25,
           "totalVotes": 2,
           "sentiment": {
@@ -1042,7 +1102,8 @@
             "ok": 50,
             "bad": 50
           },
-          "forumUrl": "https://community.sunnypilot.ai/t/7959"
+          "consensus": "Anfang November wurde das Chestnut große Modell aus openpilot Commit 3471915 gebaut. Zwei frühe Wähler der Discourse-Umfrage bewerteten es mit 3 – Ok und 2 – Schlecht, es liegen noch keine detaillierten StarPilot- oder Forum-Fahrberichte vor.",
+          "note": "Gebaut aus openpilot Commit 3471915. Erfordert comma four oder comma 3X plus comma-Chestnut und Selektor 21+."
         },
         {
           "name": "Fairy tale model",
@@ -1054,14 +1115,27 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Experimental Chestnut comparison",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "57a0a395cad83c026405fa460e5e542791d1ffd1",
           "shortName": "FTM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2024 Ford Mustang Mach-E Rally",
+            "2024 Hyundai Ioniq 5",
+            "2022 Kia EV6",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV",
+            "2024 Kia EV9"
+          ],
+          "positives": [
+            "Proaktiver Spurwechsel um Bautonnen und Hindernisse herum",
+            "Reaktionsschnelles Einlenken in Kurven und Bereitschaft, dem Verkehr näher zu folgen"
+          ],
+          "negatives": [
+            "Auf Ioniq 5 und EV6 wurden spätes Bremsen an roten Ampeln und angehaltene Führungsfahrzeuge gemeldet",
+            "In manchen Kurven lenkt er übermäßig aggressiv ein"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7961",
           "communityScore": 50,
           "totalVotes": 1,
           "sentiment": {
@@ -1070,7 +1144,9 @@
             "ok": 100,
             "bad": 0
           },
-          "forumUrl": "https://community.sunnypilot.ai/t/7961"
+          "consensus": "Mitte November Chestnut großes Modell, das Blitze von starkem Szenenverständnis zeigt – StarPilot-Tester bemerkten eine reibungslose Konstruktion – Spurwechselvermeidung und gutes Einlenken in die Kurve – wurden jedoch durch aggressives Einfahren in die Kurve und merklich spätes Bremsen an roten Ampeln und Stopps gebremst.",
+          "note": "Gebaut aus openpilot Commit 57a0a39. Schnell abgelöst durch Fairy Tale Model v1.1; Viele StarPilot Chestnut/JetLink-Tester kehrten zu Light Speed ​​2 zurück.",
+          "steeringFeel": "Aggressive"
         },
         {
           "name": "Fairy Tale Model v1.1",
@@ -1082,14 +1158,29 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Chestnut-Test auf Autobahn und kurvenreicher Straße",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "be5faaedf153f7f1d1303d2b74f20b1b784605aa",
           "shortName": "FTMV1.1",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2022 Kia EV6",
+            "2025 Honda Accord Hybrid",
+            "2023 Chevy Bolt 2LT",
+            "2017 Chevy Bolt",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV",
+            "JetLink iPad Pro M2"
+          ],
+          "positives": [
+            "Gut zentriert und sanfter auf geraden und kurvigen Autobahnen (EV6, Bolt/Niro)",
+            "Verbesserte Einleitung von Kreuzungsabbiegevorgängen im Vergleich zu früheren großen Modellen",
+            "Beim Accord Hybrid 2025 wurden keine Lenkschwingungen bei niedriger Geschwindigkeit gemeldet"
+          ],
+          "negatives": [
+            "Neigt dazu, bei Kurvenfahrten auf Nebenstraßen weit aus der Spurmitte herauszukommen und selbst mit Blendful aus der Mitte zu driften",
+            "Bei einigen Setups werden die Stopplinien überschritten, es sei denn, der Stopplinienassistent ist aktiviert",
+            "Langsamer Längsstart hinterlässt rote Ampeln"
+          ],
           "forumUrl": "https://community.sunnypilot.ai/t/7994",
           "communityScore": 75,
           "totalVotes": 4,
@@ -1098,6 +1189,43 @@
             "good": 50,
             "ok": 25,
             "bad": 0
+          },
+          "consensus": "Verfeinertes Update zu „Fairy Tale“ mit 75/100 bei „Diskurs“ (4 Wähler; 4 von 5 vs. Standardwählern bevorzugen es) sowie 45 sunnypilot- und 13 StarPilot-Discord-Nachrichten. StarPilot-Fahrer berichten von einer sanften Autobahnzentrierung und einer saubereren Abbiegeeinleitung, während sunnypilot-Tester von Spurabweichungen außerhalb der Mitte (sogar mit Blendful) und Überschreitungen von Haltelinien berichten, sofern der Stopp-Linien-Assistent nicht aktiviert ist.",
+          "note": "Gebaut aus openpilot Commit be5faae. Erfordert comma four oder comma 3X mit comma-Chestnut (oder JetLink). Koppeln Sie es mit dem Stopplinien-Assistenten, wenn es zu Überschreitungen der Stopplinie kommt.",
+          "steeringFeel": "Smooth"
+        },
+        {
+          "name": "Fairy Tale 2",
+          "date": "November 28, 2026",
+          "badge": "STARPILOT / HF",
+          "tags": [
+            "Big Model",
+            "Chestnut",
+            "Deep RL",
+            "Longitudinal"
+          ],
+          "consensus": "Der große Modellrückgang Ende November wurde in StarPilot (#driving-models) über HuggingFace vor der sunnypilot-Manifestaufnahme verfolgt. Die Tester heben die sehr starke, natürliche Längskontrolle hervor, während der seitliche Empfang je nach Fahrzeug und Einstellungen unterschiedlich ist: Ein 2023er CX-5-Tester mit aktivierter seitlicher Glättung lobte seine sanfte, intelligente Spurpositionierung, während ein 2017er Bolt-Tester ein Ping-Ponging auf der Autobahn und eine schwache Spurtreue erlebte.",
+          "note": "HuggingFace Ref. 2e54b310-8aec-4921-940d-050e97d73506. Erfordert Chestnut eGPU oder JetLink; Die Tester des Mazda CX-5 empfehlen, die seitliche Glättung zu aktivieren.",
+          "bestFor": "Längsschnitttests und abgestimmte eGPU/JetLink-Setups",
+          "steeringFeel": "Varies",
+          "testedOn": [
+            "2023 Mazda CX-5 (JetLink)",
+            "2017 Chevy Bolt"
+          ],
+          "positives": [
+            "Sehr starke, sichere Längsbremsung und Geschwindigkeitskontrolle",
+            "Sanfte und intelligente seitliche Verfolgung auf dem CX-5, wenn die seitliche Glättung aktiviert ist"
+          ],
+          "negatives": [
+            "Beim Bolt 2017 wurde über Ping-Pong-Effekte auf der Autobahn und eine lockere Spurtreue berichtet, ohne dass eine seitliche Glättung erfolgte"
+          ],
+          "communityScore": 39,
+          "totalVotes": 9,
+          "sentiment": {
+            "great": 0,
+            "good": 0,
+            "ok": 78,
+            "bad": 22
           }
         },
         {
@@ -1110,35 +1238,61 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Gepflanzt Chestnut Autobahn- und gemischte Tests.",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "f50b5f1923deb9cd553b91dfac8f52ffa9c3420b",
           "shortName": "ED",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/7992"
+          "testedOn": [
+            "2025 Honda Accord Hybrid"
+          ],
+          "positives": [
+            "Von einem frühen sunnypilot Discord-Tester als „bisheriges Lieblingsmodell“ bezeichnet",
+            "Gepflanztes, souveränes Lenkgefühl beim 2025 Accord Hybrid mit Blendful"
+          ],
+          "negatives": [
+            "Kleine Stichprobengröße; Früher positiver Accord-Bericht nutzte MVL-Forksassistenten (Blendful, Stop-Line Assist)"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7992",
+          "consensus": "Ende November Chestnut großes Modell von openpilot commit f50b5f1. Die frühe Discourse-Umfrage zeigt 1 besser und 1 ungefähr gleich im Vergleich zum Standard (insgesamt 3 Wähler), und frühe sunnypilot-Discord-Tester lobten ihn sehr – einer nannte ihn „bisher sein liebstes großes Modell“ und ein 2025 Accord Hybrid-Tester lobte seinen stabilen, souveränen Antrieb in Kombination mit Blendful und der stabilen Lenkung.",
+          "note": "Gebaut aus openpilot Commit f50b5f1. Erfordert comma four oder comma 3X plus comma-Chestnut und Selektor 21+.",
+          "steeringFeel": "Planted"
         },
         {
           "name": "Warthog Model",
           "date": "December 02, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "NEW RELEASE",
           "tags": [
             "Big Model",
             "Chestnut",
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Bleeding-edge Chestnut testing.",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "8c01fe6b1f05305c05a6bdb9f5f058d642d5d72e",
           "shortName": "WM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/8756"
+          "testedOn": [
+            "2025 Honda Accord Hybrid"
+          ],
+          "positives": [
+            "Das allgemeine Fahrgefühl wurde von einem Tester des Accord Hybrid Anfang 2025 als „himmlisch“ gelobt"
+          ],
+          "negatives": [
+            "Beim 2025 Accord Hybrid mit ausgeschaltetem Stopp-Linien-Assistenten wurden 3 Stoppschilder überschritten"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/8756",
+          "consensus": "Neuestes Dezember 2026 Chestnut großes Modell in der Deep RL-Reihe 2026 (commit 8c01fe6). Verfügbar in den Zweigen dev/master/staging-chestnut; Ein früher sunnypilot Discord-Tester an einem Accord Hybrid aus dem Jahr 2025 beschrieb dessen allgemeines Fahrverhalten als „himmlisch“ und bemerkte drei Überschreitungen des Stoppschilds, als der Stopp-Linien-Assistent ausgeschaltet war.",
+          "note": "Gebaut aus openpilot Commit 8c01fe6. Erfordert comma four oder comma 3X plus comma-Chestnut und Selektor 21+. Koppeln Sie es mit dem Stop-Line Assist, wenn Sie Stoppschilder testen.",
+          "communityScore": 50,
+          "totalVotes": 7,
+          "sentiment": {
+            "great": 0,
+            "good": 0,
+            "ok": 100,
+            "bad": 0
+          }
         }
       ]
     },
@@ -1489,13 +1643,13 @@
             "Highway",
             "Vehicle-Dependent"
           ],
-          "communityScore": 60,
+          "communityScore": 61,
           "totalVotes": 55,
           "sentiment": {
-            "great": 16,
+            "great": 17,
             "good": 40,
             "ok": 27,
-            "bad": 17
+            "bad": 16
           },
           "consensus": "Basierend auf der WMI V12-Architektur mit subtilen Unterschieden. Zeigt ein verbessertes Bremsverhalten bei Rotlicht und weniger Ping-Pong bei niedrigen Geschwindigkeiten. Mehrere Benutzer berichten jedoch von ausgeprägtem Übersteuern in Kurven – besonders problematisch bei Toyota-Fahrzeugen mit EPS mit niedrigem Drehmoment. Als Nachteile werden auch starkes Bremsen aus nächster Nähe und das Kriechen bei roter Ampel genannt.",
           "note": "Fahrzeugabhängig: Gelobt bei Hyundai Ioniq 5, aber Probleme mit Toyota RAV4 Prime. Erwägen Sie die Aktivierung der Option „Seitenpause beim Abbiegen“, wenn Übersteuern ein Problem darstellt.",
@@ -1578,13 +1732,13 @@
             "Experimental",
             "Stable"
           ],
-          "communityScore": 73,
+          "communityScore": 72,
           "totalVotes": 35,
           "sentiment": {
             "great": 43,
             "good": 20,
-            "ok": 29,
-            "bad": 8
+            "ok": 28,
+            "bad": 9
           },
           "consensus": "Wahrscheinlich „Space Cat“- oder „Stable Control“-Variante. Testen neuer Stabilitätsalgorithmen.",
           "note": "Es lohnt sich, es auszuprobieren, wenn Sie etwas anderes wollen.",
@@ -1608,13 +1762,13 @@
             "C4 Default",
             "2025+"
           ],
-          "communityScore": 71,
+          "communityScore": 72,
           "totalVotes": 14,
           "sentiment": {
-            "great": 21,
+            "great": 22,
             "good": 57,
             "ok": 14,
-            "bad": 8
+            "bad": 7
           },
           "consensus": "Eine absolut solide Wahl für neuere Plattformen ab 2025 (z. B. Kia K4). Derzeit das standardmäßig vorinstallierte Modell auf Comma 4-Hardware. Beliebt wegen seiner Stabilität und seinem prädiktiven Verhalten auf modernen ADAS-Architekturen.",
           "bestFor": "Gemischtes Fahren",
@@ -1635,11 +1789,11 @@
           "tags": [
             "Smart"
           ],
-          "communityScore": 92,
+          "communityScore": 91,
           "totalVotes": 16,
           "sentiment": {
             "great": 63,
-            "good": 38,
+            "good": 37,
             "ok": 0,
             "bad": 0
           },
@@ -1712,8 +1866,8 @@
             "Urban",
             "Off-Policy"
           ],
-          "consensus": "Verfügt über eine erweiterte neuronale Netzwerkarchitektur in der OP-Modellreihe. Bietet eine überlegene räumliche Wahrnehmung bei chaotischem Stadtverkehr und mehrspurigen Kreuzungen, erfordert jedoch moderne comma 4-Hardware für optimale Rechenlatenz.",
-          "note": "Optimiert für Comma 4. Empfohlen für dichte Vorstadt- und Stadtumgebungen.",
+          "consensus": "Verfügt über eine erweiterte neuronale Netzwerkarchitektur in der OP-Modellreihe. Die Wähler der Diskursumfrage waren hart (17/100 bei 3 Stimmen), und bei 106 StarPilot-Nachrichten zu Version 1 und Version 2 bemerken die Fahrer eine starke Vorfreude auf Kurven in der Nachbarschaft, zusammen mit langsamen Lenkbewegungen/Drehmomentbegrenzungstreffern und der Tendenz, sich auf Geraden in Kurven zu neigen.",
+          "note": "Optimiert für Comma 4. StarPilot Bolt-Tester empfehlen, den kP oder die Querbeschleunigung um 5–8 % zu senken, wenn es zu ständigen Lenkkorrekturen kommt.",
           "communityScore": 45,
           "totalVotes": 5,
           "sentiment": {
@@ -1724,28 +1878,33 @@
           },
           "bestFor": "Stadt-/gemischtes Fahren",
           "steeringFeel": "Confident",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/op-model-16-deep-june-03-2026/6557",
+          "modelRef": "f02d134f40f5e7be22b182af21b438915a47600e",
+          "shortName": "OPM16D",
+          "minimumSelectorVersion": 21,
           "testedOn": [
             "2025 Kia K4",
             "2024 Honda Civic",
             "Toyota Prius (2023+)",
+            "2027 Hyundai Ioniq 5 LTD",
+            "2019 Chevy Volt",
+            "2022 Ford F-150 Lightning",
+            "2022 Kia EV6",
             "comma 4"
           ],
           "positives": [
-            "Deutlich verbesserte Mehrspurerkennung und Kreuzungsverfolgung",
+            "Proaktive Vorwegnahme einer 90-Grad-Kurve in der Nachbarschaft (insbesondere in Version 2)",
             "Bewältigt komplexe Straßenmarkierungen und Bautonnen gut",
-            "Zuverlässiges Lenkmoment bei Kurven mit mittlerer Geschwindigkeit"
+            "Chill Highway Lane Centering berichtete über 2019 Bolt, einmal abgestimmt"
           ],
           "negatives": [
-            "Höherer Rechenaufwand auf älterer comma 3X-Hardware",
-            "Kann für Fußgänger in der Nähe des Bordsteins abrupt bremsen"
+            "Lenkbewegungen bei niedriger Geschwindigkeit und schnelle Korrekturen, die an die Grenzen des Lenkdrehmoments stoßen können (Volt, Blitz)",
+            "Übereifrige Vorfreude auf Kurven auf geraden Straßen mit niedriger Geschwindigkeit in Version 2",
+            "Höherer Rechenaufwand auf älterer comma 3X-Hardware"
           ],
           "routesDriven": 468,
-          "fleetRank": 30,
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "f02d134f40f5e7be22b182af21b438915a47600e",
-          "shortName": "OPM16D",
-          "minimumSelectorVersion": 21
+          "fleetRank": 30
         },
         {
           "name": "Michael RL V2",
@@ -1756,8 +1915,8 @@
             "Natural",
             "Experimental"
           ],
-          "consensus": "Die nächste Weiterentwicklung der Fahrmodelle für verstärktes Lernen nach Deep_RL V3. Bietet außergewöhnlich natürliche Lenkradbewegungen und eine proaktive Kurvenvorwegnahme und ahmt die menschliche Fahrdynamik genau nach.",
-          "note": "Am besten für experimentelle openpilot-Zweige und Fahrer geeignet, die flüssiges, natürliches Fahrverhalten einer starren Spurzentrierung vorziehen.",
+          "consensus": "Weiterentwicklung der Michael RL-Linie mit 67/100 im Diskurs und gemischtem bis positivem StarPilot-Feedback in 22 Nachrichten. Palisade- und Volt-Tester berichten über ein höheres verfügbares Kurvendrehmoment (nahezu Bewältigung von 90-Grad-Kurven und Kreisverkehren) und ein verbessertes Anhalten an der Ampel im Vergleich zu WMI11, während Golf R- und Bolt-Tester von einer Rechtsanpassung, schwachen Spurwechseln und einem zu geringen Geschwindigkeitsabfall in Kreuzungskurven berichten.",
+          "note": "Am besten geeignet für experimentelle Tests; Volt-Fahrer berichten von einer besseren Stabilität nach dem Zurücksetzen/Neulernen der Reibung.",
           "communityScore": 67,
           "totalVotes": 3,
           "sentiment": {
@@ -1768,28 +1927,30 @@
           },
           "bestFor": "Natürliches, menschenähnliches Fahren",
           "steeringFeel": "Natural",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/michael-rl-v2-july-18-2026/6558",
+          "modelRef": "37b38bf738edfb1daa6875255f581e5fc9b0a258",
+          "shortName": "MRLV2",
+          "minimumSelectorVersion": 21,
           "testedOn": [
             "comma 4",
             "Toyota Corolla",
-            "Hyundai Palisade",
-            "Subaru Outback"
+            "2023 Hyundai Palisade",
+            "2023 Chevy Bolt EV",
+            "2017 Chevy Volt",
+            "2017 VW Golf R"
           ],
           "positives": [
-            "Menschenähnliche Spurpositionierung mit intuitiver Innenecken-Scheitelpunktführung",
-            "Progressive und sanfte Vorwegnahme der Längsbremsung",
-            "Flüssige Lenkkorrekturen ohne mechanische Mikroeinstellungen"
+            "Stärkeres Wendedrehmoment, geeignet für 90-Grad-Kurven und Kreisverkehre (Palisade)",
+            "Sanftes, konkurrenzfähiges Längsgefühl und größere Bereitschaft, an roten Ampeln anzuhalten als beim WMI11",
+            "Flüssige Lenkübergänge ohne abrupte Eingaben"
           ],
           "negatives": [
-            "Kann etwas engere Abstriche machen als regelbasierte Modelle",
-            "Gelegentliches Zögern, wenn sich die Fahrbahnmarkierungen teilen oder abrupt enden"
+            "Schwache Spurwechsel und zu weiche Seitenführung beim VW Golf R gemeldet",
+            "Engpass auf der rechten Spur beim Bolt EV und minimale Verlangsamung beim Abbiegen an Kreuzungen (Volt)"
           ],
           "routesDriven": 361,
-          "fleetRank": 34,
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "37b38bf738edfb1daa6875255f581e5fc9b0a258",
-          "shortName": "MRLV2",
-          "minimumSelectorVersion": 21
+          "fleetRank": 34
         },
         {
           "name": "Rebel Legion Model",
@@ -1800,8 +1961,8 @@
             "Stable",
             "Experimental"
           ],
-          "consensus": "Der auf die Autobahn ausgerichtete Zwilling der Rebel-Serie. Tauscht aggressives Drehmoment gegen stabile Geradeausführung und sanfte Spurwechsel mit minimalem Ausweichen ein.",
-          "note": "Empfohlen für Autobahnpendler, die eine ruhigere Alternative zu den frühen WMI-Modellen suchen.",
+          "consensus": "Vorläufer der Rebel-Reihe mit geteiltem Empfang über Discourse (50/100, 2 Stimmen) und 21 StarPilot-Nachrichten. Den Testern des Ford Lightning gefiel das Anhalten hinter der Spur und das Selbstvertrauen beim Linksabbiegen, aber die Tester des Sonata Hybrid und des Golf R berichteten von Fahren auf der linken Spur, Lenkradschwingen, verpassten Spurwechseln und einem unaufgeforderten 45-Meilen-Phantom-Linksabbiegeversuch.",
+          "note": "Modell der frühen Rebel-Serie; Die meisten StarPilot-Benutzer wechselten zu Rebellious Hope oder Pop v2.",
           "communityScore": 50,
           "totalVotes": 2,
           "sentiment": {
@@ -1810,31 +1971,32 @@
             "ok": 0,
             "bad": 50
           },
-          "bestFor": "Pendler auf der Autobahn",
+          "bestFor": "Experimental Testing",
           "steeringFeel": "Balanced",
-          "forumUrl": "https://community.sunnypilot.ai/t/rebel-legion-model-july-22-2026/6559",
-          "testedOn": [
-            "Hyundai Ioniq 5",
-            "Kia EV6",
-            "Toyota RAV4 Prime",
-            "Honda CR-V",
-            "comma 4"
-          ],
-          "positives": [
-            "Sichere Autobahnzentrierung mit minimalem Wandern",
-            "Reibungslose Spurübergänge beim Spurwechsel openpilot",
-            "Konservatives Führungsfahrzeug folgt Abstand"
-          ],
-          "negatives": [
-            "In scharfen Stadtkurven weniger aggressiv als Rebellious Hope",
-            "Relativ konservative Beschleunigung aus vollständigen Stopps"
-          ],
-          "routesDriven": 35,
-          "fleetRank": 58,
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/rebel-legion-model-july-22-2026/6559",
           "modelRef": "2895346746634d7eec0ee749f946c87039948a25",
           "shortName": "RLM",
-          "minimumSelectorVersion": 21
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "Hyundai Ioniq 5",
+            "2022 Hyundai Sonata Hybrid",
+            "2022 Ford F-150 Lightning",
+            "2017 VW Golf R",
+            "2024 Kia EV9",
+            "2017 Chevy Bolt Premier"
+          ],
+          "positives": [
+            "Gutes Anhalten hinter Führungsfahrzeugen (F-150 Lightning)",
+            "Souveräner Einstieg ins Linksabbiegen im Vergleich zu früheren Builds"
+          ],
+          "negatives": [
+            "Beim Sonata Hybrid 2022 wurde über Fahren auf der linken Spur und Lenkschwankungen berichtet",
+            "Schlechte Zentrierung und verpasste Spurwechsel beim VW Golf R gemeldet",
+            "Ein StarPilot-Bericht über eine unaufgeforderte Phantom-Linkskurve mit 45 Meilen pro Stunde"
+          ],
+          "routesDriven": 35,
+          "fleetRank": 58
         },
         {
           "name": "Get Your Hopes Up Model",
@@ -1845,8 +2007,8 @@
             "Curves",
             "Deep RL"
           ],
-          "consensus": "Früher Vorläufer von Rebellious Hope in der Rebel-Reihe. Erkundete Kurvenverfolgung in großen Winkeln mit reaktionsschnellen seitlichen Eingaben.",
-          "note": "Vorläufer der rebellischen Hoffnung. Empfohlen, um Rebellious Hope auf die neuesten Verbesserungen zu testen.",
+          "consensus": "Vorläufer von Rebellious Hope (65/100 bei 18 Diskursstimmen; 26 StarPilot-Nachrichten). StarPilot-Tester loben im Vergleich zum Rebel Legion die starke seitliche Spurführung, das frühe Einlenken und das verbesserte Ampel-/Längsverhalten, obwohl Kia EV9-Tester berichten, dass sie etwa 15 Fuß vor Stopplinien anhalten und Stoppschilder ohne Force Stop anhalten.",
+          "note": "Vorläufer von Rebellious Hope (GYHU in StarPilot). Starke laterale Autorität; Überprüfen Sie den Abstand der Längshaltelinie bei schweren SUVs.",
           "communityScore": 100,
           "totalVotes": 1,
           "sentiment": {
@@ -1857,25 +2019,29 @@
           },
           "bestFor": "Kurven und Experimente",
           "steeringFeel": "Firm",
-          "forumUrl": "https://community.sunnypilot.ai/t/get-your-hopes-up-model-july-25-2026/6761",
-          "testedOn": [
-            "comma 4",
-            "Hyundai Ioniq 5",
-            "2024 Ford Escape"
-          ],
-          "positives": [
-            "Gutes Kurveneinlenken",
-            "Aktiver Lenkeingriff"
-          ],
-          "negatives": [
-            "Bei manchen Fahrzeugen kommt es zu langsamem Schlendern"
-          ],
-          "routesDriven": 207,
-          "fleetRank": 41,
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/get-your-hopes-up-model-july-25-2026/6761",
           "modelRef": "574735edc6e1aafdc2a69395f9a32e7f5cc4b62b",
           "shortName": "GYHUM",
-          "minimumSelectorVersion": 21
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "comma 4",
+            "2021 Toyota Prius Prime",
+            "2022 Ford F-150 Lightning",
+            "2023 Kia EV6 GT-Line",
+            "2024 Kia EV9",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV"
+          ],
+          "positives": [
+            "Schnelles, entschlossenes Einlenken in Kurven und starker Seitenhalt (Lightning, EV6 GT-Line)",
+            "Zuverlässiges Ampelstoppen beim Prius Prime und besserer Längsschnitt als beim Rebellious Hope beim Bolt/Niro"
+          ],
+          "negatives": [
+            "Hält beim Kia EV9 bis zu ca. 15 Fuß vor den Linien an und rollt Stoppschilder ohne Force Stop",
+            "Konservativer Abstand bei dichtem LA-Verkehr und zögerlichen Kurvenwechseln"
+          ],
+          "routesDriven": 207,
+          "fleetRank": 41
         },
         {
           "name": "Rebellious Hope Model",
@@ -1886,8 +2052,8 @@
             "Curves",
             "Torque-Assist"
           ],
-          "consensus": "Entwickelt, um aggressive Kurvenfahrten zu bewältigen, bei denen die Drehmomentgrenzen des Fahrzeugs überschritten werden, ohne durch Fahrspurlinien zu blasen wie CD210. Bietet eine starke Spurtreue in Kurven, obwohl es bei einigen Fahrzeugen bei niedriger Geschwindigkeit zu seitlichem Ping-Ponging kommt.",
-          "note": "Ideal für Strecken mit anspruchsvollen Kurven. Wenn Sie bei geringer Geschwindigkeit wandern, schalten Sie bei niedrigen Geschwindigkeiten die seitliche Pause ein.",
+          "consensus": "Großer Community-Favorit in StarPilot mit 271 Forenbeiträgen in mehr als 30 Fahrzeugen trotz einer polarisierten Discourse-Umfrage mit 11 Stimmen (38/100). Gelobt beim Ioniq 5, Ioniq 6, EV9 und Model 3 für die flache Autobahnzentrierung, saubere 90-Grad-Kurven ohne Schneiden von Bordsteinen und solide Verlangsamung des Fahrzeugs, obwohl Spurwechsel am Blinker ignoriert werden können und einige Elantra-/Lexus-/Toyota-Fahrer bei Geschwindigkeiten über 45 Meilen pro Stunde ein Wackeln der Lenkung oder Ping-Pong bei niedriger Geschwindigkeit bemerken.",
+          "note": "Wird häufig als täglicher Treiber in StarPilot (V7-Fallback-Favorit) verwendet. Schalten Sie die seitliche Pause bei niedrigen Geschwindigkeiten um, wenn Sie bei geringer Geschwindigkeit wandern.",
           "communityScore": 38,
           "totalVotes": 11,
           "sentiment": {
@@ -1896,30 +2062,35 @@
             "ok": 27,
             "bad": 46
           },
-          "bestFor": "Kurvenreiche Straßen / Assistierte Kurvenfahrt",
+          "bestFor": "Kurvenreiche Straßen / tägliches gemischtes Fahren",
           "steeringFeel": "Firm",
-          "forumUrl": "https://community.sunnypilot.ai/t/rebellious-hope-model-july-27-2026/6560",
-          "testedOn": [
-            "2023 Lexus RC 350",
-            "Hyundai Ioniq 5",
-            "Honda Civic Hybrid",
-            "comma 4"
-          ],
-          "positives": [
-            "Hält die Spurlinienintegrität bei Kurvenfahrten mit hohem Drehmoment besser aufrecht als CD210",
-            "Sicheres Mittengefühl bei aggressiven Kurven",
-            "Vorhersehbares Verzögerungsprofil in Kurven"
-          ],
-          "negatives": [
-            "Auf den Plattformen Lexus und einigen Toyota-Plattformen wurde seitliches Ping-Pong/Oszillationen bei niedriger Geschwindigkeit gemeldet",
-            "Leicht ruckartiger Übergang, wenn der Fahrer in drehmomentbegrenzten Kurven eingreift"
-          ],
-          "routesDriven": 893,
-          "fleetRank": 22,
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/rebellious-hope-model-july-27-2026/6560",
           "modelRef": "93f5aa469a72b7621aef7da7901c100e0113e4d9",
           "shortName": "RHM",
-          "minimumSelectorVersion": 21
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "2022–2023 Hyundai Ioniq 5",
+            "2025 Hyundai Ioniq 6",
+            "2024 Kia EV9",
+            "2021 Tesla Model 3",
+            "2023 Hyundai Elantra",
+            "2023 Lexus RC 350",
+            "2022 Ford F-150 Lightning",
+            "2023 Chevy Bolt EUV"
+          ],
+          "positives": [
+            "Saubere 90-Grad-Kurven ohne frühes Einschneiden oder Überkorrektur (Ioniq 5, EV9)",
+            "Zentrierte Fahrspur und konsistente Erkennung/Verlangsamung des vorausfahrenden Fahrzeugs (Ioniq 6, Modell 3)",
+            "Kontinuierliches Rotlicht stoppt bei 45 Meilen pro Stunde und darunter bei klarer Sicht"
+          ],
+          "negatives": [
+            "Ping-Ponging bei niedriger Geschwindigkeit (Lexus/Toyota) und gelegentlich >45 Meilen pro Stunde Lenkwackeln (Elantra)",
+            "Neigt bei manchen Setups dazu, Blinker während des Abbiegens zu ignorieren oder außer Kraft zu setzen (Ioniq 5)",
+            "Zögerlicher Start von grünem Licht und sichtabhängige Erkennung von rotem Licht"
+          ],
+          "routesDriven": 893,
+          "fleetRank": 22
         },
         {
           "name": "Terrible Super Fantastic Do Over Model",
@@ -1927,7 +2098,8 @@
           "badge": "NEW",
           "tags": [
             "Experimental",
-            "Mixed Sentiment"
+            "Mixed Sentiment",
+            "Longitudinal"
           ],
           "communityScore": 66,
           "totalVotes": 20,
@@ -1937,25 +2109,28 @@
             "ok": 25,
             "bad": 15
           },
-          "consensus": "Geteilte Resonanz bei einer 12-Stimmen-Umfrage: 58 % landen bei „Gut“ oder „besser“, aber ein Viertel urteilt bei „Schlecht“ oder „Schrecklich“. Die Längsrichtung ist die starke Hälfte – im Stop-and-Go-Verkehr wird sie als „wirklich beeindruckend“ bezeichnet. Seitlich ist die schwächere Hälfte. Es wird berichtet, dass man sich an die Innenseite von Kurven klammert, dass man überhaupt keine Kreuzungskurven nehmen kann und dass die Kurven weit genug abdriften, um ins Gelände zu führen.",
-          "note": "Neufassung des Terrible Super Fantastic Model vom 12. August. Das Feedback ist eher polarisiert als lauwarm – die Stimmen häufen sich an beiden Enden, Sie können also mit fahrzeugabhängigen Ergebnissen rechnen.",
+          "consensus": "Geteilter Empfang über Discourse (66/100, 19 Stimmen) und 70 StarPilot-Nachrichten. Der Längslenker wird weithin als geschmeidig und verkehrstauglich gelobt (Camry",
+          "note": "Neufassung des Terrible Super Fantastic Model vom 12. August, das dieselbe Basisfamilie wie RDFv4 hat. Sehr fahrzeugabhängig im Querbereich.",
           "bestFor": "Autobahn / Stop & Go",
           "steeringFeel": "Light",
           "forumUrl": "https://community.sunnypilot.ai/t/terrible-super-fantastic-do-over-model-august-15-2026/6765",
           "testedOn": [
-            "2023 Ioniq 6",
-            "Chevy Bolt EUV",
-            "Kia Niro PHEV",
-            "VW Golf R"
+            "2023 Hyundai Ioniq 6",
+            "2023 Chevy Bolt EUV",
+            "2022 Kia Niro PHEV",
+            "2017 VW Golf R",
+            "2023 Toyota Camry XLE",
+            "2022 Chrysler Pacifica Hybrid",
+            "2018 Honda Clarity"
           ],
           "positives": [
-            "Longitudinal wird als eines der bisher glattesten gelobt; Erkennt angehaltene Leitungen und Lichter weit voraus, ohne heftiges Bremsen",
-            "Beeindruckend sanftes Stop-and-Go-Fahren im dichten Verkehr",
-            "58 % Community-Umfragebewertung von „Gut“ oder „Großartig“."
+            "Longitudinal wird als eines der bisher sanftesten im Stop-and-Go-Verkehr gelobt, ohne heftiges Bremsen",
+            "58 % Diskurs-Umfragebewertung von „Gut“ oder „Großartig“.",
+            "Bewältigt beim Camry und Golf R eine reibungslose Verfolgung des führenden Fahrzeugs"
           ],
           "negatives": [
-            "Fahren mit mehreren Fahrzeugen zu nahe an der linken Begrenzung der aktuellen Fahrspur, Wandern in der Nähe der Fahrspurlinie unter 6 mph",
-            "In engeren Kurven und an Kreuzungen schlampig, was gelegentlich die Übernahme durch den Fahrer erfordert"
+            "Starkes Anhalten auf der linken Spur, Wandern nahe der Linie unter 6 Meilen pro Stunde (Bolt EUV, Bolt/Niro)",
+            "Neigt dazu, Abbiegespuren zu folgen oder in geschwungenen Kurven weit abzudriften; Pacifica/Golf R-Fahrer bevorzugten Pop v2 lateral"
           ],
           "routesDriven": 3,
           "fleetRank": 89
@@ -1967,11 +2142,24 @@
           "tags": [
             "Experimental"
           ],
-          "consensus": "Standard-Hardware-Drop Mitte August, drei Tage später durch die Neufassung „Do Over“ ersetzt.",
+          "consensus": "Standard-Hardware-Rückgang Mitte August (33/100 bei 3 Discourse-Abstimmungen, 85 StarPilot-Nachrichten), drei Tage später durch die Neufassung „Do Over“ ersetzt. Die StarPilot-Tester stellten ein starkes Anhalten bei entfernten Stopps fest (Camry Hybrid), eine stabile Spurhaltung ohne Verfolgung abbiegender Autos (Ioniq 5) und saubere, maximale Kurvenfahrten (Bolt/Niro), obwohl die Rotlichterkennung schlecht war (Ioniq 5 LTD) und die Kontrolle der Regengeschwindigkeit Schwierigkeiten bereitete.",
           "forumUrl": "https://community.sunnypilot.ai/t/terrible-super-fantastic-model-august-12-2026/6764",
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2023 Hyundai Ioniq 5",
+            "2027 Hyundai Ioniq 5 LTD",
+            "2018 Toyota Camry Hybrid",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV",
+            "2017 Chevy Volt"
+          ],
+          "positives": [
+            "Beeindruckende Langstreckenbremsung für angehaltene Spitzenautos (2018 Camry Hybrid)",
+            "Widersteht dem Abdriften in Abbiegespuren hinter abbiegendem Verkehr (2023 Ioniq 5)",
+            "Nimmt scharfe Kurven sauber, wenn die Drehmomentgrenzen eingehalten werden"
+          ],
+          "negatives": [
+            "Schlechte Rotlichterkennung bei 2027 Ioniq 5 LTD gemeldet",
+            "Verringert die Geschwindigkeit bei starkem Regen übermäßig (40 Meilen pro Stunde in einer 75 Meilen pro Stunde-Zone auf Volt)"
+          ],
           "routesDriven": 32,
           "fleetRank": 59,
           "communityScore": 33,
@@ -1981,20 +2169,41 @@
             "good": 0,
             "ok": 0,
             "bad": 67
-          }
+          },
+          "note": "Ersetzt durch Terrible Super Fantastic Do Over Model (15. August 2026).",
+          "bestFor": "Experimentieren",
+          "steeringFeel": "Balanced"
         },
         {
           "name": "RDF Model v2",
           "date": "August 11, 2026",
           "badge": "NEW",
           "tags": [
-            "Experimental"
+            "Experimental",
+            "Longitudinal"
           ],
-          "consensus": "Follow-up zum RDF Model vom 5. August. Zweite Iteration derselben Linie auf Standardhardware.",
+          "consensus": "Nachfolger des RDF-Modells vom 5. August (59/100 über 21 Discourse-Abstimmungen; 170 StarPilot-Nachrichten über RDF v4/v5/v6-Iterationen). StarPilot-Fahrer bemerken erhebliche Verkehrs-/Längsverbesserungen in Version 4 und Version 5 (Behebung des Roll-after-Tap-Effekts bei niedriger Geschwindigkeit bei Sienna und sanfte E2E-Beschleunigung/Stoppschild-Erkennung bei Volt), während das Aneinanderreihen der linken/rechten Spur und verpasste Spurwechsel einige Sierra- und Ioniq 5-Fahrer zurück auf Pop Version 2 drängten.",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/rdf-model-v2-august-11-2026/6763",
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "modelRef": "35703097905a122c9f3ddf0d12889b4873d7e2a2",
+          "shortName": "RDFMV2",
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "2025 Hyundai Ioniq 6",
+            "2022–2023 Hyundai Ioniq 5",
+            "2021–2025 Toyota Sienna",
+            "2020 GMC Sierra 3.0 / 6.2",
+            "2017 Chevy Volt",
+            "2023 Chevy Bolt EUV"
+          ],
+          "positives": [
+            "Erhebliche Verbesserungen der Längsglätte beim Stop-and-Go und des Kriechens im Verkehr (Ioniq 5, Lightning, Sienna)",
+            "Starke Stoppschilderkennung und schneller Start von grünem Licht in Version 5-Iterationen (Volt)"
+          ],
+          "negatives": [
+            "Linke/rechte Spuranpassung je nach Fahrzeug (Ioniq 5, Sienna, Volt)",
+            "Weniger seitliche Autorität als Pop v2 und niedrige Spurwechselrate bei LKWs (Sierra 3.0)"
+          ],
           "routesDriven": 788,
           "fleetRank": 24,
           "communityScore": 59,
@@ -2005,10 +2214,9 @@
             "ok": 5,
             "bad": 28
           },
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "35703097905a122c9f3ddf0d12889b4873d7e2a2",
-          "shortName": "RDFMV2",
-          "minimumSelectorVersion": 21
+          "note": "Schnelle Iteration durch RDF v4/v5/v6 in StarPilot; RDFv4 diente als StarPilot-Standardbasis (und Basis für Polaris Vega).",
+          "bestFor": "Autobahn / Stop & Go",
+          "steeringFeel": "Light"
         },
         {
           "name": "RDF Model",
@@ -2020,7 +2228,7 @@
             "Highway",
             "Yassine/MVL"
           ],
-          "consensus": "Von Yassine/MVL abgestimmt mit spürbaren Längsgewinnen gegenüber POP und CD210. Bietet eine reibungslose Stop-and-Go-Geschwindigkeitsanpassung und sichere Kurvenverfolgung auf weitläufigen Autobahnen. Einige Benutzer berichten von leichten seitlichen Wackelbewegungen bei niedriger Geschwindigkeit und einem verringerten Drehmoment in Kurven mit hohem Winkel bei bestimmten Lenkeinstellungen.",
+          "consensus": "Optimiert von Yassine/MVL mit spürbaren Längsgewinnen gegenüber POP und CD210 (76/100 über 47 Discourse-Stimmen; 101 StarPilot-Nachrichten). Bietet eine reibungslose Stop-and-Go-Geschwindigkeitsanpassung und souveränes Einlenken in Kurven (Bolt EV), obwohl StarPilot-Tester bei schweren Lkw (Sierra 6.2) ein schwaches Drehmoment beim Ausweichen vor Bordsteinkanten in der Stadt feststellten und Fahrer des Modells 3/EV9 bemerkten, dass sich die Mittellinie auf zweispurigen Straßen ohne Randlinien an die Mittellinie anpasst und weit hinter Ampeln angehalten wird.",
           "note": "Kombinieren Sie es mit aktuellen MVL-Tunings, wenn Sie Honda/Hyundai-Plattformen fahren. Sehr solide Längskontrolle im experimentellen Modus.",
           "communityScore": 76,
           "totalVotes": 49,
@@ -2032,31 +2240,35 @@
           },
           "bestFor": "Autobahn / Stop & Go",
           "steeringFeel": "Assertive",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/rdf-model-august-5-2026/6569",
+          "modelRef": "a95e2c25cae5fbf1afba7628bfb7acc4af59e0cc",
+          "shortName": "RDFM",
+          "minimumSelectorVersion": 21,
           "testedOn": [
             "2022 Honda Civic",
             "2024 Ioniq 5 (HDA2)",
             "2022 Rivian R1T (Angle Steering)",
             "2025 Ioniq 5N",
+            "2021 Tesla Model 3",
+            "2023 Chevy Bolt EV",
+            "2024 Kia EV9",
+            "2020 GMC Sierra 6.2",
             "comma 4"
           ],
           "positives": [
             "Erhebliche Beschleunigungs- und Stoppverbesserungen gegenüber POP und CD210",
             "Reibungsloses Stop & Go auf der Autobahn und Geschwindigkeitsanpassung",
-            "Durchsetzungsfähige Lenkkraft und Kurvenhandling in langen, geschwungenen Kurven",
+            "Souveränes anfängliches Einlenken in die Kurve mit Bolt EV und selbstbewusstes Kurvenfahren",
             "Starke Erkennung von Längsleitungen"
           ],
           "negatives": [
-            "Verzichtet auf scharfe Kurven bei einigen schweren/schrägen Fahrzeugen (Rivian R1T)",
-            "Leichte seitliche Schwingungen/Wackelbewegungen bei niedriger Geschwindigkeit während der Selbstabstimmung des Fahrzeugs",
+            "Gibt bei scharfen Kurven mit hohem Winkel oder Stadtkurven bei schweren/winkeligen Fahrzeugen auf (Rivian R1T, GMC Sierra 6.2)",
+            "Annäherung an die Mittellinie bei fehlenden Randlinien (Modell 3) und fehlgeschlagenen Spurwechseln (Bolt/Niro)",
             "Quer querender Verkehr kann zu einer abrupten Verzögerung führen"
           ],
           "routesDriven": 3248,
-          "fleetRank": 7,
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "a95e2c25cae5fbf1afba7628bfb7acc4af59e0cc",
-          "shortName": "RDFM",
-          "minimumSelectorVersion": 21
+          "fleetRank": 7
         },
         {
           "name": "Cheddar Model",
@@ -2074,9 +2286,9 @@
             "ok": 4,
             "bad": 16
           },
-          "consensus": "Ein experimentelles Deep-RL-Small-Model von YassineYousfi, das im Forum gegen das Standardmodell CD210 Model abgestimmt wird. Die Gesamtumfrage hat 9 Bewertungen (viermal Great, zweimal Good, einmal Ok, einmal Bad und einmal Poor), während 8 von 13 Teilnehmern der Vergleichsumfrage es besser als CD210 einstufen und 4 von 9 es als neuen Standard befürworten. Das Feedback fällt je nach Setup unterschiedlich aus: Ein Tester auf einem 2024 Hyundai Ioniq 5 (HDA2) berichtet von weniger aggressivem Verhalten als TSFDOM, besserem Anhalten und einer angenehmen Fahrt mit Blendful und Alpha-Längsregelung, während ein Tester auf einem 2026 Hyundai Ioniq 5 (Winkellenkung) sehr langsame Spurwechsel meldet und angibt, dass das Modell aufgibt, wenn sich eine Spur an einer Ampel in mehrere Abbiegespuren aufteilt.",
-          "note": "Gebaut aus openpilot-Commit 875a6b7 (ursprünglich als CH Driving / CHD geführt, bevor es in Cheddar / CHEDDAR umbenannt wurde). In Model Manager unter ‚2026 Deep RL Models‘ mit Selector 21 und Standard-Overrides lat .0 / long .3 gelistet. Erfordert ein comma four oder ein comma 3X.",
-          "bestFor": "Gemischtes Fahren",
+          "consensus": "Ein experimentelles kleines Deep RL-Modell, das von YassineYousfi (ursprünglich CH Driving / 35 % größeres Netzwerk) erstellt wurde und 76/100 bei 25 Discourse-Wählern sowie 168 Nachrichten bei StarPilot und sunnypilot Discord erzielte. Stark fahrzeugabhängig: GV60-, Sienna-, Aviator- und Sierra-Fahrer lobten die proaktive Kurvenabwicklung, die sanften Ampelstopps direkt an der Ampel und den Spurwechsel (CX-30), während Bolt/Niro-, MME Rally-, Crosstrek- und Peugeot e-208-Fahrer über Lenkwackeln bei niedriger Geschwindigkeit (<5 km/h), Spuranpassung, zögerliches Abbiegen/Spurwechsel bei einigen Fahrzeugen und übermäßig eifrige Beschleunigung bei grüner Ampel bis zum Stillstand berichteten führt.",
+          "note": "Gebaut aus openpilot Commit 875a6b7 (ursprünglich als CH Driving / CHD aufgeführt, bevor es in Cheddar / CHEDDAR umbenannt wurde). Im Model Manager unter „2026 Deep RL Models“ mit Selektor 21 und Standardüberschreibungen lat .0 / long .3 aufgeführt. Durch das Zurücksetzen der Kalibrierung wurde das anfängliche Ping-Ponging für EV6-Tester behoben.",
+          "bestFor": "Gemischtes Fahren (fahrzeugabhängig)",
           "steeringFeel": "Balanced",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/fd27fc7/docs/driving_models_v26.json",
           "forumUrl": "https://community.sunnypilot.ai/t/cheddar-model-november-05-2026/7723",
@@ -2085,16 +2297,27 @@
           "minimumSelectorVersion": 21,
           "testedOn": [
             "2024 Hyundai Ioniq 5 (HDA2)",
-            "2026 Hyundai Ioniq 5 (Angle Steering)"
+            "2026 Hyundai Ioniq 5 (Angle Steering)",
+            "2023 Genesis GV60 Performance",
+            "2025 Toyota Sienna",
+            "2020 Lincoln Aviator",
+            "2020 Peugeot e-208",
+            "2021 Mazda CX-30",
+            "2020 GMC Sierra 3.0 / 6.2",
+            "2024 Ford Mustang Mach-E Rally",
+            "2023 Subaru Crosstrek",
+            "2022 Kia EV6",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV"
           ],
           "positives": [
-            "Von 8 der 13 Abstimmenden im Vergleich besser als der Standard CD210 bewertet",
-            "Besseres Anhalteverhalten und weniger aggressives Fahrgefühl als TSFDOM auf dem 2024 Ioniq 5 (HDA2)",
-            "Harmoniert im Experimental Mode gut mit Blendful und Alpha-Längsregelung"
+            "Von 8 von 13 Diskursvergleichswählern besser bewertet als der CD210-Standard",
+            "Proaktive Kurvenabwicklung und sanftes Anhalten an der Stopplinie (GV60, Sienna, Aviator)",
+            "Konsistenter automatisierter Spurwechsel beim Mazda CX-30 und sanfte Zentrierung beim Sierra 6.2"
           ],
           "negatives": [
-            "Langsame, teils unvollständige Spurwechsel auf dem 2026 Ioniq 5 (Winkellenkung) gemeldet",
-            "Fährt geradeaus über Fahrbahnmarkierungen, wenn sich eine Spur an einer Ampel in mehrere Spuren aufteilt"
+            "Bei Peugeot e-208, Sienna und Stinger wurde berichtet, dass die Lenkung bei niedriger Geschwindigkeit (<5 km/h) aus dem Stand wackelt",
+            "Starkes Ping-Ponging auf der Autobahn (Crosstrek, Sonata) und starkes Aneinanderreihen der rechten/linken Spur (MME Rally, Sierra 3.0)",
+            "Übermäßig aggressiver Start bei grünem Licht / dichter Vorsprung gegenüber Bolt/Niro PHEV und verpasst geteilte Abbiegespuren (2026 Ioniq 5)"
           ]
         },
         {
@@ -2113,15 +2336,24 @@
             "ok": 40,
             "bad": 20
           },
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Experimental Highway Testing",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v26.json",
           "modelRef": "da491579b8ea8be37c8f14e79beb1d87ead5dbb6",
           "shortName": "SC",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/7960"
+          "testedOn": [
+            "2022 Hyundai Ioniq 5"
+          ],
+          "positives": [
+            "Geringes Lenkwackeln und solide Autobahnzentrierung mit Blendful beim 2022 Ioniq 5"
+          ],
+          "negatives": [
+            "Die Mehrheit der Wähler des Diskursvergleichs (3 von 7) bewerteten es schlechter als CD210 Standard"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7960",
+          "consensus": "Cheddar-Follow-up Mitte November (55/100 bei 5 Wählern der Discourse-Umfrage; 1 von 5 würde standardmäßig zusammengeführt). Ein Ioniq 5-Testgerät, das Anfang 2022 nur seitlich betrieben wurde, mit Blendful meldete eine Autobahnverfolgung auf dem Niveau von oder besser als RDFv1 mit minimalem Wackeln.",
+          "note": "Gebaut aus openpilot Commit da49157. Erfordert comma four oder comma 3X und Selektor 21+.",
+          "steeringFeel": "Balanced"
         },
         {
           "name": "Shredded cheddar",
@@ -2143,51 +2375,87 @@
         {
           "name": "Crumbly Cheddar Model",
           "date": "November 24, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "NEW RELEASE",
           "tags": [
             "Deep RL",
+            "Turns",
             "Experimental"
           ],
-          "consensus": "Experimentelles Deep RL-Kleinmodell-Drop in der Cheddar-Serie vom November 2026, aufgeführt unter „Deep RL-Modelle 2026“ im Modellmanager und direkt mit dem CD210-Modellstandard abgefragt. Zusammen mit Smoked Cheddar Model veröffentlicht; Community-Umfragebewertungen und Fahrzeugberichte werden weiterhin gesammelt.",
-          "note": "Gebaut aus openpilot Commit 8892f17 (Kurzname CCM). Im Model Manager unter „2026 Deep RL Models“ mit Selektor 21 aufgeführt. Erfordert einen comma four oder einen comma 3X.",
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "consensus": "Gut aufgenommene Cheddar-Entwicklung Ende November (70/100 bei 11 Discourse-Wählern, wobei 8 von 13 es gegenüber CD210 vorzogen und 6 von 9 für die Zusammenführung als Standard stimmten), unterstützt durch 78 StarPilot-Nachrichten. Fahrer loben seine scharfen 90-Grad-Kreuzungskurven, die sauberere Spurzentrierung über Smoked Cheddar (MME, Rivian R1T) und das sanfte VOACC-Ausrollen auf der Autobahn, obwohl bei Stinger und CR-V Hybrid langsame Längsstarts aus dem Stand und spätes/nahes Bremsen an Steigungen und roten Ampeln gemeldet wurden.",
+          "note": "Gebaut aus openpilot Commit 8892f17 (ursprünglich als Smoked Cheddar v2 aufgeführt, bevor es in Crumbly Cheddar umbenannt wurde). Dient als geplantes Rebase-Ziel für zukünftige StarPilot Polaris-Builds.",
+          "bestFor": "90°-Kurven in der Stadt und gemischtes Pendeln",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/crumbly-cheddar-model-november-24-2026/8555",
           "modelRef": "8892f177ea11a9e20e5afba4cb88802b161eaf49",
           "shortName": "CCM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "communityScore": 70,
+          "testedOn": [
+            "2023 Kia EV6 GT-Line",
+            "2023 Kia Stinger",
+            "2021 Mazda CX-30",
+            "2020 Honda Accord",
+            "2024 Ford Mustang Mach-E Rally",
+            "2023 Rivian R1T",
+            "2023 Honda CR-V Sport Hybrid",
+            "2017 Chevy Bolt",
+            "2022 Hyundai Sonata Hybrid"
+          ],
+          "positives": [
+            "Hervorragende 90-Grad-Links- und Rechts-Kreuzungskurven mit Stopp- und Wiederaufnahmefunktion bei Rotlicht (EV6 GT-Line)",
+            "Deutlich bessere Spurzentrierung als Smoked/normaler Cheddar (MME Rally, Rivian R1T, Accord)",
+            "Reibungsloses Verfolgen und Ausrollen mit VOACC (CX-30) und starker Konvergenz der eingestellten Geschwindigkeit"
+          ],
+          "negatives": [
+            "Langsamer Start im Stillstand und langsame Beschleunigung ohne Vorsprung (Stinger, Accord, R1T)",
+            "Enge Annäherungen/spätes Bremsen hinter angehaltenen Fahrzeugen führt an Steigungen und roten Ampeln (Stinger, CR-V Hybrid)",
+            "Dezentes seitliches Pulsieren in langen, sanften Autobahnkurven (EV6 GT-Line)"
+          ],
+          "communityScore": 71,
           "totalVotes": 11,
           "sentiment": {
             "great": 27,
-            "good": 45,
+            "good": 46,
             "ok": 18,
-            "bad": 10
-          }
+            "bad": 9
+          },
+          "steeringFeel": "Assertive"
         },
         {
           "name": "Smoked Cheddar Model",
           "date": "November 24, 2026",
           "badge": "EXPERIMENTAL",
           "tags": [
-            "2026",
-            "Master",
+            "Deep RL",
             "Experimental"
           ],
-          "consensus": "Offizieller Kleinmodell-Drop in der Cheddar-Serie vom November 2026, aufgeführt unter „Master-Modelle“ im Modell-Manager und direkt mit dem CD210-Modellstandard abgefragt. Zusammen mit Crumbly Cheddar Model veröffentlicht; Community-Umfragebewertungen und Fahrzeugberichte werden weiterhin gesammelt.",
-          "note": "Gebaut aus openpilot Commit e170f08 (Kurzname SCM). Im Model Manager unter „Master Models“ mit Selektor 21 aufgeführt. Erfordert einen comma four oder einen comma 3X.",
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "consensus": "Die Cheddar-Variante von Ende November erhielt 65/100 bei Discourse (7 Wähler: 6 gut, 1 schlecht) und 30 StarPilot-Nachrichten. Reduziert Lenkwackeln bei niedriger Geschwindigkeit im Vergleich zu früheren Cheddar-Modellen und stoppt sanft an roten Ampeln, schneidet jedoch ausladende Kurven ab, zögert beim Anfahren an Stopps/grünen Ampeln und zeigt bei mehreren Fahrzeugen Spurhaltung oder >70 Meilen pro Stunde Ping-Pong.",
+          "note": "Gebaut aus openpilot Commit e170f08 (PR #39443). In Kombination mit Blendful konnten Pacifica-Hybrid-Fahrer ein geringeres Zentrier-Ping-Pong verzeichnen.",
+          "bestFor": "Reibungsloses Anhalten bei Rotlicht / Testfahrten in der Stadt",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/smoked-cheddar-model-november-24-2026/8556",
           "modelRef": "e170f08049b4d91f595a0a11378b0cf030f3afb1",
           "shortName": "SCM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2021 Mazda CX-30",
+            "2023 Kia Stinger",
+            "2022 Chrysler Pacifica Hybrid",
+            "2023 Tesla Model 3",
+            "2026 Hyundai Ioniq 5 (Angle Steering)",
+            "2024 Ford Mustang Mach-E Rally",
+            "2023 Chevy Bolt EV",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV"
+          ],
+          "positives": [
+            "Reduziert Lenkwackeln bei niedriger Geschwindigkeit im Vergleich zu CH Driving und Cheddar (CX-30, Stinger)",
+            "Sanfter Bremsweg und saubere Rotlichtstopps",
+            "Reduziert in Kombination mit Blendful das Ping-Pong-Geräusch auf der Autobahn bei 2017 Pacifica"
+          ],
+          "negatives": [
+            "Schneidet weite Kurven und kann das Rad beim Anhalten nach rechts ziehen (Stinger, CX-30)",
+            "Zögert, aus dem Stand oder bei grüner Ampel zu starten, und hat Probleme bei Stoppschildern",
+            "Linke/rechte Fahrspurübereinstimmung (Pacifica, Model 3, MME) und mehr als 70 Meilen pro Stunde Ping-Pong auf Bolt/Niro"
+          ],
           "communityScore": 65,
           "totalVotes": 7,
           "sentiment": {
@@ -2195,33 +2463,56 @@
             "good": 86,
             "ok": 0,
             "bad": 14
-          }
+          },
+          "steeringFeel": "Balanced"
         },
         {
           "name": "Chronos",
           "date": "December 02, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "SUNNYPILOT IN-HOUSE",
           "tags": [
-            "2026",
-            "Experimental"
+            "Sunnypilot Trained",
+            "Traffic Lights",
+            "Urban",
+            "Smooth"
           ],
-          "communityScore": 79,
+          "communityScore": 80,
           "totalVotes": 11,
           "sentiment": {
-            "great": 45,
+            "great": 46,
             "good": 27,
             "ok": 27,
-            "bad": 1
+            "bad": 0
           },
-          "bestFor": "Frühe experimentelle Tests; Die Leistung ist noch nicht überprüft.",
+          "bestFor": "Ampeln und reibungslose tägliche Fahrten",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v27.json",
           "modelRef": "89881bd50b7501f90ebb5b9626b9b1271ed05b3b",
           "shortName": "CHRONOS",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/8715"
+          "testedOn": [
+            "2022 Kia Niro EV",
+            "2027 Hyundai Ioniq 5 LTD",
+            "2020 Lincoln Aviator",
+            "2024 Kia EV6",
+            "2023 Kia EV6 GT-Line",
+            "2023 Chevy Bolt EUV",
+            "2021 Toyota Prius Prime",
+            "2022 Ford F-150 Lightning",
+            "2024 Ford Mustang Mach-E Rally"
+          ],
+          "positives": [
+            "Erstklassige Ampelerkennung und Rotlichtstopp über einen speziellen End-to-End-Klassifikator",
+            "Sehr sanftes laterales und longitudinales Gefühl mit schneller GPU-Ausführungsgeschwindigkeit",
+            "7 von 10 Diskursvergleichswählern bewerten es besser als die CD210-Standardeinstellung"
+          ],
+          "negatives": [
+            "Vereinzelte Berichte über die Fehleinschätzung bestimmter 90-Grad-Kurven oder das Anfahren einer Bordsteinkante (Ioniq 5 LTD, EV6)",
+            "Liegt bei den internen Replay-Benchmarks von StarPilot (Lincoln Aviator) leicht hinter Polaris Vega / Vega 2 zurück."
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/8715",
+          "consensus": "Sunnypilots erstes intern trainiertes kleines Fahrmodell (79/100 über 11 Discourse-Wähler mit null Schlecht/Schlecht-Stimmen, plus 335 kombinierte Nachrichten über sunnypilot und StarPilot Discord). Gebaut mit ca. 200.000 Minuten IL + DAgger + RL mit einem vollständigen End-to-End-Rotlichtklassifikator auf der CH Driving Vision Base von Comma. Fahrer beider Discords loben den entspannten Charakter, das erstklassige Ampelhandling, die schnelle GPU-Geschwindigkeit und die reibungslose Quer-/Längskontrolle, während sie das Anliegen in Kurven in der Nähe von Bordsteinen, die langsame Beschleunigung abseits der Strecke und gelegentliche Fälle von 90-Grad-Kurven oder Autobahngabelungen bemerken.",
+          "note": "Gebaut aus openpilot Commit 89881bd. Erfordert Selektor 21+ und comma four oder comma 3X. Erstes benutzerdefiniertes Richtlinienmodell, das von sunnypilot trainiert wurde.",
+          "steeringFeel": "Smooth"
         }
       ]
     },
@@ -2437,13 +2728,13 @@
           "tags": [
             "Aggressive"
           ],
-          "communityScore": 76,
+          "communityScore": 75,
           "totalVotes": 6,
           "sentiment": {
-            "great": 67,
+            "great": 66,
             "good": 0,
             "ok": 17,
-            "bad": 16
+            "bad": 17
           },
           "consensus": "Originales „unnachgiebiges“ Modell. Immer noch beliebt für durchsetzungsfähiges Fahren. Weniger raffiniert als v2, aber roher Charakter.",
           "bestFor": "Aggressives Fahren",
@@ -2493,13 +2784,13 @@
             "Dev",
             "Experimental"
           ],
-          "communityScore": 74,
+          "communityScore": 75,
           "totalVotes": 9,
           "sentiment": {
-            "great": 44,
+            "great": 45,
             "good": 33,
             "ok": 11,
-            "bad": 12
+            "bad": 11
           },
           "consensus": "Testen eines neuen Lateralplaner-Algorithmus. Sehr experimentell – für Entwickler und Tester.",
           "bestFor": "Entwicklung",
@@ -3247,8 +3538,8 @@
           "sentiment": {
             "great": 13,
             "good": 38,
-            "ok": 13,
-            "bad": 36
+            "ok": 12,
+            "bad": 37
           },
           "consensus": "Querplaner-Experiment. Vorgänger von Planplus v2.",
           "bestFor": "Entwicklung",
@@ -3311,13 +3602,13 @@
           "tags": [
             "Community"
           ],
-          "communityScore": 81,
+          "communityScore": 80,
           "totalVotes": 28,
           "sentiment": {
             "great": 50,
-            "good": 29,
+            "good": 28,
             "ok": 18,
-            "bad": 3
+            "bad": 4
           },
           "consensus": "Generisches Weltmodell Version 9. Standardleistung.",
           "bestFor": "Rundum",

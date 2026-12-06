@@ -67,10 +67,18 @@ function calculateSentimentAndScore(ratingPoll) {
     }
     const total = great + good + ok + bad;
     if (total === 0) return null;
-    const greatPct = Math.round((great / total) * 100);
-    const goodPct = Math.round((good / total) * 100);
-    const okPct = Math.round((ok / total) * 100);
-    const badPct = Math.max(0, 100 - (greatPct + goodPct + okPct));
+    // Largest-remainder rounding so percentages always sum strictly to 100
+    const raw = [great, good, ok, bad].map((v, idx) => {
+        const exact = (v / total) * 100;
+        const floor = Math.floor(exact);
+        return { idx, floor, rem: exact - floor };
+    });
+    let remainder = 100 - raw.reduce((s, r) => s + r.floor, 0);
+    const byRem = [...raw].sort((a, b) => b.rem - a.rem);
+    for (let i = 0; i < remainder; i++) {
+        byRem[i % byRem.length].floor += 1;
+    }
+    const [greatPct, goodPct, okPct, badPct] = raw.map(r => r.floor);
     const score = Math.min(100, Math.max(0, Math.round(greatPct * 1.0 + goodPct * 0.75 + okPct * 0.50)));
     return {
         score,

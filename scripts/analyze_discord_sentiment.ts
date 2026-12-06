@@ -119,6 +119,24 @@ const SPECIAL_ALIASES: Record<string, string[]> = {
     "Cookiemonster Tomb Raider": ["cookiemonster"],
     "Space Lab Model": ["=space lab model"],
     "UV Model": ["uv model"],
+
+    // StarPilot #driving-models & 2026 model thread aliases
+    "Chronos": ["=chronos"],
+    "Crumbly Cheddar Model": ["=crumbly cheddar", "=crumbly cheddar model"],
+    "Smoked Cheddar Model": ["=smoked cheddar", "=smoked cheddar model"],
+    "Cheddar Model": ["=cheddar", "=cheddar model", "=ch driving"],
+    "Light Speed 2": ["=light speed 2"],
+    "Fairy tale model": ["=fairy tale", "=fairy tale model"],
+    "Fairy Tale Model v1.1": ["=fairy tale v11", "=fairy tale model v11"],
+    "Fairy Tale 2": ["=fairy tale 2"],
+    "Rebellious Hope Model": ["=rebellious hope", "=rebellious hope model"],
+    "Get Your Hopes Up Model": ["=gyhu", "=get your hopes up model"],
+    "Rebel Legion Model": ["=rebel legion", "=rebel legion model"],
+    "Terrible Super Fantastic Model": ["=terrific super fantastic", "=terrible super fantastic model"],
+    "Terrible Super Fantastic Do Over Model": ["terrific super fantastic do over", "terrible super fantastic do over"],
+    "RDF Model": ["=regret driven framework", "=rdf model"],
+    "OP Model 16 Deep": ["=offpolicy v16 deep", "=op model 16 deep"],
+    "SC Model": ["=south carolina sc", "=sc model"],
 };
 
 function normalize(s: string): string {
@@ -126,9 +144,16 @@ function normalize(s: string): string {
 }
 
 function getThreadNameFromFilename(filename: string): string {
-    // Filenames are usually in format: sunnypilot - driving-model-discussion - Thread Name [ID].json
-    const match = filename.match(/^sunnypilot - driving-model-discussion - (.*?) \[?\d+\]?\.json$/);
-    if (match) return match[1];
+    // Filenames follow DiscordChatExporter / StarPilot UI export format:
+    //   sunnypilot - driving-model-discussion - Thread Name [ID].json
+    //   StarPilot - driving-models - Thread Name [Small] [ID].json
+    const match = filename.match(/^(?:sunnypilot - driving-model-discussion|StarPilot - driving-models) - (.*?) \[?\d+\]?\.json$/);
+    if (match) {
+        return match[1]
+            .replace(/\s*\[(?:Small|Big Model)\]\s*$/i, '')
+            .replace(/\s*\[General_Model Discussions\].*$/i, '')
+            .trim();
+    }
     return filename.replace('.json', '');
 }
 

@@ -82,7 +82,7 @@ test('native fleet tables exclude pivot subtotals and localize every column', as
 test('rating evidence localizes its source and matched signal without changing ratings', async () => {
     const models = ENGLISH_CONTENT.models.categories.flatMap<{ name: string }>(category => category.models);
     const sources = new Set(models.flatMap(model => deriveSkillRatingsDetail(model).evidence.filter(evidence => evidence.delta !== 0).map(evidence => evidence.source)));
-    assert.equal(deriveSkillRatingsDetail({ name: 'Train Track Model' }).hasSufficientEvidence, false);
+    assert.equal(deriveSkillRatingsDetail({ name: 'Fidx Driving Model' }).hasSufficientEvidence, false);
     assert.equal(deriveSkillRatingsDetail({ name: 'Mountain Dew Model' }).hasSufficientEvidence, false);
     for (const locale of locales.filter(locale => locale !== 'en')) {
         const content = await loadLocalizedContent(locale);

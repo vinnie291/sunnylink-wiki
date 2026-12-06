@@ -1,8 +1,8 @@
 {
   "appName": "Sunnylink Model Database",
   "version": "8.4",
-  "totalModels": 148,
-  "lastUpdated": "December 05, 2026",
+  "totalModels": 149,
+  "lastUpdated": "December 06, 2026",
   "vibeGuide": {
     "chestnut_gpu": {
       "title": "Chestnut GPU 系列（大型號）",
@@ -306,11 +306,14 @@
             "Deep RL",
             "Experimental"
           ],
-          "consensus": "維護者的專屬論壇文章與投票現已公開。整體投票現有一票 5－很好評分及一票贊成設為預設。只有一票不足以得出普遍性能結論。",
-          "note": "基於 openpilot 提交 bf3e363（PR #38932）；comma 於 9 月 18 日合併至 master。位於 Model Manager 的「Master Models」資料夾。公告（10 月 26 日修訂）列出需要 comma four 或 comma 3X，並搭配 comma chestnut。論壇投票以目前的預設模型 Mountain Dew Model v3 作為比較對象。",
-          "bestFor": "使用兼容硬件和軟件進行社羣測試。",
+          "consensus": "專門的維護者論壇主題和民意調查現已推出（其中一個 5 分，一票支持將其設為默認值），並得到 sunnypilot Discord 反饋的支持，稱其為角度轉向設置上的“橫向山羊”（2024 Kia EV9）。",
+          "note": "從 openpilot 提交 bf3e363 建置（PR #38932）； comma 於 9 月 18 日將其合併為 master。在模型管理器的“Master Models”下列出。該公告（10 月 26 日編輯）列出了一個comma four 或一個comma 3X，再加上commaChestnut。論壇民意調查將其與目前預設的 Mountain Dew Model v3 進行了比較。",
+          "bestFor": "Chestnut 角度轉向高速公路和橫向日常駕駛。",
           "forumUrl": "https://community.sunnypilot.ai/t/cinque-terre-v3-model-september-17-2026/7608",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
+          "modelRef": "bf3e3631b3f91d92a1020a5e0dd4298b93ff4244",
+          "shortName": "CTV3M",
+          "minimumSelectorVersion": 21,
           "communityScore": 100,
           "totalVotes": 1,
           "sentiment": {
@@ -319,9 +322,13 @@
             "ok": 0,
             "bad": 0
           },
-          "modelRef": "bf3e3631b3f91d92a1020a5e0dd4298b93ff4244",
-          "shortName": "CTV3M",
-          "minimumSelectorVersion": 21
+          "testedOn": [
+            "2024 Kia EV9"
+          ],
+          "positives": [
+            "2024 年起亞 EV9 的橫向控制受到高度讚揚（「仍然是橫向的山羊」）"
+          ],
+          "negatives": []
         },
         {
           "name": "Cinque Terre Model",
@@ -375,13 +382,13 @@
             "Experimental",
             "Stop Line Tuning"
           ],
-          "communityScore": 82,
+          "communityScore": 83,
           "totalVotes": 7,
           "sentiment": {
-            "great": 71,
+            "great": 72,
             "good": 14,
             "ok": 0,
-            "bad": 15
+            "bad": 14
           },
           "consensus": "BMRLNAP Model v4 的直接後繼者（v5 被跳過）。早期的社羣反饋報告稱，與 v4 相比，縱向減速和紅綠燈處的停車行爲略有改善，但車輛仍然會稍微緩慢地越過線路。橫向穩定性保留了 v4 的公路巡航感覺。",
           "note": "Chestnut級大型號，由commaai/openpilot中的9d683c0構建。由 sunnypilot 內部構建。直接與 BMRLNAP v4 進行比較，以評估停止線精度和減速度調整。",
@@ -421,8 +428,8 @@
           "sentiment": {
             "great": 38,
             "good": 13,
-            "ok": 13,
-            "bad": 36
+            "ok": 12,
+            "bad": 37
           },
           "consensus": "BMRLNAP系列的重大進化，徹底解決了v3嚴重的低速轉向振盪問題。在高速公路巡航、跟隨前車以及通過平靜、逐漸減速而不是猛烈制動來處理突然切入方面表現出色。測試人員指出，禁用傳統 SCC-V 曲率減速時，彎道操控性能會更好，但由於轉向扭矩限制，急轉彎 90 度轉彎仍可能出現轉向不足，並且綠燈時從靜止狀態開始的加速仍然緩慢。",
           "note": "Chestnut級大型號，由commaai/openpilot中的f877d7a打造。 Discord 和 Discourse 的高參與度。社羣報告強調了 Toyota 上車輛控制器的顯着靈敏度（扭矩 v0 與 v1）。",
@@ -504,9 +511,9 @@
           "totalVotes": 8,
           "sentiment": {
             "great": 38,
-            "good": 13,
+            "good": 12,
             "ok": 25,
-            "bad": 24
+            "bad": 25
           },
           "consensus": "嚴重受到低速轉向振盪和拉鋸困擾的測試人員幽默地將其比作老電影中演員的假轉向。雖然公路巡航和縱向制動平穩，但普銳斯、Civic、Accord 和 Rivian 測試車輛的低速車輪振動明顯，促使測試人員建議跳至 v4。",
           "note": "Chestnut級大型號，由commaai/openpilot中的47377ac構建。高速公路巡航尚可，但低速晃動使其不適合日常駕駛。",
@@ -544,13 +551,13 @@
             "Experimental",
             "Mixed Sentiment"
           ],
-          "communityScore": 69,
+          "communityScore": 70,
           "totalVotes": 9,
           "sentiment": {
-            "great": 44,
+            "great": 45,
             "good": 11,
             "ok": 33,
-            "bad": 12
+            "bad": 11
           },
           "consensus": "BMRLNAP 大型號系列的第二次迭代。在 Kia、EV6、Elantra 和凱美瑞測試儀上，高速公路車道保持、切入反應和高速三葉草定心都表現得紮實而自然。然而，城市駕駛的結果好壞參半，測試人員報告說，紅綠燈處的停車距離不一致，而且往往會停在領先車輛後面太近的地方。",
           "note": "Chestnut 級大型號，與comma 的新GPU 附加組件相關。在 Kia EV6、2022 Hyundai Elantra 和 2023 凱美瑞 XSE 上進行了測試。",
@@ -626,13 +633,13 @@
             "Highway",
             "Smooth"
           ],
-          "communityScore": 74,
+          "communityScore": 75,
           "totalVotes": 6,
           "sentiment": {
-            "great": 33,
+            "great": 34,
             "good": 33,
             "ok": 33,
-            "bad": 1
+            "bad": 0
           },
           "consensus": "大型模型運行的早期接受度最高：在一項小型四票民意調查中，75％的人表示良好或更好，也是迄今為止唯一一致的縱向結果 - 兩名投票者都選擇了“平穩的加速和製動”，沒有投票支持急躁、困難/遲到或糟糕的走走停停。因平穩、不漂浮的車道維持和巡航而受到稱讚，沒有導致暈車的長時間振盪。交通燈和停車標誌是一貫的弱點，橫向民意調查在「平穩」和駕駛距離太靠近當前車道/乒乓球的一個邊界之間均勻分佈。",
           "note": "Chestnut 級型號，與 comma 的新 GPU 附加組件相關。得票數仍然很少（標題民意調查爲 4 票，詳細民意調查爲 2-3 票），因此請將分數視爲臨時分數。一位記者在安裝在儀錶板上的 C4 和 C3X 上運行了該程序；另一位在鄉村道路上測試了 2023 款凱美瑞。",
@@ -762,7 +769,15 @@
             "交戰一分鐘後報告“模型大錯誤”接管"
           ],
           "routesDriven": 1,
-          "fleetRank": 93
+          "fleetRank": 93,
+          "communityScore": 52,
+          "totalVotes": 24,
+          "sentiment": {
+            "great": 4,
+            "good": 0,
+            "ok": 96,
+            "bad": 0
+          }
         },
         {
           "name": "Lebowski Model",
@@ -865,19 +880,31 @@
             "Big Model",
             "Chestnut",
             "Deep RL",
-            "Experimental"
+            "Experimental",
+            "Longitudinal"
           ],
-          "consensus": "來自 Model Manager 新「2026 Deep RL Models」資料夾的大型模型，與已合併至 master 的 Mountain Dew 系列分開。論壇主題於 10 月 26 日開啟，目前尚無投票或回覆，每週摘要與 Discord 頻道也尚未討論。目前還沒有可彙整的駕駛回饋。",
-          "note": "基於 openpilot 提交 e46b35b。位於 Model Manager 的「2026 Deep RL Models」資料夾。需要 comma four 或 comma 3X，並搭配 comma chestnut。論壇投票以目前的預設模型 Mountain Dew Model v3 作為比較對象。",
-          "bestFor": "想將 Deep RL 大型模型系列與 MDv3 預設模型比較的早期測試者。",
+          "consensus": "模型管理器中「2026 Deep RL Models」資料夾中的一個大模型，有 2 個 Discourse 投票（1 好，1 壞）和活躍的 sunnypilot Discord 回饋。伊蘭特 HEV 和英國道路上的測試人員稱讚其縱向控制和紅燈停車（稱其縱向性能比 Flip Flop 和 MDv3 更強），同時注意到雅閣混合動力車在蜿蜒的鄉村道路上切角、中心道路徘徊和低速振盪。",
+          "note": "從 openpilot 提交 e46b35b 建置。列在模型管理器的“2026 深度 RL 模型”下。需要一個comma four或comma 3X，再加上commaChestnut。論壇民意調查將其與目前預設的 Mountain Dew Model v3 進行了比較。",
+          "bestFor": "Chestnut 上的實驗縱向和交通燈測試。",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/train-track-model-october-16-2026/7621",
           "modelRef": "e46b35b0dcce35761ba28ada1a7df6ae36589c30",
           "shortName": "TTM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/train-track-model-october-16-2026/7621",
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2023 Hyundai Elantra HEV",
+            "2025 Honda Accord Hybrid",
+            "Tesla (UK)",
+            "2022 Rivian R1T"
+          ],
+          "positives": [
+            "被譽為 2023 年伊蘭特 HEV 批次中最好的縱向車型，表現優於 Flip Flop 和 MDv3",
+            "在紅綠燈處平穩可靠地停車"
+          ],
+          "negatives": [
+            "在蜿蜒的鄉間小路上抄近路，向道路中心漫步",
+            "2025 雅閣混合動力車報告低速轉向振盪；在狹窄的環島中掙扎（Rivian R1T）"
+          ],
           "communityScore": 25,
           "totalVotes": 2,
           "sentiment": {
@@ -885,7 +912,8 @@
             "good": 0,
             "ok": 50,
             "bad": 50
-          }
+          },
+          "steeringFeel": "Balanced"
         },
         {
           "name": "Flip Flop Model",
@@ -897,13 +925,6 @@
             "Deep RL",
             "Experimental"
           ],
-          "consensus": "有早期駕駛回饋的實驗性 Deep RL 大型模型。一位 Kia EV6 2022 測試者評為 3 – 普通，認為與 Mountain Dew Model v3「差不多」，並投票反對將其設為預設。他回報在時速 120 公里以上巡航時會在車道內左右擺盪（ping-pong），轉彎時也會猶豫而需要手動介入。他仍認為 Cinque Terre V3 最適合日常使用。這僅是一位測試者的意見，請視為早期訊號。",
-          "note": "基於 openpilot 提交 35c5406。位於 Model Manager 的「2026 Deep RL Models」資料夾。需要 comma four 或 comma 3X，並搭配 comma chestnut。論壇投票以 Mountain Dew Model v3 作為比較對象。主要投票：1 位投票者。",
-          "bestFor": "僅限早期測試者；目前不建議用於高速公路高速行駛。",
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
-          "modelRef": "35c5406aa5b03c51a6246a1f09ff84464b2a6b96",
-          "shortName": "FFM",
-          "minimumSelectorVersion": 21,
           "communityScore": 50,
           "totalVotes": 1,
           "sentiment": {
@@ -912,18 +933,27 @@
             "ok": 100,
             "bad": 0
           },
-          "testedOn": [
-            "2022 Kia EV6"
-          ],
-          "forumUrl": "https://community.sunnypilot.ai/t/flip-flop-model-october-23-2026/7622",
+          "consensus": "具有混合 sunnypilot Discord 和 Discourse 回饋的實驗深度 RL 大模型。 2022 年起亞 EV6 測試儀將其評為 3 - 正常，時速超過 120 公里/小時，且轉彎時出現乒乓球現象，sunnypilot Discord 測試儀報告稱，在彎道漂移沿線停車時，側向轉向拉力儀低於 1-2 英里/小時，但 2024 款凱瑞 XSE V6 乒乓球現像明顯減少。",
+          "note": "從 openpilot 提交 35c5406 建置。列在模型管理器的“2026 深度 RL 模型”下。需要一個comma four或comma 3X，再加上commaChestnut。論壇民意調查將其與 Mountain Dew Model v3 進行了比較。",
+          "bestFor": "僅限早期測試人員；在停車處和彎道處密切觀察車速低於 2 英里/小時的情況。",
           "steeringFeel": "Ping-pongs above ~120 km/h",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/022c30df830b8336b64b06e094058e2237b0db2a/docs/driving_models_chestnut_v28.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/flip-flop-model-october-23-2026/7622",
+          "modelRef": "35c5406aa5b03c51a6246a1f09ff84464b2a6b96",
+          "shortName": "FFM",
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "2022 Kia EV6",
+            "2024 Toyota Camry XSE V6"
+          ],
           "positives": [
-            "第一位測試者評為與預設的 Mountain Dew Model v3「差不多」"
+            "第一位 Discourse 測試人員將其評為與 Mountain Dew Model v3“大致相同”",
+            "據報道，2024 年凱美瑞 XSE V6 減少了高速公路上的乒乓球現象"
           ],
           "negatives": [
-            "時速 120 公里以上巡航時在車道內左右擺盪",
-            "轉彎時猶豫，需要手動介入",
-            "第一位測試者仍偏好以 Cinque Terre V3 作為日常使用"
+            "在超過 120 公里/小時（EV6）的車道上打乒乓球，並在彎道上偏離中心",
+            "停車時以 1-2 英里/小時的速度猛烈轉向一側",
+            "即使有 +5% 的速度限制輔助偏移，也能嚴格保持在速度限制內（凱美瑞）"
           ]
         },
         {
@@ -936,18 +966,26 @@
             "Deep RL",
             "Experimental"
           ],
-          "consensus": "Light Speed 是實驗性的 Deep RL 大型模型。論壇三位投票者分別給出 3－普通、2－差及 1－很差，各一票。兩則早期回覆提到轉彎、彎道或變換車道表現不佳；其中一人提到加速快。這些只是少量用戶回報，不能當作整體性能結論。",
-          "note": "基於 openpilot 提交 e4acf61，列於「2026 Deep RL Models」。維護者表示需要配備 comma chestnut 的 comma four 或 comma 3X，並需要選擇器 21 或更新版本。",
-          "bestFor": "與 Mountain Dew Model v3 比較的實驗模型；轉向遲疑時請接管。",
+          "consensus": "Light Speed 是一個實驗性的 Deep RL 大模型（4 個 Discourse 投票為 38/100；110 個 sunnypilot Discord 訊息）。駕駛員注意到更好的巡航速度和煞車以及與車輛相關的轉向問題：PID轉向本田汽車報告說在停車時出現低速乒乓球和車輪急動，一些汽車看到高速公路振盪，儘管特斯拉控制系統報告穩定的高速公路跟踪。",
+          "note": "從 openpilot 提交 e4acf61 建構；列在 2026 深度強化學習模型下。被光速 2 取代（2026 年 11 月 4 日）。需要 comma four 或 comma 3X 加上commaChestnut和選擇器 21+。",
+          "bestFor": "實驗對比；被光速2取代。",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/e001cd183c66e144cd09fcc11f5019cd6185f000/docs/driving_models_chestnut_v28.json",
           "modelRef": "e4acf619d4eb8b726fc405c264109310ac2951df",
           "shortName": "LSM",
           "minimumSelectorVersion": 21,
           "testedOn": [
-            "Kia EV6 (year not specified)"
+            "Kia EV6",
+            "Honda (PID steering)",
+            "Tesla"
           ],
-          "positives": [],
-          "negatives": [],
+          "positives": [
+            "與早期的大型車型相比，改進了巡航速度感和煞車響應",
+            "Tesla 控制裝置可實現穩定的高速公路穩定性，不會出現振盪"
+          ],
+          "negatives": [
+            "PID 轉向本田車在停車時出現低速掃乒乓球和車輪急動",
+            "一些設置報告了高速公路振蕩的累積，並且對環島的信心不如火車軌道"
+          ],
           "forumUrl": "https://community.sunnypilot.ai/t/light-speed-model-october-29-2026/7645",
           "communityScore": 38,
           "totalVotes": 4,
@@ -991,30 +1029,51 @@
         {
           "name": "Light Speed 2",
           "date": "November 04, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "CHESTNUT DEFAULT",
           "tags": [
             "Big Model",
             "Chestnut",
             "Deep RL",
-            "Experimental"
+            "Longitudinal"
           ],
-          "communityScore": 92,
+          "communityScore": 91,
           "totalVotes": 8,
           "sentiment": {
             "great": 63,
-            "good": 38,
+            "good": 37,
             "ok": 0,
             "bad": 0
           },
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "Chestnut eGPU日常測試&實驗縱向",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "b92fc4828664f8767bce5e92f1630ed319cbe509",
           "shortName": "LS2",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/7722"
+          "testedOn": [
+            "2022 Kia EV6",
+            "2024 Kia EV9",
+            "2021 Tesla Model 3",
+            "2024 Ford Mustang Mach-E Rally",
+            "2022 Ford F-150 Lightning",
+            "2023 Hyundai Elantra",
+            "2024 Hyundai Ioniq 5",
+            "2023 Chevy Bolt 2LT"
+          ],
+          "positives": [
+            "平滑的實驗性縱向煞車和彎道周圍的早期紅燈偵測（EV9、EV6）",
+            "消除了早期大型車型上出現的低速轉向抖動",
+            "比 Light Speed v1 和 Fairy Tale v1（F-150 Lightning，型號 3）更強的車道線鎖定和穩定性",
+            "在實驗模式下清晰地繞過轉彎車輛和交通"
+          ],
+          "negatives": [
+            "某些車輛（EV6、Model 3）仍會切入車道線或在較急的彎道上行駛得稍寬",
+            "在沒有領頭車輛的情況下從停車處加速緩慢",
+            "野馬 Mach-E 拉力賽上的中速街道擁塞報道"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7722",
+          "consensus": "Comma 的 Chestnut 默认大模型是根据自己的训练运行构建的，训练步骤是 Light Speed v1 的两倍。在 8 名 Discourse 民意調查選民中獲得 92/100 的支持（5 名優秀，3 名良好；8 票中的 7 票默認合併），並在 99 條 StarPilot 論壇消息中獲得強烈好評。駕駛者強調了平穩的實驗性縱向控制、早期的彎道感知交通燈偵測、減少的低速晃動以及自信的車道鎖定，儘管有些人仍然報告在彎道上抄近路或漂移。",
+          "note": "從 openpilot 提交 b92fc48 建置。需要 comma four 或 comma 3X 以及commaChestnut（或 JetLink）。 StarPilot 使用者指出，它在穩定性和縱向感覺方面優於 Fairy Tale v1。",
+          "steeringFeel": "Stable"
         },
         {
           "name": "Fidx Driving Model",
@@ -1026,7 +1085,7 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "早期Chestnut實驗測試。",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "3471915de772c645d60a563cc3c335b17da1fe0b",
           "shortName": "FDM",
@@ -1034,6 +1093,7 @@
           "testedOn": [],
           "positives": [],
           "negatives": [],
+          "forumUrl": "https://community.sunnypilot.ai/t/7959",
           "communityScore": 25,
           "totalVotes": 2,
           "sentiment": {
@@ -1042,7 +1102,8 @@
             "ok": 50,
             "bad": 50
           },
-          "forumUrl": "https://community.sunnypilot.ai/t/7959"
+          "consensus": "11 月初，從 openpilot 提交 3471915 構建Chestnut 大模型。兩名早期 Discourse 民意調查投票者將其評為 3 – 好和 2 – 差，尚未有詳細的 StarPilot 或論壇駕駛報告。",
+          "note": "從 openpilot 提交 3471915 建置。需要 comma four 或 comma 3X 加上commaChestnut和選擇器 21+。"
         },
         {
           "name": "Fairy tale model",
@@ -1054,14 +1115,27 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "Experimental Chestnut comparison",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "57a0a395cad83c026405fa460e5e542791d1ffd1",
           "shortName": "FTM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2024 Ford Mustang Mach-E Rally",
+            "2024 Hyundai Ioniq 5",
+            "2022 Kia EV6",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV",
+            "2024 Kia EV9"
+          ],
+          "positives": [
+            "在建築桶和障礙物周圍主動變換車道",
+            "轉彎反應靈敏，願意在車流中更緊密地跟隨"
+          ],
+          "negatives": [
+            "Ioniq 5 和 EV6 報告紅燈延遲煞車和停止領先車輛",
+            "在某些彎道上轉彎過於激進"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7961",
           "communityScore": 50,
           "totalVotes": 1,
           "sentiment": {
@@ -1070,7 +1144,9 @@
             "ok": 100,
             "bad": 0
           },
-          "forumUrl": "https://community.sunnypilot.ai/t/7961"
+          "consensus": "11 月中旬，Chestnut 大模型閃現出強烈的場景理解能力——StarPilot 測試人員注意到，施工桶式變換車道避讓和良好的彎道轉彎都很順利——但由於激進的入角和紅燈時明顯晚剎車以及停止領先而受到阻礙。",
+          "note": "根據 openpilot 提交 57a0a39 建置。很快就被 Fairy Tale Model v1.1 取代；許多 StarPilot Chestnut/JetLink 測試儀恢復到光速 2。",
+          "steeringFeel": "Aggressive"
         },
         {
           "name": "Fairy Tale Model v1.1",
@@ -1082,14 +1158,29 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "高速公路與蜿蜒道路Chestnut測試",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "be5faaedf153f7f1d1303d2b74f20b1b784605aa",
           "shortName": "FTMV1.1",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2022 Kia EV6",
+            "2025 Honda Accord Hybrid",
+            "2023 Chevy Bolt 2LT",
+            "2017 Chevy Bolt",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV",
+            "JetLink iPad Pro M2"
+          ],
+          "positives": [
+            "在筆直和蜿蜒的高速公路上居中且更平滑（EV6、Bolt/Niro）",
+            "與早期的大型型號相比，改進了交叉口轉彎啟動",
+            "2025 雅閣混合動力車沒有低速轉向振蕩的報告"
+          ],
+          "negatives": [
+            "即使使用 Blendful，在後路轉彎時也傾向於偏離車道中心並偏離中心",
+            "除非啟用停止線輔助，否則在某些設定中會超出停止線",
+            "緩慢縱向發射留下紅燈"
+          ],
           "forumUrl": "https://community.sunnypilot.ai/t/7994",
           "communityScore": 75,
           "totalVotes": 4,
@@ -1098,6 +1189,43 @@
             "good": 50,
             "ok": 25,
             "bad": 0
+          },
+          "consensus": "對 Fairy Tale 的精緻更新，在 Discourse 上獲得 75/100 的評分（4 位投票者；5 名投票者與默認投票者中的 4 名更喜歡它）以及 45 條sunnypilot 和 13 條 StarPilot Discord 訊息。 StarPilot 駕駛報告高速公路居中平穩且轉彎啟動更乾淨，而 sunnypilot 測試人員報告偏離中心車道漂移（即使使用 Blendful）和越過停止線，除非啟用停止線輔助。",
+          "note": "由 openpilot 提交 be5faae 建置。需要 comma four 或 comma 3X 以及commaChestnut（或 JetLink）。如果遇到停止線超調，請與停止線輔助配對。",
+          "steeringFeel": "Smooth"
+        },
+        {
+          "name": "Fairy Tale 2",
+          "date": "November 28, 2026",
+          "badge": "STARPILOT / HF",
+          "tags": [
+            "Big Model",
+            "Chestnut",
+            "Deep RL",
+            "Longitudinal"
+          ],
+          "consensus": "在 sunnypilot 明顯包含之前，透過 HuggingFace 在 StarPilot (#driven-models) 中追蹤了 11 月底的大型模型掉落。測試人員強調非常強大、自然的縱向控制，而橫向接收則因汽車和設置而異：啟用橫向平滑功能的 2023 CX-5 測試人員稱讚其平穩、智能的車道定位，而 2017 年 Bolt 測試人員則經歷了高速公路乒乓球和弱車道依從性。",
+          "note": "HuggingFace 參考號 2e54b310-8aec-4921-940d-050e97d73506。需要 Chestnut eGPU 或 JetLink；Mazda CX-5 測試人員建議啟用橫向平滑。",
+          "bestFor": "縱向測試和調整 eGPU/JetLink 設定",
+          "steeringFeel": "Varies",
+          "testedOn": [
+            "2023 Mazda CX-5 (JetLink)",
+            "2017 Chevy Bolt"
+          ],
+          "positives": [
+            "非常強大、自信的縱向煞車和速度控制",
+            "啟用橫向平滑功能後，CX-5 上的平滑智慧橫向追蹤"
+          ],
+          "negatives": [
+            "沒有橫向平滑的 2017 Bolt 報告了公路乒乓球和鬆散車道遵守情況"
+          ],
+          "communityScore": 39,
+          "totalVotes": 9,
+          "sentiment": {
+            "great": 0,
+            "good": 0,
+            "ok": 78,
+            "bad": 22
           }
         },
         {
@@ -1110,35 +1238,61 @@
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "種植Chestnut高速公路和混合測試。",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "f50b5f1923deb9cd553b91dfac8f52ffa9c3420b",
           "shortName": "ED",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/7992"
+          "testedOn": [
+            "2025 Honda Accord Hybrid"
+          ],
+          "positives": [
+            "被早期 sunnypilot Discord 測試者稱為“迄今為止最喜歡的大模型”",
+            "採用 Blendful 技術的 2025 Accord Hybrid 帶來穩定、高信心的轉向感"
+          ],
+          "negatives": [
+            "樣本量小；早期正向的 Accord 報告使用了 MVL 前叉輔助系統（Blendful、Stop-Line Assist）"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7992",
+          "consensus": "11 月下旬，來自 openpilot 的 Chestnut 大模型提交 f50b5f1。早期的 Discourse 民意調查顯示，與預設相比，有 1 名更好，1 名大致相同（總共 3 名投票者），早期的sunnypilotDiscord 測試人員給予了它強烈的讚揚，有人稱其為“迄今為止最喜歡的大型車型”，而 2025 款 Accord Hybrid 測試人員則稱讚其駕駛時與 Blendful 和沈穩時的自信的駕駛。",
+          "note": "從 openpilot 提交 f50b5f1 建置。需要 comma four 或 comma 3X 加上commaChestnut和選擇器 21+。",
+          "steeringFeel": "Planted"
         },
         {
           "name": "Warthog Model",
           "date": "December 02, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "NEW RELEASE",
           "tags": [
             "Big Model",
             "Chestnut",
             "Deep RL",
             "Experimental"
           ],
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "Bleeding-edge Chestnut testing.",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_chestnut_v28.json",
           "modelRef": "8c01fe6b1f05305c05a6bdb9f5f058d642d5d72e",
           "shortName": "WM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/8756"
+          "testedOn": [
+            "2025 Honda Accord Hybrid"
+          ],
+          "positives": [
+            "2025 年初雅閣混合動力測試儀稱讚一般駕駛感覺為“天堂般”"
+          ],
+          "negatives": [
+            "2025 雅閣混合動力車衝過 3 個停車標誌並關閉停車線輔助系統"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/8756",
+          "consensus": "2026 年 Deep RL 系列中最新的 2026 年 12 月Chestnut 大模型（提交 8c01fe6）。可在 dev/master/staging-chestnut 分支上使用； 2025 年雅閣混合動力車上的一位早期sunnypilotDiscord 測試員將其總體駕駛描述為“天堂般”，同時注意到當停止線輔助功能關閉時，出現了 3 次停車標誌超調。",
+          "note": "從 openpilot 提交 8c01fe6 建置。需要 comma four 或 comma 3X 加上commaChestnut和選擇器 21+。如果測試停車標誌，請與 Stop-Line Assist 配對。",
+          "communityScore": 50,
+          "totalVotes": 7,
+          "sentiment": {
+            "great": 0,
+            "good": 0,
+            "ok": 100,
+            "bad": 0
+          }
         }
       ]
     },
@@ -1489,13 +1643,13 @@
             "Highway",
             "Vehicle-Dependent"
           ],
-          "communityScore": 60,
+          "communityScore": 61,
           "totalVotes": 55,
           "sentiment": {
-            "great": 16,
+            "great": 17,
             "good": 40,
             "ok": 27,
-            "bad": 17
+            "bad": 16
           },
           "consensus": "基於WMI V12架構，有細微差別。顯示出改進的紅燈停止行爲以及低速時更少的乒乓現象。然而，多個用戶報告轉彎時出現明顯的轉向過度問題，尤其是在配備低扭矩 EPS 的 Toyota 車輛上。近距離硬剎車和紅燈爬行也是值得注意的缺點。",
           "note": "車輛相關：在 Hyundai Ioniq 5 上受到好評，但在 Toyota RAV4 Prime 上表現不佳。如果存在轉向過度的問題，請考慮啓用“轉彎時橫向暫停”。",
@@ -1578,13 +1732,13 @@
             "Experimental",
             "Stable"
           ],
-          "communityScore": 73,
+          "communityScore": 72,
           "totalVotes": 35,
           "sentiment": {
             "great": 43,
             "good": 20,
-            "ok": 29,
-            "bad": 8
+            "ok": 28,
+            "bad": 9
           },
           "consensus": "可能是“太空貓”或“穩定控制”變體。測試新的穩定性算法。",
           "note": "如果你想要一些不同的東西，值得嘗試。",
@@ -1608,13 +1762,13 @@
             "C4 Default",
             "2025+"
           ],
-          "communityScore": 71,
+          "communityScore": 72,
           "totalVotes": 14,
           "sentiment": {
-            "great": 21,
+            "great": 22,
             "good": 57,
             "ok": 14,
-            "bad": 8
+            "bad": 7
           },
           "consensus": "較新的 2025+ 平臺（例如 Kia K4）的可靠選擇。目前Comma 4硬件上默認預裝的型號。因其在現代 ADAS 架構上的穩定性和預測行爲而受到青睞。",
           "bestFor": "混合駕駛",
@@ -1635,11 +1789,11 @@
           "tags": [
             "Smart"
           ],
-          "communityScore": 92,
+          "communityScore": 91,
           "totalVotes": 16,
           "sentiment": {
             "great": 63,
-            "good": 38,
+            "good": 37,
             "ok": 0,
             "bad": 0
           },
@@ -1712,8 +1866,8 @@
             "Urban",
             "Off-Policy"
           ],
-          "consensus": "在 OP 模型系列中具有擴展的神經網絡架構。在混亂的城市駕駛和多車道交叉口提供卓越的空間感知，但需要現代 comma 4 硬件來實現最佳計算延遲。",
-          "note": "針對 Comma 4 進行了優化。推薦用於人口稠密的郊區和城市環境。",
+          "consensus": "在 OP 模型系列中具有擴展的神經網路架構。話語民意調查選民的態度很嚴厲（17/100 投 3 票），v1 和 v2 駕駛員的 106 條 StarPilot 訊息中指出，駕駛員強烈的鄰裡轉彎預期以及低速轉向擺動/扭矩限制碰撞以及在直道上傾斜轉彎的傾向。",
+          "note": "針對 Comma 4 進行了最佳化。如果遇到持續的轉向修正，StarPilot Bolt 測試人員建議將 kP 或橫向加速度降低 5-8%。",
           "communityScore": 45,
           "totalVotes": 5,
           "sentiment": {
@@ -1724,28 +1878,33 @@
           },
           "bestFor": "城市/混合駕駛",
           "steeringFeel": "Confident",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/op-model-16-deep-june-03-2026/6557",
+          "modelRef": "f02d134f40f5e7be22b182af21b438915a47600e",
+          "shortName": "OPM16D",
+          "minimumSelectorVersion": 21,
           "testedOn": [
             "2025 Kia K4",
             "2024 Honda Civic",
             "Toyota Prius (2023+)",
+            "2027 Hyundai Ioniq 5 LTD",
+            "2019 Chevy Volt",
+            "2022 Ford F-150 Lightning",
+            "2022 Kia EV6",
             "comma 4"
           ],
           "positives": [
-            "顯着改善多車道意識和交叉口跟蹤",
+            "主動鄰裡 90 度轉彎預期（尤其是在 v2 中）",
             "很好地處理複雜的道路標記和建築桶",
-            "中速轉彎時可靠的轉向扭矩"
+            "2019 年 Bolt 調整後的寒冷高速公路車道居中報道"
           ],
           "negatives": [
-            "較舊的 comma 3X 硬件上的計算開銷較高",
-            "可以爲靠近路邊的行人突然剎車"
+            "低速轉向擺動和快速修正可能會達到轉向扭矩限制（Volt、Lightning）",
+            "v2 低速直道上過度急切的轉彎預期",
+            "較舊的 comma 3X 硬件上的計算開銷較高"
           ],
           "routesDriven": 468,
-          "fleetRank": 30,
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "f02d134f40f5e7be22b182af21b438915a47600e",
-          "shortName": "OPM16D",
-          "minimumSelectorVersion": 21
+          "fleetRank": 30
         },
         {
           "name": "Michael RL V2",
@@ -1756,8 +1915,8 @@
             "Natural",
             "Experimental"
           ],
-          "consensus": "繼 Deep_RL V3 之後，強化學習駕駛模型的下一步發展。提供異常自然的方向盤運動和主動的彎道預測，緊密模仿人類駕駛動態。",
-          "note": "最適合 openpilot 實驗分支和駕駛員，他們更喜歡流暢、類人的動態而不是剛性的居中。",
+          "consensus": "Michael RL 系列的演變，在 Discourse 上提供 67/100 的評分，並在 22 個訊息中提供混合到正面的 StarPilot 回饋。 Palisade 和 Volt 測試人員報告稱，與 WMI11 相比，可用轉彎扭矩更高（幾乎完成 90 度轉彎和環形交叉路口），紅綠燈停車也得到改善，而 Golf R 和 Bolt 測試人員報告稱，右側擁抱、變換車道較弱，以及交叉路口轉彎處的速度下降太小。",
+          "note": "最適合實驗測試； Volt 驅動程式報告在重置/重新學習摩擦後穩定性更好。",
           "communityScore": 67,
           "totalVotes": 3,
           "sentiment": {
@@ -1768,28 +1927,30 @@
           },
           "bestFor": "自然的類人駕駛",
           "steeringFeel": "Natural",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/michael-rl-v2-july-18-2026/6558",
+          "modelRef": "37b38bf738edfb1daa6875255f581e5fc9b0a258",
+          "shortName": "MRLV2",
+          "minimumSelectorVersion": 21,
           "testedOn": [
             "comma 4",
             "Toyota Corolla",
-            "Hyundai Palisade",
-            "Subaru Outback"
+            "2023 Hyundai Palisade",
+            "2023 Chevy Bolt EV",
+            "2017 Chevy Volt",
+            "2017 VW Golf R"
           ],
           "positives": [
-            "具有直觀內角頂點的類人車道定位",
-            "漸進且平穩的縱向制動預期",
-            "流體轉向校正，無需機械微調"
+            "更強的轉彎扭矩，能夠嘗試 90 度轉彎和環島 (Palisade)",
+            "與 WMI11 相比，平滑、有競爭力的縱向感覺以及更願意在紅燈處停車",
+            "流暢的轉向轉換，無需突然輸入"
           ],
           "negatives": [
-            "可以比基於規則的模型稍微走捷徑",
-            "當車道標記突然分開或終止時偶爾會猶豫"
+            "據報道，大眾高爾夫 R 的變換車道能力較弱且橫向權威過軟",
+            "Bolt EV 緊貼右車道並在交叉路口轉彎時減速最小 (Volt)"
           ],
           "routesDriven": 361,
-          "fleetRank": 34,
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "37b38bf738edfb1daa6875255f581e5fc9b0a258",
-          "shortName": "MRLV2",
-          "minimumSelectorVersion": 21
+          "fleetRank": 34
         },
         {
           "name": "Rebel Legion Model",
@@ -1800,8 +1961,8 @@
             "Stable",
             "Experimental"
           ],
-          "consensus": "叛逆者系列的孿生兄弟，專注於高速公路。用激進的轉向扭矩換取穩定的直線跟蹤和平滑的車道變換，同時將漂移降至最低。",
-          "note": "推薦給尋找早期 WMI 型號的更沉穩替代品的高速公路通勤者。",
+          "consensus": "Rebel 系列中的先驅，Discourse 中的接收情況不同（50/100，2 票）和 21 個 StarPilot 訊息。福特 Lightning 測試員喜歡它在領先位置後面停車和左轉信心，但索納塔混合動力車和高爾夫 R 測試員報告了左線騎行、方向盤擺動、錯過變換車道以及無提示的 45 英里/小時幻影左轉嘗試。",
+          "note": "早期Rebel系列型號；大多數 StarPilot 用戶轉向 Rebellious Hope 或 Pop v2。",
           "communityScore": 50,
           "totalVotes": 2,
           "sentiment": {
@@ -1810,31 +1971,32 @@
             "ok": 0,
             "bad": 50
           },
-          "bestFor": "高速公路通勤",
+          "bestFor": "Experimental Testing",
           "steeringFeel": "Balanced",
-          "forumUrl": "https://community.sunnypilot.ai/t/rebel-legion-model-july-22-2026/6559",
-          "testedOn": [
-            "Hyundai Ioniq 5",
-            "Kia EV6",
-            "Toyota RAV4 Prime",
-            "Honda CR-V",
-            "comma 4"
-          ],
-          "positives": [
-            "鎖定高速公路居中，最大限度減少漂移",
-            "openpilot 變道期間平滑車道轉換",
-            "保守的前車跟隨距離"
-          ],
-          "negatives": [
-            "與 Rebellious Hope 相比，在城市急轉彎時不那麼激進",
-            "完全停止後的加速相對保守"
-          ],
-          "routesDriven": 35,
-          "fleetRank": 58,
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/rebel-legion-model-july-22-2026/6559",
           "modelRef": "2895346746634d7eec0ee749f946c87039948a25",
           "shortName": "RLM",
-          "minimumSelectorVersion": 21
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "Hyundai Ioniq 5",
+            "2022 Hyundai Sonata Hybrid",
+            "2022 Ford F-150 Lightning",
+            "2017 VW Golf R",
+            "2024 Kia EV9",
+            "2017 Chevy Bolt Premier"
+          ],
+          "positives": [
+            "在領先車輛後方良好停車（F-150 Lightning）",
+            "與早期版本相比，左轉啟動更有自信"
+          ],
+          "negatives": [
+            "2022 年索納塔混合動力車出現左車道騎行和轉向振蕩的報告",
+            "大眾高爾夫 R 的中心不良和錯過變換車道的報導",
+            "一名 StarPilot 報告稱，以 45 英里/小時的速度出現無提示左轉拉力"
+          ],
+          "routesDriven": 35,
+          "fleetRank": 58
         },
         {
           "name": "Get Your Hopes Up Model",
@@ -1845,8 +2007,8 @@
             "Curves",
             "Deep RL"
           ],
-          "consensus": "叛逆系列中叛逆希望的早期前身。探索具有響應性橫向輸入的高角度曲線跟蹤。",
-          "note": "叛逆希望的前身。建議測試 Rebellious Hope 的最新改進。",
+          "consensus": "叛逆希望的前身（18 個 Discourse 投票中 65/100；26 個 StarPilot 訊息）。 StarPilot 測試人員稱讚其強大的橫向跟踪、提前轉向以及比 Rebel Legion 更好的紅綠燈/縱向行為，儘管起亞 EV9 測試人員報告稱，在距離停止線約 15 英尺處停止，並且在沒有強制停止的情況下滾動停止標誌。",
+          "note": "叛逆的希望（StarPilot 中的 GYHU）的前身。橫向權威強；檢查重型 SUV 的縱向停車線距離。",
           "communityScore": 100,
           "totalVotes": 1,
           "sentiment": {
@@ -1857,25 +2019,29 @@
           },
           "bestFor": "曲線與實驗",
           "steeringFeel": "Firm",
-          "forumUrl": "https://community.sunnypilot.ai/t/get-your-hopes-up-model-july-25-2026/6761",
-          "testedOn": [
-            "comma 4",
-            "Hyundai Ioniq 5",
-            "2024 Ford Escape"
-          ],
-          "positives": [
-            "良好的曲線轉彎",
-            "主動轉向接合"
-          ],
-          "negatives": [
-            "部分車輛低速漂移"
-          ],
-          "routesDriven": 207,
-          "fleetRank": 41,
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/get-your-hopes-up-model-july-25-2026/6761",
           "modelRef": "574735edc6e1aafdc2a69395f9a32e7f5cc4b62b",
           "shortName": "GYHUM",
-          "minimumSelectorVersion": 21
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "comma 4",
+            "2021 Toyota Prius Prime",
+            "2022 Ford F-150 Lightning",
+            "2023 Kia EV6 GT-Line",
+            "2024 Kia EV9",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV"
+          ],
+          "positives": [
+            "快速、果斷的彎道轉彎和強大的側向保持力（Lightning、EV6 GT-Line）",
+            "Prius Prime 上的紅綠燈停車可靠，並且縱向比 Bolt/Niro 的 Rebellious Hope 更好"
+          ],
+          "negatives": [
+            "Kia EV9 上可在距離線路約 15 英尺處停止，並且無需強制停止即可滾動停止標誌",
+            "在洛杉磯擁擠的交通和猶豫的彎道變換車道中保持保守的跟車距離"
+          ],
+          "routesDriven": 207,
+          "fleetRank": 41
         },
         {
           "name": "Rebellious Hope Model",
@@ -1886,8 +2052,8 @@
             "Curves",
             "Torque-Assist"
           ],
-          "consensus": "設計用於處理超出車輛扭矩限制的激進轉彎，而不會像 CD210 那樣衝破車道線。儘管有些車輛會出現低速橫向乒乓球現象，但在轉彎時仍可提供強大的車道保持能力。",
-          "note": "非常適合具有挑戰性曲線的路線。如果遇到低速漂移，請在低速時切換橫向暫停。",
+          "consensus": "儘管 11 票 Discourse 民意調查 (38/100) 兩極分化，但 StarPilot 仍受到主要社群的喜愛，涉及 30 多輛汽車，共發布了 271 條論壇消息。 Ioniq 5、Ioniq 6、EV9 和 Model 3 的公路定心、乾淨利落的 90 度轉彎而不切斷路緣以及強勁的前車減速效果受到稱讚，但轉向信號燈變換車道可以忽略不計，一些伊蘭特/雷克薩斯/豐田駕駛員會看到速度超過 45 英里/小時的轉向抖動或低速乒乓球現象。",
+          "note": "廣泛用作 StarPilot 中的日常驅動程式（v7 後備最愛）。如果遇到低速漂移，請切換低速橫向暫停。",
           "communityScore": 38,
           "totalVotes": 11,
           "sentiment": {
@@ -1896,30 +2062,35 @@
             "ok": 27,
             "bad": 46
           },
-          "bestFor": "彎曲道路/輔助轉彎",
+          "bestFor": "彎曲道路/日常混合駕駛",
           "steeringFeel": "Firm",
-          "forumUrl": "https://community.sunnypilot.ai/t/rebellious-hope-model-july-27-2026/6560",
-          "testedOn": [
-            "2023 Lexus RC 350",
-            "Hyundai Ioniq 5",
-            "Honda Civic Hybrid",
-            "comma 4"
-          ],
-          "positives": [
-            "在高扭矩輔助轉彎過程中保持車道線完整性優於 CD210",
-            "進行劇烈彎道時，有牢固的中心感覺",
-            "可預測的轉彎減速曲線"
-          ],
-          "negatives": [
-            "Lexus 和一些 Toyota 平臺上報告低速橫向乒乓/振盪",
-            "當駕駛員幹預扭矩限制轉彎時，過渡會略微不穩定"
-          ],
-          "routesDriven": 893,
-          "fleetRank": 22,
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
+          "forumUrl": "https://community.sunnypilot.ai/t/rebellious-hope-model-july-27-2026/6560",
           "modelRef": "93f5aa469a72b7621aef7da7901c100e0113e4d9",
           "shortName": "RHM",
-          "minimumSelectorVersion": 21
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "2022–2023 Hyundai Ioniq 5",
+            "2025 Hyundai Ioniq 6",
+            "2024 Kia EV9",
+            "2021 Tesla Model 3",
+            "2023 Hyundai Elantra",
+            "2023 Lexus RC 350",
+            "2022 Ford F-150 Lightning",
+            "2023 Chevy Bolt EUV"
+          ],
+          "positives": [
+            "乾淨的 90 度轉彎，不會過早切入或過度校正（Ioniq 5、EV9）",
+            "固定車道居中且一致的前車偵測/減速（Ioniq 6、Model 3）",
+            "在清晰可見的情況下，紅燈始終以 45 英里/小時及以下的速度停止"
+          ],
+          "negatives": [
+            "低速乒乓球（Lexus/Toyota）和偶爾 >45 英里/小時的轉向擺動（伊蘭特）",
+            "在某些設定中傾向於忽略或忽略轉彎中途的轉向訊號 (Ioniq 5)",
+            "猶豫的綠燈發射和可見度敏感的紅光檢測"
+          ],
+          "routesDriven": 893,
+          "fleetRank": 22
         },
         {
           "name": "Terrible Super Fantastic Do Over Model",
@@ -1927,7 +2098,8 @@
           "badge": "NEW",
           "tags": [
             "Experimental",
-            "Mixed Sentiment"
+            "Mixed Sentiment",
+            "Longitudinal"
           ],
           "communityScore": 66,
           "totalVotes": 20,
@@ -1937,25 +2109,28 @@
             "ok": 25,
             "bad": 15
           },
-          "consensus": "12 票民意調查結果呈現分歧：58% 的人認爲“好”或“更好”，但四分之一的人認爲“不好”或“糟糕”。縱向是最強的一半——在走走停停的交通中被稱爲“真正令人印象深刻”。橫向是較弱的一半，有報道稱，它會緊貼彎道內側，根本無法通過交叉路口轉彎，而且轉彎時會漂移到足以越野的程度。",
-          "note": "8月12日Terrible Super Fantastic Model的重新剪輯。反饋是兩極分化的，而不是冷淡的——投票集中在兩端，所以預計結果取決於車輛。",
+          "consensus": "Discourse（66/100，19 票）和 70 個 StarPilot 訊息的接收情況不一。縱向行駛被廣泛讚譽為平穩且具有交通能力（凱美瑞 XLE、高爾夫 R、Ioniq 6），但橫向行駛經常引起人們抱怨持續左車道擁抱（Bolt EUV、Niro PHEV、Pacifica Hybrid）和在彎道上漂移。",
+          "note": "8 月 12 日可怕超級神奇模型的重新剪輯，與 RDFv4 共享相同的基礎系列。非常依賴車輛的橫向。",
           "bestFor": "高速公路/走走停停",
           "steeringFeel": "Light",
           "forumUrl": "https://community.sunnypilot.ai/t/terrible-super-fantastic-do-over-model-august-15-2026/6765",
           "testedOn": [
-            "2023 Ioniq 6",
-            "Chevy Bolt EUV",
-            "Kia Niro PHEV",
-            "VW Golf R"
+            "2023 Hyundai Ioniq 6",
+            "2023 Chevy Bolt EUV",
+            "2022 Kia Niro PHEV",
+            "2017 VW Golf R",
+            "2023 Toyota Camry XLE",
+            "2022 Chrysler Pacifica Hybrid",
+            "2018 Honda Clarity"
           ],
           "positives": [
-            "縱向被譽爲迄今爲止最平滑的之一；看到前方停住的導線和燈光，沒有猛烈的剎車刺痛",
-            "在交通繁忙的情況下令人印象深刻的平穩走走停停的巡航",
-            "58% 的社羣民意調查評級爲“好”或“優秀”"
+            "縱向被譽為在走走停停的交通中最平穩的道路之一，沒有刺耳的煞車刺痛",
+            "58% 的 Discourse 民意調查評級為“好”或“優秀”",
+            "在凱美瑞和高爾夫 R 上平穩地處理前車跟隨"
           ],
           "negatives": [
-            "多輛車行駛太靠近目前車道左邊界，靠近車道線以下 6 mph 徘徊",
-            "在急彎和交叉路口轉彎時馬虎，需要偶爾由駕駛員接管"
+            "強烈的左車道擁抱，在低於 6 英里/小時的線附近徘徊（Bolt EUV、Bolt/Niro）",
+            "傾向於跟隨轉彎線索或在寬闊的曲線上漂移； Pacifica/Golf R 車手首選 Pop v2 橫向"
           ],
           "routesDriven": 3,
           "fleetRank": 89
@@ -1967,11 +2142,24 @@
           "tags": [
             "Experimental"
           ],
-          "consensus": "八月中旬標準硬件下降，三天後被“重做”重新剪輯取代。",
+          "consensus": "8 月中旬的標準硬體下降（3 個 Discourse 投票、85 個 StarPilot 訊息中的 33/100），三天後被“Do Over”重新剪輯取代。 StarPilot 測試人員注意到，在遠處停止的領先位置上的強勁制動（凱美瑞混合動力）、在不跟隨轉彎車輛的情況下穩定的車道保持（Ioniq 5）以及乾淨的最大轉彎（Bolt/Niro），儘管紅燈識別很差（Ioniq 5 LTD）並且雨中速度控制很困難。",
           "forumUrl": "https://community.sunnypilot.ai/t/terrible-super-fantastic-model-august-12-2026/6764",
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2023 Hyundai Ioniq 5",
+            "2027 Hyundai Ioniq 5 LTD",
+            "2018 Toyota Camry Hybrid",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV",
+            "2017 Chevy Volt"
+          ],
+          "positives": [
+            "為停止的領先車輛提供令人印象深刻的遠端煞車（2018 年凱美瑞混合動力車）",
+            "防止在轉彎交通後方駛入轉彎車道 (2023 Ioniq 5)",
+            "在扭力限制內乾淨地急轉彎"
+          ],
+          "negatives": [
+            "2027 Ioniq 5 LTD 報告紅燈辨識不良",
+            "在大雨中速度大幅下降（Volt 在 75 英里/小時的區域中速度為 40 英里/小時）"
+          ],
           "routesDriven": 32,
           "fleetRank": 59,
           "communityScore": 33,
@@ -1981,20 +2169,41 @@
             "good": 0,
             "ok": 0,
             "bad": 67
-          }
+          },
+          "note": "被可怕的超級神奇的重做模型取代（2026 年 8 月 15 日）。",
+          "bestFor": "實驗",
+          "steeringFeel": "Balanced"
         },
         {
           "name": "RDF Model v2",
           "date": "August 11, 2026",
           "badge": "NEW",
           "tags": [
-            "Experimental"
+            "Experimental",
+            "Longitudinal"
           ],
-          "consensus": "8月5日RDF Model的後續。標準硬件上同一系列的第二次迭代。",
+          "consensus": "8 月 5 日 RDF 模型的後續行動（21 個 Discourse 投票中的 59/100；RDF v4/v5/v6 迭代中的 170 個 StarPilot 訊息）。 StarPilot 驾驶员注意到 v4 和 v5 的交通/纵向方面有了显着改进（修复了 Sienna 上的低速侧滚问题以及 Volt 上的平滑E2E 加速/停车标志检测），而左/右车道拥抱和错过车道变更则促使一些 Sierra 和 Ioniq 5 驾驶员回到了 Pop v2。",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/rdf-model-v2-august-11-2026/6763",
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "modelRef": "35703097905a122c9f3ddf0d12889b4873d7e2a2",
+          "shortName": "RDFMV2",
+          "minimumSelectorVersion": 21,
+          "testedOn": [
+            "2025 Hyundai Ioniq 6",
+            "2022–2023 Hyundai Ioniq 5",
+            "2021–2025 Toyota Sienna",
+            "2020 GMC Sierra 3.0 / 6.2",
+            "2017 Chevy Volt",
+            "2023 Chevy Bolt EUV"
+          ],
+          "positives": [
+            "主要的走走停停縱向平滑度和交通緩慢改進（Ioniq 5、Lightning、Sienna）",
+            "v5 迭代中強大的停車標誌識別功能和快速的綠燈啟動 (Volt)"
+          ],
+          "negatives": [
+            "左/右車道擁抱取決於車輛（Ioniq 5、Sienna、Volt）",
+            "橫向權限比 Pop v2 少，卡車變換車道完成率低（Sierra 3.0）"
+          ],
           "routesDriven": 788,
           "fleetRank": 24,
           "communityScore": 59,
@@ -2005,10 +2214,9 @@
             "ok": 5,
             "bad": 28
           },
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "35703097905a122c9f3ddf0d12889b4873d7e2a2",
-          "shortName": "RDFMV2",
-          "minimumSelectorVersion": 21
+          "note": "在StarPilot中透過RDF v4/v5/v6快速迭代； RDFv4 用作 StarPilot 預設基地（也是 Polaris Vega 的基地）。",
+          "bestFor": "高速公路/走走停停",
+          "steeringFeel": "Light"
         },
         {
           "name": "RDF Model",
@@ -2020,7 +2228,7 @@
             "Highway",
             "Yassine/MVL"
           ],
-          "consensus": "由 Yassine/MVL 調校，與 POP 和 CD210 相比，縱向增益顯着。在寬闊的高速公路上提供平穩的走走停停的速度匹配和自信的曲線跟蹤。一些用戶報告說，在某些轉向設置下，高角度曲線上會出現輕微的低速橫向擺動和扭矩降低。",
+          "consensus": "由 Yassine/MVL 調整，與 POP 和 CD210 相比，縱向增益顯著（47 個 Discourse 投票為 76/100；101 個 StarPilot 訊息）。儘管重型卡車 (Sierra 6.2) 上的 StarPilot 測試人員注意到城市路邊規避扭矩較弱，而 Model 3/EV9 駕駛員注意到在沒有邊緣線的雙車道道路上緊貼中心線，並且在遠離信號燈的地方停下來，但它提供平滑的走走停停速度匹配和自信的彎道轉彎 (Bolt EV)。",
           "note": "如果驅動 Honda/Hyundai 平臺，請與最近的 MVL 調音配對。實驗模式下的縱向控制非常可靠。",
           "communityScore": 76,
           "totalVotes": 49,
@@ -2032,31 +2240,35 @@
           },
           "bestFor": "高速公路/走走停停",
           "steeringFeel": "Assertive",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/rdf-model-august-5-2026/6569",
+          "modelRef": "a95e2c25cae5fbf1afba7628bfb7acc4af59e0cc",
+          "shortName": "RDFM",
+          "minimumSelectorVersion": 21,
           "testedOn": [
             "2022 Honda Civic",
             "2024 Ioniq 5 (HDA2)",
             "2022 Rivian R1T (Angle Steering)",
             "2025 Ioniq 5N",
+            "2021 Tesla Model 3",
+            "2023 Chevy Bolt EV",
+            "2024 Kia EV9",
+            "2020 GMC Sierra 6.2",
             "comma 4"
           ],
           "positives": [
             "與 POP 和 CD210 相比，加速和停止方面有顯着改進",
             "平穩的高速公路走走停停和速度匹配",
-            "長彎道上自信的轉向動力和彎道操控",
+            "Bolt EV 上自信的初始曲線轉向和自信的掃描曲線跟踪",
             "強縱向導程檢測"
           ],
           "negatives": [
-            "放棄某些重型/角度車輛的尖銳高角度曲線（Rivian R1T）",
-            "車輛自整定時出現輕微的低速橫向振盪/擺動",
+            "放棄重型/角度車輛的急轉彎或城市轉彎（Rivian R1T、GMC Sierra 6.2）",
+            "當邊緣線缺失（模型 3）和變換車道失敗（Bolt/Niro）時，中心線擁抱",
             "垂直交通穿過路徑可能會導致突然減速"
           ],
           "routesDriven": 3248,
-          "fleetRank": 7,
-          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
-          "modelRef": "a95e2c25cae5fbf1afba7628bfb7acc4af59e0cc",
-          "shortName": "RDFM",
-          "minimumSelectorVersion": 21
+          "fleetRank": 7
         },
         {
           "name": "Cheddar Model",
@@ -2074,9 +2286,9 @@
             "ok": 4,
             "bad": 16
           },
-          "consensus": "由 YassineYousfi 打造並與預設小型模型 CD210 Model 進行投票對比的實驗性 Deep RL 小型模型。論壇整體評分目前有 9 票（4 票 Great、2 票 Good、1 票 Ok、1 票 Bad、1 票 Poor），對比投票中有 8/13 認為優於 CD210，另有 4/9 支持將其設為預設。回饋依車型配置而異：一位 2024 Hyundai Ioniq 5（HDA2）測試者回報其風格不如 TSFDOM 激進、減速停車表現更好，搭配 Blendful 與 Alpha 縱向控制時相當舒適；而一位 2026 Hyundai Ioniq 5（角度轉向）測試者則回報變換車道極慢，且在紅綠燈前單一車道分岔為多車道時會放棄並直接壓線直行。",
-          "note": "由 openpilot commit 875a6b7 建置（最初列為 CH Driving / CHD，後更名為 Cheddar / CHEDDAR）。於 Model Manager 中列在「2026 Deep RL Models」資料夾下，採用選擇器 21 與預設覆寫參數 lat .0 / long .3。需要 comma four 或 comma 3X。",
-          "bestFor": "混合駕駛",
+          "consensus": "由 YassineYousfi（最初是 CH Driving / 35% 的大型网络）构建的实验性深度强化学习小型模型，在 25 个 Discourse 投票者中获得了 76/100 的评分，同时在 StarPilot 和 sunnypilot Discord 上收到了 168 条消息。高度依賴車輛：GV60、Sienna、Aviator 和 Sierra 駕駛員稱讚其主動彎道放鬆、在線路上平穩的紅綠燈停車以及變換車道 (CX-30)，而 Bolt/Niro、MME Rally、Crosstrek 和 Peugeot e-208 駕駛員則報告了低速（<5公里/小時）轉向擺動、擁堵車道、某些車輛在十字路口轉彎/變換車道時猶豫不決以及過於急於綠燈加速進入停止的線索。",
+          "note": "由 openpilot commit 875a6b7 构建（最初列为 CH Driving / CHD，之后重命名为 Cheddar / CHEDDAR）。列在模型管理器的「2026 深度 RL 模型」下，選擇器為 21，預設覆蓋緯度 .0 / 經度 .3。重設校準修復了 EV6 測試儀的初始乒乓現象。",
+          "bestFor": "混合駕駛（取決於車輛）",
           "steeringFeel": "Balanced",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/fd27fc7/docs/driving_models_v26.json",
           "forumUrl": "https://community.sunnypilot.ai/t/cheddar-model-november-05-2026/7723",
@@ -2085,16 +2297,27 @@
           "minimumSelectorVersion": 21,
           "testedOn": [
             "2024 Hyundai Ioniq 5 (HDA2)",
-            "2026 Hyundai Ioniq 5 (Angle Steering)"
+            "2026 Hyundai Ioniq 5 (Angle Steering)",
+            "2023 Genesis GV60 Performance",
+            "2025 Toyota Sienna",
+            "2020 Lincoln Aviator",
+            "2020 Peugeot e-208",
+            "2021 Mazda CX-30",
+            "2020 GMC Sierra 3.0 / 6.2",
+            "2024 Ford Mustang Mach-E Rally",
+            "2023 Subaru Crosstrek",
+            "2022 Kia EV6",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV"
           ],
           "positives": [
-            "在對比投票中獲 13 位投票者中的 8 位評為優於預設的 CD210",
-            "在 2024 Ioniq 5（HDA2）上比 TSFDOM 更平順且減速停車表現更佳",
-            "在 Experimental Mode 下與 Blendful 及 Alpha 縱向控制搭配良好"
+            "13 位話語比較投票者中的 8 位對CD210預設值的評價好",
+            "主動曲線放鬆和平滑停止線停止（GV60、Sienna、Aviator）",
+            "Mazda CX-30 上一致的自動變換車道，Sierra 6.2 上的平滑居中"
           ],
           "negatives": [
-            "2026 Ioniq 5（角度轉向）回報變換車道緩慢且有時無法完成",
-            "在紅綠燈前單一車道分岔為多車道時會直接跨越車道線直行"
+            "據報告，標緻 e-208、Sienna 和 Stinger 出現低速（<5 公里/小時）轉向從靜止狀態開始擺動的情況",
+            "嚴重的高速公路乒乓球（Crosstrek、Sonata）和強烈的右/左車道擁抱（MME Rally、Sierra 3.0）",
+            "在 Bolt/Niro PHEV 上過於激進的綠燈啟動/緊隨其後，並錯過了分岔車道（2026 Ioniq 5）"
           ]
         },
         {
@@ -2113,15 +2336,24 @@
             "ok": 40,
             "bad": 20
           },
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "Experimental Highway Testing",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v26.json",
           "modelRef": "da491579b8ea8be37c8f14e79beb1d87ead5dbb6",
           "shortName": "SC",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/7960"
+          "testedOn": [
+            "2022 Hyundai Ioniq 5"
+          ],
+          "positives": [
+            "2022 年 Ioniq 5 上以 Blendful 為中心的低轉向擺動和堅實的高速公路"
+          ],
+          "negatives": [
+            "大多數 Discourse 比較投票者（7 人中的 3 人）認為它比 CD210 預設值更差"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/7960",
+          "consensus": "11 月中旬 Cheddar 後續行動（5 個 Discourse 民意調查投票者中的 55/100；5 個中的 1 個將預設合併）。 2022 年初，配備 Blendful 的 Ioniq 5 僅橫向測試儀報告其高速公路追蹤與 RDFv1 相當或更好，且擺動最小。",
+          "note": "根據 openpilot 提交 da49157 建置。需要 comma four 或 comma 3X 和選擇器 21+。",
+          "steeringFeel": "Balanced"
         },
         {
           "name": "Shredded cheddar",
@@ -2143,51 +2375,87 @@
         {
           "name": "Crumbly Cheddar Model",
           "date": "November 24, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "NEW RELEASE",
           "tags": [
             "Deep RL",
+            "Turns",
             "Experimental"
           ],
-          "consensus": "2026 年 11 月 Cheddar 系列中的實驗性深度 RL 小模型掉落，列在模型管理器中的「2026 深度 RL 模型」下，並直接針對 CD210 模型預設值進行輪詢。與煙熏切達乾酪模型一起發布；社群民意調查評級和車輛報告仍在收集中。",
-          "note": "根據 openpilot 提交 8892f17（簡稱 CCM）建置。在模型管理器中的“2026 深度 RL 模型”下列出，選擇器為 21。需要 comma four 或 comma 3X。",
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "consensus": "11 月底受到好評的 Cheddar 進化（11 個 Discourse 投票者中的 70/100，其中 13 人中的 8 人更喜歡它而不是CD210，9 人中的 6 人投票支持默認合併），得到 78 條 StarPilot 消息的支持。駕駛員稱讚其急速的 90 度交叉路口轉彎、以煙熏切達乾酪（MME、Rivian R1T）為中心的更乾淨的車道以及平穩的 VOACC 高速公路滑行，儘管 Stinger 和 CR-V Hybrid 上的縱向啟動緩慢，在斜坡上延遲/關閉制動和紅燈。",
+          "note": "從 openpilot 提交 8892f17 構建（最初列為煙熏切達乾酪 v2，然後重命名為脆切達乾酪）。作為未來 StarPilot Polaris 構建的計劃變基目標。",
+          "bestFor": "90° 城市轉彎和混合通勤",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/crumbly-cheddar-model-november-24-2026/8555",
           "modelRef": "8892f177ea11a9e20e5afba4cb88802b161eaf49",
           "shortName": "CCM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "communityScore": 70,
+          "testedOn": [
+            "2023 Kia EV6 GT-Line",
+            "2023 Kia Stinger",
+            "2021 Mazda CX-30",
+            "2020 Honda Accord",
+            "2024 Ford Mustang Mach-E Rally",
+            "2023 Rivian R1T",
+            "2023 Honda CR-V Sport Hybrid",
+            "2017 Chevy Bolt",
+            "2022 Hyundai Sonata Hybrid"
+          ],
+          "positives": [
+            "出色的 90 度左右路口轉彎以及紅燈停止和恢復（EV6 GT-Line）",
+            "車道居中性明顯優於煙燻/一般切達起司（MME Rally、Rivian R1T、Accord）",
+            "透過 VOACC (CX-30) 實現平穩跟隨和滑行以及強大的設定速度收斂"
+          ],
+          "negatives": [
+            "無領先情況下緩慢靜止啟動和緩慢加速（Stinger、Accord、R1T）",
+            "近距離接近/在斜坡上和紅燈時停止領先後延遲煞車（Stinger、CR-V Hybrid）",
+            "在長而平緩的高速公路彎道上產生微妙的橫向脈衝（EV6 GT-Line）"
+          ],
+          "communityScore": 71,
           "totalVotes": 11,
           "sentiment": {
             "great": 27,
-            "good": 45,
+            "good": 46,
             "ok": 18,
-            "bad": 10
-          }
+            "bad": 9
+          },
+          "steeringFeel": "Assertive"
         },
         {
           "name": "Smoked Cheddar Model",
           "date": "November 24, 2026",
           "badge": "EXPERIMENTAL",
           "tags": [
-            "2026",
-            "Master",
+            "Deep RL",
             "Experimental"
           ],
-          "consensus": "2026 年 11 月切達乾酪系列中的官方小模型掉落，列在模型管理器的「主模型」下，並直接針對 CD210 模型預設值進行投票。與 Crumbly Cheddar Model 一起發布；社群民意調查評級和車輛報告仍在收集中。",
-          "note": "從 openpilot 提交 e170f08（簡稱 SCM）建置。在模型管理器中的「主模型」下列出，選擇器為 21。需要 comma four 或 comma 3X。",
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "consensus": "11 月下旬的切達乾酪變體在 Discourse 上獲得 65/100 的評分（7 名投票者：6 名好，1 名差）和 30 條 StarPilot 訊息。與早期的 Cheddar 相比，減少了低速轉向擺動，並在紅燈時平穩停車，但會減少急轉彎，在停車/綠燈時猶豫啟動，並在幾輛車上顯示車道擁抱或 > 70 英里/小時的乒乓球。",
+          "note": "根據 openpilot 提交 e170f08（PR #39443）建置。與 Blendful 搭配使用時，Pacifica Hybrid 發球手發現中心乒乓球現象減少。",
+          "bestFor": "平穩紅燈停車/城市測試",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v25.json",
           "forumUrl": "https://community.sunnypilot.ai/t/smoked-cheddar-model-november-24-2026/8556",
           "modelRef": "e170f08049b4d91f595a0a11378b0cf030f3afb1",
           "shortName": "SCM",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
+          "testedOn": [
+            "2021 Mazda CX-30",
+            "2023 Kia Stinger",
+            "2022 Chrysler Pacifica Hybrid",
+            "2023 Tesla Model 3",
+            "2026 Hyundai Ioniq 5 (Angle Steering)",
+            "2024 Ford Mustang Mach-E Rally",
+            "2023 Chevy Bolt EV",
+            "2023 Chevy Bolt / 2022 Kia Niro PHEV"
+          ],
+          "positives": [
+            "與 CH Driving 和 Cheddar（CX-30、Stinger）相比，減少了低速轉向擺動",
+            "平穩的停車距離和乾淨的紅燈停車",
+            "與 Blendful 搭配使用時，可減少 2017 Pacifica 上的低等級公路乒乓球現象"
+          ],
+          "negatives": [
+            "快速轉彎並在停止時可以向右拉車輪（Stinger、CX-30）",
+            "不願從靜止或綠燈起步，在停車標誌處掙扎",
+            "左/右車道擁抱（Pacifica、Model 3、MME）和 Bolt/Niro 上 >70 英里/小時的乒乓球"
+          ],
           "communityScore": 65,
           "totalVotes": 7,
           "sentiment": {
@@ -2195,33 +2463,56 @@
             "good": 86,
             "ok": 0,
             "bad": 14
-          }
+          },
+          "steeringFeel": "Balanced"
         },
         {
           "name": "Chronos",
           "date": "December 02, 2026",
-          "badge": "EXPERIMENTAL",
+          "badge": "SUNNYPILOT IN-HOUSE",
           "tags": [
-            "2026",
-            "Experimental"
+            "Sunnypilot Trained",
+            "Traffic Lights",
+            "Urban",
+            "Smooth"
           ],
-          "communityScore": 79,
+          "communityScore": 80,
           "totalVotes": 11,
           "sentiment": {
-            "great": 45,
+            "great": 46,
             "good": 27,
             "ok": 27,
-            "bad": 1
+            "bad": 0
           },
-          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "bestFor": "交通燈和順暢的日常通勤",
           "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v27.json",
           "modelRef": "89881bd50b7501f90ebb5b9626b9b1271ed05b3b",
           "shortName": "CHRONOS",
           "minimumSelectorVersion": 21,
-          "testedOn": [],
-          "positives": [],
-          "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/8715"
+          "testedOn": [
+            "2022 Kia Niro EV",
+            "2027 Hyundai Ioniq 5 LTD",
+            "2020 Lincoln Aviator",
+            "2024 Kia EV6",
+            "2023 Kia EV6 GT-Line",
+            "2023 Chevy Bolt EUV",
+            "2021 Toyota Prius Prime",
+            "2022 Ford F-150 Lightning",
+            "2024 Ford Mustang Mach-E Rally"
+          ],
+          "positives": [
+            "透過專用的端到端分類器實現一流的交通燈偵測和紅燈停車",
+            "非常平滑的橫向和縱向感覺以及快速的 GPU 執行速度",
+            "10 個話語比較投票者中的 7 個對其評價優於 CD210 預設值"
+          ],
+          "negatives": [
+            "關於誤判特定 90 度轉彎或緊靠路緣的孤立報告（Ioniq 5 LTD、EV6）",
+            "StarPilot 內部回放基準稍微落後於 Polaris Vega / Vega 2 (Lincoln Aviator)"
+          ],
+          "forumUrl": "https://community.sunnypilot.ai/t/8715",
+          "consensus": "Sunnypilot 第一個內部訓練的小型駕駛模型（11 個 Discourse 投票者的 79/100，壞/差票為零，加上 sunnypilot 和 StarPilot Discord 的 335 條綜合消息）。使用約 20 萬分鐘的 IL + DAgger + RL 構建，並在 comma 的 CH Driving 視覺基礎上配備完整的端到端紅燈分類器。兩種 Discord 的駕駛員都稱讚其輕鬆的個性、頂級的紅綠燈處理、快速的 GPU 速度和平滑的橫向/縱向控制，同時注意到靠近路緣的內彎曲線擁抱、緩慢的離線加速以及偶爾的 90 度轉彎或高速公路岔路邊緣情況。",
+          "note": "根據 openpilot 提交 89881bd 建置。需要選擇器 21+ 和 comma four 或 comma 3X。由sunnypilot訓練的第一個自訂策略模型。",
+          "steeringFeel": "Smooth"
         }
       ]
     },
@@ -2437,13 +2728,13 @@
           "tags": [
             "Aggressive"
           ],
-          "communityScore": 76,
+          "communityScore": 75,
           "totalVotes": 6,
           "sentiment": {
-            "great": 67,
+            "great": 66,
             "good": 0,
             "ok": 17,
-            "bad": 16
+            "bad": 17
           },
           "consensus": "原始的“無情”模型。自信駕駛仍然很受歡迎。不如 v2 精緻，但具有原始特徵。",
           "bestFor": "激進駕駛",
@@ -2493,13 +2784,13 @@
             "Dev",
             "Experimental"
           ],
-          "communityScore": 74,
+          "communityScore": 75,
           "totalVotes": 9,
           "sentiment": {
-            "great": 44,
+            "great": 45,
             "good": 33,
             "ok": 11,
-            "bad": 12
+            "bad": 11
           },
           "consensus": "測試新的橫向規劃器算法。非常具有實驗性——對於開發人員和測試人員來說。",
           "bestFor": "發展",
@@ -3247,8 +3538,8 @@
           "sentiment": {
             "great": 13,
             "good": 38,
-            "ok": 13,
-            "bad": 36
+            "ok": 12,
+            "bad": 37
           },
           "consensus": "橫向規劃器實驗。 Planplus v2 的前身。",
           "bestFor": "發展",
@@ -3311,13 +3602,13 @@
           "tags": [
             "Community"
           ],
-          "communityScore": 81,
+          "communityScore": 80,
           "totalVotes": 28,
           "sentiment": {
             "great": 50,
-            "good": 29,
+            "good": 28,
             "ok": 18,
-            "bad": 3
+            "bad": 4
           },
           "consensus": "通用世界模型版本 9。標準性能。",
           "bestFor": "全能",
