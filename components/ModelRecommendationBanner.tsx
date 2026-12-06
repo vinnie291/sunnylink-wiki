@@ -19,8 +19,9 @@ import {
 import TranslatedText from '@/components/TranslatedText';
 import ModelSvgPreview from '@/components/ModelSvgPreview';
 import ConfidencePill from '@/components/ConfidencePill';
+import CommaDeviceToggle from '@/components/CommaDeviceToggle';
 import { useLanguage, useTextTranslation } from '@/lib/i18n';
-import { COMMA_DEVICES, saveMyCar, supportedCars, useMyCar, type CommaDevice } from '@/lib/myCar';
+import { saveMyCar, supportedCars, useMyCar, type CommaDevice } from '@/lib/myCar';
 import { vehicleModelLabel } from '@/lib/vehicleDisplay';
 import { getModelFleetStat } from '@/lib/fleetStats';
 import type { ModelRecommendationResult, EvidenceItem } from '@/lib/jevModelRecommender';
@@ -507,22 +508,18 @@ export default function ModelRecommendationBanner({
                                 </select>
                             </label>
 
-                            <label className="sm:col-span-2 text-xs font-medium text-slate-300" htmlFor={`${id}-device`}>
-                                {t('models.recDeviceOptionalLabel')}
-                                <select
-                                    id={`${id}-device`}
+                            <div className="sm:col-span-2 text-xs font-medium text-slate-300">
+                                <span id={`${id}-device-label`} className="block">
+                                    {t('models.recDeviceOptionalLabel')}
+                                </span>
+                                <CommaDeviceToggle
                                     value={device}
-                                    onChange={(e) => setDevice(e.target.value as CommaDevice | '')}
-                                    className="my-car-select mt-1.5"
-                                >
-                                    <option value="">{t('models.recAnyDevice')}</option>
-                                    {COMMA_DEVICES.map((d) => (
-                                        <option key={d} value={d}>
-                                            {tx(d)}
-                                        </option>
-                                    ))}
-                                </select>
-                            </label>
+                                    onChange={setDevice}
+                                    labelId={`${id}-device-label`}
+                                    allowDeselect
+                                    className="mt-1.5"
+                                />
+                            </div>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 pt-1">

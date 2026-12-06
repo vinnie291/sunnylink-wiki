@@ -7,7 +7,8 @@ import { useTextTranslation } from '@/lib/i18n';
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { CarFront, Check, ChevronDown, X } from 'lucide-react';
-import { COMMA_DEVICES, saveMyCar, supportedCars, useMyCar } from '../lib/myCar';
+import CommaDeviceToggle from './CommaDeviceToggle';
+import { saveMyCar, supportedCars, useMyCar } from '../lib/myCar';
 import type { CommaDevice } from '../lib/myCar';
 import { trackCarSelectorOpened } from '../lib/analytics';
 
@@ -141,11 +142,15 @@ export default function MyCarSelector({ stretch = false, showFirstVisitTip = tru
                                 {models.map(car => <option key={car.id} value={car.id}>{vehicleModelLabel(car.model, tx)}<TranslatedText text={models.filter(other => other.model === car.model).length > 1 ? ` — ${car.requiredPackage}` : ''} /></option>)}
                             </select>
                         </label>
-                        <label className="col-span-2 text-sm font-medium text-slate-300" htmlFor={`${id}-device`}><TranslatedText text={"Comma device"} /> <select id={`${id}-device`} required value={device} onChange={event => setDevice(event.target.value as CommaDevice | '')} className="my-car-select mt-2">
-                                <option value=""><TranslatedText text={"Select device"} /></option>
-                                {COMMA_DEVICES.map(value => <option key={value} value={value}><TranslatedText text={value} /></option>)}
-                            </select>
-                        </label>
+                        <div className="col-span-2 text-sm font-medium text-slate-300">
+                            <span id={`${id}-device-label`} className="block"><TranslatedText text={"Comma device"} /></span>
+                            <CommaDeviceToggle
+                                value={device}
+                                onChange={setDevice}
+                                labelId={`${id}-device-label`}
+                                className="mt-2"
+                            />
+                        </div>
                     </div>
                     {vehicle && <div className="mt-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-3 text-sm" aria-live="polite">
                         <p className="font-semibold text-slate-100"><TranslatedText text={year} /> {vehicle.make} {vehicleModelLabel(vehicle.model, tx)}</p>
