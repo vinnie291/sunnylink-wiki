@@ -843,7 +843,7 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
         }
     };
 
-    const [sortBy, setSortBy] = useState<string>('confidence-desc');
+    const [sortBy, setSortBy] = useState<string>('date-desc');
 
     const globalModelMean = useMemo(() => {
         const allModelsList = categories[0]?.models || [];
@@ -1361,11 +1361,11 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                                     cursor-pointer
                                 "
                             >
+                                <option value="date-desc">{t('settings.sortDateNewest')}</option>
+                                <option value="date-asc">{t('settings.sortDateOldest')}</option>
                                 <option value="confidence-desc">{t('settings.sortConfidence') || 'Top Rated (Confidence-Weighted)'}</option>
                                 <option value="score-desc">{t('settings.sortScoreHighLow')}</option>
                                 <option value="score-asc">{t('settings.sortScoreLowHigh')}</option>
-                                <option value="date-desc">{t('settings.sortDateNewest')}</option>
-                                <option value="date-asc">{t('settings.sortDateOldest')}</option>
                                 <option value="name-asc">{t('settings.sortNameAZ')}</option>
                                 <option value="name-desc">{t('settings.sortNameZA')}</option>
                             </select>
