@@ -1,8 +1,8 @@
 {
   "appName": "Sunnylink Model Database",
   "version": "8.4",
-  "totalModels": 152,
-  "lastUpdated": "December 10, 2026",
+  "totalModels": 153,
+  "lastUpdated": "December 11, 2026",
   "vibeGuide": {
     "chestnut_gpu": {
       "title": "La série Chestnut GPU (grands modèles)",
@@ -1378,7 +1378,15 @@
           "testedOn": [],
           "positives": [],
           "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/8834"
+          "forumUrl": "https://community.sunnypilot.ai/t/8834",
+          "communityScore": 0,
+          "totalVotes": 1,
+          "sentiment": {
+            "great": 0,
+            "good": 0,
+            "ok": 0,
+            "bad": 100
+          }
         },
         {
           "name": "Impala Model",
@@ -2706,6 +2714,32 @@
           "consensus": "Le premier modèle de petite conduite formé en interne de Sunnypilot (79/100 sur 11 électeurs Discourse avec zéro mauvais/mauvais vote, plus 335 messages combinés sur sunnypilot et StarPilot Discord). Construit en utilisant environ 200 000 minutes d'IL + DAgger + RL avec un classificateur de feu rouge complet de bout en bout au sommet de la base de vision CH Driving de Comma. Les conducteurs des deux Discords louent sa personnalité détendue, sa gestion des feux de circulation de premier ordre, sa vitesse rapide du GPU et son contrôle latéral/longitudinal fluide, tout en notant les virages intérieurs près des trottoirs, les accélérations lentes hors ligne et les virages occasionnels à 90 degrés ou les cas de bord de forks d'autoroute.",
           "note": "Construit à partir du commit openpilot 89881bd. Nécessite le sélecteur 21+ et comma four ou comma 3X. Premier modèle de politique personnalisé formé par sunnypilot.",
           "steeringFeel": "Smooth"
+        },
+        {
+          "name": "Chronos 1.1",
+          "date": "December 02, 2026",
+          "badge": "EXPERIMENTAL",
+          "tags": [
+            "2026",
+            "Experimental"
+          ],
+          "communityScore": 75,
+          "totalVotes": 2,
+          "sentiment": {
+            "great": 0,
+            "good": 100,
+            "ok": 0,
+            "bad": 0
+          },
+          "bestFor": "Premiers tests expérimentaux ; les performances ne sont pas encore vérifiées.",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v27.json",
+          "modelRef": "cc2fd49db586d9d01ef97d90a0fb98cbe11f92c2",
+          "shortName": "C1.1",
+          "minimumSelectorVersion": 21,
+          "testedOn": [],
+          "positives": [],
+          "negatives": [],
+          "forumUrl": "https://community.sunnypilot.ai/t/8878"
         }
       ]
     },

@@ -1,8 +1,8 @@
 {
   "appName": "Sunnylink Model Database",
   "version": "8.4",
-  "totalModels": 152,
-  "lastUpdated": "December 10, 2026",
+  "totalModels": 153,
+  "lastUpdated": "December 11, 2026",
   "vibeGuide": {
     "chestnut_gpu": {
       "title": "Chestnut GPU 系列（大型號）",
@@ -1378,7 +1378,15 @@
           "testedOn": [],
           "positives": [],
           "negatives": [],
-          "forumUrl": "https://community.sunnypilot.ai/t/8834"
+          "forumUrl": "https://community.sunnypilot.ai/t/8834",
+          "communityScore": 0,
+          "totalVotes": 1,
+          "sentiment": {
+            "great": 0,
+            "good": 0,
+            "ok": 0,
+            "bad": 100
+          }
         },
         {
           "name": "Impala Model",
@@ -2706,6 +2714,32 @@
           "consensus": "Sunnypilot 第一個內部訓練的小型駕駛模型（11 個 Discourse 投票者的 79/100，壞/差票為零，加上 sunnypilot 和 StarPilot Discord 的 335 條綜合消息）。使用約 20 萬分鐘的 IL + DAgger + RL 構建，並在 comma 的 CH Driving 視覺基礎上配備完整的端到端紅燈分類器。兩種 Discord 的駕駛員都稱讚其輕鬆的個性、頂級的紅綠燈處理、快速的 GPU 速度和平滑的橫向/縱向控制，同時注意到靠近路緣的內彎曲線擁抱、緩慢的離線加速以及偶爾的 90 度轉彎或高速公路岔路邊緣情況。",
           "note": "根據 openpilot 提交 89881bd 建置。需要選擇器 21+ 和 comma four 或 comma 3X。由sunnypilot訓練的第一個自訂策略模型。",
           "steeringFeel": "Smooth"
+        },
+        {
+          "name": "Chronos 1.1",
+          "date": "December 02, 2026",
+          "badge": "EXPERIMENTAL",
+          "tags": [
+            "2026",
+            "Experimental"
+          ],
+          "communityScore": 75,
+          "totalVotes": 2,
+          "sentiment": {
+            "great": 0,
+            "good": 100,
+            "ok": 0,
+            "bad": 0
+          },
+          "bestFor": "早期實驗測試；性能尚未驗證。",
+          "manifestUrl": "https://github.com/sunnypilot/sunnypilot-models/blob/gh-pages/docs/driving_models_v27.json",
+          "modelRef": "cc2fd49db586d9d01ef97d90a0fb98cbe11f92c2",
+          "shortName": "C1.1",
+          "minimumSelectorVersion": 21,
+          "testedOn": [],
+          "positives": [],
+          "negatives": [],
+          "forumUrl": "https://community.sunnypilot.ai/t/8878"
         }
       ]
     },
