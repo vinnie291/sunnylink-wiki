@@ -94,25 +94,22 @@ const DEFAULT_CONFIG: ConfigValues = {
     DrivingModel: 'Default',
     ExperimentalMode: 'False',
     DrivingPersonality: 'Standard',
-    DynamicExperimentalControl: 'False',
     DisengageOnAccelerator: 'True',
-    IsLdwEnabled: 'False',
-    RecordFront: 'True',
+    LaneDepartureWarnings: 'False',
     GsmMetered: 'True',
-    Mads: 'False',
+    MadsEnabled: 'False',
     MadsSteeringMode: 'Remain Active',
     MadsMainCruiseAllowed: 'True',
-    NNLCEnabled: 'False',
+    NeuralNetworkLateralControl: 'False',
     SelfTune: 'True',
-    LiveTorqueParamsToggle: 'True',
-    CameraOffset: 0,
+    AdjustCameraOffset: 0,
     AutoLaneChangeTimer: 'Nudge',
     AutoLaneChangeBsmDelay: 'True',
     HyundaiLongitudinalTuning: 'Off',
     TorqueControlTuneVersion: 'Default',
     TeslaCoopSteering: 'False',
     VisionBasedTurnSpeedControl: 'True',
-    MapBasedTurnSpeedControl: 'False',
+    SmartCruiseControlMap: 'False',
     SpeedLimitAssistMode: 'Information',
     SpeedLimitSource: 'Car First',
     SpeedLimitOffsetType: 'Fixed',
@@ -269,16 +266,14 @@ function SettingCard({ settingKey, meta, value, onChange, config, isCommunityDef
     // Check dependencies
     if (meta.dependencies) {
         for (const dep of meta.dependencies) {
-            let key = dep.key;
-            if (key === 'MadsEnabled') key = 'Mads';
-            if (key === 'NeuralNetworkLateralControl') key = 'NNLCEnabled';
-            
-            const depVal = config[key];
+            const depVal = config[dep.key];
             if (depVal === 'False' || depVal === 'false' || depVal === 'Off' || depVal === undefined) {
                 return null; // Hide if dependency not met
             }
         }
     }
+
+    const sliderStep = meta.step ?? (meta.min !== undefined && meta.max !== undefined && (meta.max - meta.min) <= 2 ? 0.01 : 1);
 
     return (
         <div className={`cw-setting-card rounded-xl border border-slate-700/50 bg-slate-800/40 p-4 ${isAdvanced ? 'border-l-2 border-l-purple-500/50' : ''}`}>
@@ -336,6 +331,7 @@ function SettingCard({ settingKey, meta, value, onChange, config, isCommunityDef
                             <WizardSlider
                                 value={Number(value)}
                                 min={meta.min ?? 0} max={meta.max ?? 100}
+                                step={sliderStep}
                                 unit={meta.unit}
                                 onChange={v => onChange(settingKey, v)}
                             />
@@ -603,14 +599,14 @@ function SettingsStep({
     const { t } = useLanguage();
     // Split settings into beginner/advanced
     const advancedSettingKeys = useMemo(() => new Set([
-        'NNLCEnabled', 'SelfTune', 'LiveTorqueParamsToggle', 'CameraOffset',
+        'NeuralNetworkLateralControl', 'SelfTune', 'AdjustCameraOffset',
         'HyundaiLongitudinalTuning', 'TorqueControlTuneVersion', 'TeslaCoopSteering',
-        'MapBasedTurnSpeedControl', 'SpeedLimitSource', 'SpeedLimitOffsetType', 'SpeedLimitOffsetValue',
+        'SmartCruiseControlMap', 'SpeedLimitSource', 'SpeedLimitOffsetType', 'SpeedLimitOffsetValue',
         'CustomAccIncrements', 'CustomAccShortPressIncrement', 'CustomAccLongPressIncrement',
         'DeveloperUIInfo', 'ChevronInfo', 'StandstillTimer', 'DisplayRocketFuelBar', 'SteeringArc',
         'RainbowMode', 'AutoLaneChangeBsmDelay', 'MapAdvisorySpeedLimit',
         'ToyotaEnforceFactoryLongitudinalControl', 'ToyotaStopAndGoHack', 'SubaruStopAndGo', 'SubaruStopAndGoManualParkingBrake',
-        'DynamicExperimentalControl', 'RecordFront', 'GsmMetered',
+        'GsmMetered',
         'UseMetricUnits', 'QuietMode', 'Language', 'OnroadUploads',
         'AlwaysOnDriverMonitor', 'RecordUploadDriverCamera', 'RecordUploadMicAudio',
         'GsmApn', 'GsmRoaming', 'QuickBoot', 'DisablePowerDown',
@@ -743,7 +739,7 @@ function ReviewStep({
                         value={value === undefined ? '' : Number(value)}
                         onChange={e => onChange(key, Number(e.target.value))}
                         className="bg-transparent text-xs font-sans font-medium text-slate-200 outline-none w-full hover:text-cyan-400 focus:text-cyan-400"
-                        step={meta?.step || 1}
+                        step={meta?.step ?? (meta?.min !== undefined && meta?.max !== undefined && (meta.max - meta.min) <= 2 ? 0.01 : 1)}
                         min={meta?.min}
                         max={meta?.max}
                     />
@@ -877,7 +873,7 @@ function ExportStep({ config, onBack, onRestart }: { config: ConfigValues; onBac
                     { label: t('cw.car.make') || 'Vehicle', value: config.make && config.model ? `${config.make} ${vehicleModelLabel(config.model, tx)}` : 'Custom' },
                     { label: t('cw.car.device') || 'Device', value: config.device },
                     { label: t('cw.car.model') || 'Model', value: config.DrivingModel },
-                    { label: 'MADS', value: config.Mads === 'True' ? 'On' : 'Off' },
+                    { label: 'MADS', value: config.MadsEnabled === 'True' ? 'On' : 'Off' },
                 ].map((s, i) => (
                     <div key={i} className="rounded-xl border border-slate-700/50 bg-slate-800/40 p-3 text-center">
                         <div className="text-[10px] text-slate-500 uppercase tracking-wider"><TranslatedText text={s.label} /></div>
@@ -1052,30 +1048,23 @@ export default function ConfigWizard() {
         const newConfig = { ...currentConfig };
         let changed = false;
 
-        const getNormalizedKey = (k: string) => {
-            if (k === 'MadsEnabled') return 'Mads';
-            if (k === 'NeuralNetworkLateralControl') return 'NNLCEnabled';
-            return k;
-        };
-
         // 1. Process toggles.json dependencies
         if (togglesData?.categories) {
             for (const cat of togglesData.categories) {
                 for (const s of cat.settings) {
                     const sMeta = s as SettingMeta;
                     if (sMeta.dependencies) {
-                        const normTarget = getNormalizedKey(sMeta.key);
-                        if (normTarget in newConfig) {
+                        const targetKey = sMeta.key;
+                        if (targetKey in newConfig) {
                             const depsMet = sMeta.dependencies.every((dep: { key: string }) => {
-                                const normDep = getNormalizedKey(dep.key);
-                                const val = newConfig[normDep];
+                                const val = newConfig[dep.key];
                                 return val !== undefined && val !== 'False' && val !== 'Off';
                             });
 
                             if (!depsMet) {
-                                const defVal = DEFAULT_CONFIG[normTarget] !== undefined ? DEFAULT_CONFIG[normTarget] : 'False';
-                                if (newConfig[normTarget] !== defVal && newConfig[normTarget] !== 'False') {
-                                    newConfig[normTarget] = defVal;
+                                const defVal = DEFAULT_CONFIG[targetKey] !== undefined ? DEFAULT_CONFIG[targetKey] : 'False';
+                                if (newConfig[targetKey] !== defVal && newConfig[targetKey] !== 'False') {
+                                    newConfig[targetKey] = defVal;
                                     changed = true;
                                 }
                             }
@@ -1086,10 +1075,9 @@ export default function ConfigWizard() {
         }
 
         // 2. Custom mutually exclusive pairings (Disallowed settings)
-        // NNLC disable Torque Tune variables entirely
-        if (newConfig.NNLCEnabled === 'True') {
+        // NNLC disables Torque Tune variables entirely
+        if (newConfig.NeuralNetworkLateralControl === 'True') {
             if (newConfig.SelfTune !== 'False') { newConfig.SelfTune = 'False'; changed = true; }
-            if (newConfig.LiveTorqueParamsToggle !== 'False') { newConfig.LiveTorqueParamsToggle = 'False'; changed = true; }
             if (newConfig.TorqueControlTuneVersion !== 'Default') { newConfig.TorqueControlTuneVersion = 'Default'; changed = true; }
         }
 
@@ -1108,13 +1096,19 @@ export default function ConfigWizard() {
             const keyMap: Record<string, string> = {
                 drivingModel: 'DrivingModel',
                 experimentalMode: 'ExperimentalMode',
-                mads: 'Mads',
+                mads: 'MadsEnabled',
             };
 
             for (const [bsKey, bsVal] of Object.entries(match.bestSettings)) {
                 const configKey = keyMap[bsKey] || bsKey;
                 if (configKey in DEFAULT_CONFIG) {
-                    newConfig[configKey] = bsVal;
+                    if (configKey === 'MadsEnabled') {
+                        newConfig[configKey] = /^(off|false|optional|vehicle)/i.test(bsVal) ? 'False' : 'True';
+                    } else if (configKey === 'ExperimentalMode') {
+                        newConfig[configKey] = /^(true|enabled|always on|recommended)/i.test(bsVal) ? 'True' : 'False';
+                    } else {
+                        newConfig[configKey] = bsVal;
+                    }
                     newCommunityKeys.add(configKey);
                 }
             }
@@ -1185,9 +1179,9 @@ export default function ConfigWizard() {
 
     // Setting keys per step
     const expertKeys = ['UseMetricUnits', 'QuietMode', 'Language', 'OnroadUploads', 'AlwaysOnDriverMonitor', 'RecordUploadDriverCamera', 'RecordUploadMicAudio', 'GsmApn', 'GsmRoaming', 'QuickBoot', 'DisablePowerDown', 'AlphaLongitudinal', 'DisableUpdates', 'EnableSsh', 'EnableAdb'];
-    const drivingKeys = ['DrivingModel', 'ExperimentalMode', 'DrivingPersonality', 'DynamicExperimentalControl', 'DisengageOnAccelerator', 'IsLdwEnabled', 'RecordFront', 'GsmMetered'];
-    const steeringKeys = ['Mads', 'MadsSteeringMode', 'MadsMainCruiseAllowed', 'NNLCEnabled', 'SelfTune', 'LiveTorqueParamsToggle', 'CameraOffset', 'AutoLaneChangeTimer', 'AutoLaneChangeBsmDelay', 'HyundaiLongitudinalTuning', 'TorqueControlTuneVersion', 'TeslaCoopSteering'];
-    const speedKeys = ['VisionBasedTurnSpeedControl', 'MapBasedTurnSpeedControl', 'SpeedLimitAssistMode', 'SpeedLimitSource', 'SpeedLimitOffsetType', 'SpeedLimitOffsetValue', 'MapAdvisorySpeedLimit', 'CustomAccIncrements', 'CustomAccShortPressIncrement', 'CustomAccLongPressIncrement', 'ToyotaEnforceFactoryLongitudinalControl', 'ToyotaStopAndGoHack', 'SubaruStopAndGo', 'SubaruStopAndGoManualParkingBrake'];
+    const drivingKeys = ['DrivingModel', 'ExperimentalMode', 'DrivingPersonality', 'DisengageOnAccelerator', 'LaneDepartureWarnings', 'GsmMetered'];
+    const steeringKeys = ['MadsEnabled', 'MadsSteeringMode', 'MadsMainCruiseAllowed', 'NeuralNetworkLateralControl', 'SelfTune', 'AdjustCameraOffset', 'AutoLaneChangeTimer', 'AutoLaneChangeBsmDelay', 'HyundaiLongitudinalTuning', 'TorqueControlTuneVersion', 'TeslaCoopSteering'];
+    const speedKeys = ['VisionBasedTurnSpeedControl', 'SmartCruiseControlMap', 'SpeedLimitAssistMode', 'SpeedLimitSource', 'SpeedLimitOffsetType', 'SpeedLimitOffsetValue', 'MapAdvisorySpeedLimit', 'CustomAccIncrements', 'CustomAccShortPressIncrement', 'CustomAccLongPressIncrement', 'ToyotaEnforceFactoryLongitudinalControl', 'ToyotaStopAndGoHack', 'SubaruStopAndGo', 'SubaruStopAndGoManualParkingBrake'];
     const visualKeys = ['GreenLightAlert', 'LeadDepartAlert', 'BlindSpotDetection', 'ShowTurnSignals', 'DisplayRoadName', 'ScreenBrightness', 'StandstillTimer', 'DisplayRocketFuelBar', 'SteeringArc', 'ChevronInfo', 'DeveloperUIInfo', 'RainbowMode'];
 
     return (

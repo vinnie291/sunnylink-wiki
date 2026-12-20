@@ -87,8 +87,9 @@ export function buildSunnylinkExport(config: ConfigValues) {
     const model = String(config.model || '').trim();
     const year = num(config.year, new Date().getFullYear());
 
-    const mapEnabled = bool(config.MapBasedTurnSpeedControl);
+    const mapEnabled = bool(config.SmartCruiseControlMap ?? config.MapBasedTurnSpeedControl);
     const e2eEnabled = bool(config.ExperimentalMode);
+    const madsEnabled = bool(config.MadsEnabled ?? config.Mads);
     const offsetValue = num(config.SpeedLimitOffsetValue, 0);
     const rawOffsetType = String(config.SpeedLimitOffsetType);
     const offsetType = offsetValue === 0 || rawOffsetType === 'None'
@@ -96,12 +97,12 @@ export function buildSunnylinkExport(config: ConfigValues) {
         : (rawOffsetType === 'Percentage' || rawOffsetType === '%') ? 'percentage' : 'fixed';
     const drivingModel = String(config.DrivingModel || '');
     // -0.35..0.35 m is the device-accepted camera offset range
-    const cameraOffset = Math.max(-0.35, Math.min(0.35, num(config.CameraOffset, 0)));
+    const cameraOffset = Math.max(-0.35, Math.min(0.35, num(config.AdjustCameraOffset ?? config.CameraOffset, 0)));
 
     const tags: string[] = [];
     const hardware = HARDWARE[String(config.device)] || '';
     if (hardware) tags.push(hardware);
-    if (bool(config.Mads)) tags.push('mads');
+    if (madsEnabled) tags.push('mads');
     if (bool(config.BlindSpotDetection)) tags.push('bsm');
 
     return {
@@ -116,10 +117,10 @@ export function buildSunnylinkExport(config: ConfigValues) {
         category: 'daily-driver',
         config: {
             commaAI: {
-                mads: bool(config.Mads),
+                mads: madsEnabled,
                 gsmApn: String(config.GsmApn ?? ''),
                 gsmRoaming: bool(config.GsmRoaming),
-                ldwEnabled: bool(config.IsLdwEnabled),
+                ldwEnabled: bool(config.LaneDepartureWarnings ?? config.IsLdwEnabled),
                 recordDrives: bool(config.RecordUploadDriverCamera),
                 connectEnabled: true,
                 madsMainCruise: bool(config.MadsMainCruiseAllowed),
@@ -133,7 +134,7 @@ export function buildSunnylinkExport(config: ConfigValues) {
             lateral: {
                 lagdDelay: 0.2,
                 liveTorque: bool(config.SelfTune) || bool(config.LiveTorqueParamsToggle),
-                useNNModel: bool(config.NNLCEnabled),
+                useNNModel: bool(config.NeuralNetworkLateralControl ?? config.NNLCEnabled),
                 lagdEnabled: bool(config.SelfTune),
                 cameraOffset,
                 torqueOverride: {
@@ -160,10 +161,10 @@ export function buildSunnylinkExport(config: ConfigValues) {
                 deviceBootMode: 0,
             },
             metadata: {
-                branch: 'staging-sp',
+                branch: 'release-tizi',
                 hardware,
                 activeModel: drivingModel === 'Default' ? '' : drivingModel,
-                sunnypilotVersion: '2026.001.000',
+                sunnypilotVersion: '2026.002.004',
             },
             interface: {
                 devUI: String(config.DeveloperUIInfo) !== 'Off',

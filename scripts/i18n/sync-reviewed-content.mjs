@@ -61,20 +61,6 @@ const FIXED_GLOSSARY_OVERRIDES = {
         de: 'sunnypilot-config.json herunterladen',
         es: 'Descargar sunnypilot-config.json',
     },
-    'cw.export.howTo.step1': {
-        ko: '위의 sunnypilot-config.json 파일을 다운로드하세요',
-        zh: '下載上方的 sunnypilot-config.json 檔案',
-        fr: 'Téléchargez le fichier sunnypilot-config.json ci-dessus',
-        de: 'Laden Sie die obige Datei sunnypilot-config.json herunter',
-        es: 'Descargue el archivo sunnypilot-config.json de arriba',
-    },
-    'cw.export.howTo.step4': {
-        ko: '설정을 적용하려면 sunnypilot 서비스를 재시작하세요',
-        zh: '重新啟動 sunnypilot 服務以套用設定',
-        fr: 'Redémarrez le service sunnypilot pour appliquer la configuration',
-        de: 'Starten Sie den sunnypilot-Dienst neu, um die Konfiguration anzuwenden',
-        es: 'Reinicie el servicio sunnypilot para aplicar la configuración',
-    },
 };
 
 for (const locale of ['ko', 'zh', 'fr', 'de', 'es']) {
