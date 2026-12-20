@@ -4,6 +4,7 @@ import PageShell from '../../components/PageShell';
 import CarDatabase from '../../components/CarDatabase';
 import TranslatedText from '@/components/TranslatedText';
 import carsData from '@/data/cars.json';
+import { safeJsonLd } from '@/lib/safeJsonLd';
 
 const SITE_URL = 'https://sunnylink.wiki';
 const PAGE_URL = `${SITE_URL}/cars`;
@@ -66,7 +67,7 @@ export default function CarsPage() {
         <PageShell pageHasOwnHeading>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(carsJsonLd) }}
+                dangerouslySetInnerHTML={{ __html: safeJsonLd(carsJsonLd) }}
             />
             <div>
                 <header className="mb-8">

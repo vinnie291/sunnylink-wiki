@@ -4,6 +4,7 @@ import TranslatedText from '@/components/TranslatedText';
 import { fetchAllDiscourseContent } from '@/lib/discourse-sync';
 import { mapDiscourseContent } from '@/lib/discourse-mapper';
 import featuresData from '@/data/features.json';
+import { safeJsonLd } from '@/lib/safeJsonLd';
 import type { Metadata } from 'next';
 
 const SITE_URL = 'https://sunnylink.wiki';
@@ -72,7 +73,7 @@ export default async function FeaturesPage() {
         <PageShell pageHasOwnHeading>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(featuresJsonLd) }}
+                dangerouslySetInnerHTML={{ __html: safeJsonLd(featuresJsonLd) }}
             />
             <div className="max-w-4xl mx-auto">
                 <header className="mb-8">

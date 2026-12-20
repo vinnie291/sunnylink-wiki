@@ -30,7 +30,15 @@ function safeSanitize(html: string): string {
     if (typeof window !== 'undefined' && DOMPurify && typeof DOMPurify.sanitize === 'function') {
         return DOMPurify.sanitize(html);
     }
-    return html;
+    return '';
+}
+
+function safeDecodeURIComponent(value: string): string {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
 }
 
 export default function FeatureGuide({ discourseFeatures }: FeatureGuideProps) {
@@ -62,7 +70,7 @@ export default function FeatureGuide({ discourseFeatures }: FeatureGuideProps) {
         const handleHashChange = () => {
             const hash = window.location.hash;
             if (hash) {
-                const featureId = decodeURIComponent(hash.slice(1));
+                const featureId = safeDecodeURIComponent(hash.slice(1));
                 // Check if it's a feature ID
                 const targetFeature = features.find((f: Feature) => f.id === featureId);
                 if (targetFeature) {
@@ -89,7 +97,7 @@ export default function FeatureGuide({ discourseFeatures }: FeatureGuideProps) {
         if (expandedFeature) {
             // Skip if this was triggered by hash navigation (already handled above)
             const hash = window.location.hash;
-            if (hash && decodeURIComponent(hash.slice(1)) === expandedFeature) return;
+            if (hash && safeDecodeURIComponent(hash.slice(1)) === expandedFeature) return;
 
             // Small delay to allow DOM update before scrolling
             setTimeout(() => {

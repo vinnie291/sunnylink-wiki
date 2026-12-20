@@ -122,10 +122,18 @@ export function middleware(request: NextRequest) {
   }
 
   // Apply automated Clarity-discovered redirects for broken/typo/deep-link paths
-  const redirectTarget =
-    CLARITY_REDIRECT_MAP[pathname] ??
-    CLARITY_REDIRECT_MAP[pathname.toLowerCase()];
-  if (redirectTarget && redirectTarget !== pathname) {
+  const lowerPath = pathname.toLowerCase();
+  const redirectTarget = Object.hasOwn(CLARITY_REDIRECT_MAP, pathname)
+    ? CLARITY_REDIRECT_MAP[pathname]
+    : Object.hasOwn(CLARITY_REDIRECT_MAP, lowerPath)
+      ? CLARITY_REDIRECT_MAP[lowerPath]
+      : undefined;
+  if (
+    typeof redirectTarget === 'string' &&
+    redirectTarget.startsWith('/') &&
+    !redirectTarget.startsWith('//') &&
+    redirectTarget !== pathname
+  ) {
     return NextResponse.redirect(new URL(redirectTarget, request.url), 308);
   }
 

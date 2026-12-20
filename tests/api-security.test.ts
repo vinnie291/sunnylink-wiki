@@ -382,3 +382,69 @@ test('Cloud Run GCS hydration merges newer updatedAt records and fails silently 
     }
 });
 
+test('defensive audit hardening: signed cookies, payload caps, prototype guards, safeJsonLd, and poweredByHeader', async () => {
+    const { POST: recommendPost } = await import('../app/api/models/recommend/route');
+    const { POST: userPickPost } = await import('../app/api/models/user-pick/route');
+    const { GET: wikiDataGet } = await import('../app/api/wiki-data/route');
+    const { safeJsonLd } = await import('../lib/safeJsonLd');
+    const { findModelBySlugOrName } = await import('../lib/modelSlug');
+
+    assert.equal(nextConfig.poweredByHeader, false);
+
+    // safeJsonLd escapes `<` to prevent </script> tag breakout while staying valid JSON
+    const serialized = safeJsonLd({ text: '</script><script>alert(1)</script>' });
+    assert.equal(serialized.includes('</script>'), false);
+    assert.equal(serialized.includes('<'), false);
+    assert.deepEqual(JSON.parse(serialized), { text: '</script><script>alert(1)</script>' });
+
+    // Empty / punctuation-only slugs must not match arbitrary models
+    assert.equal(findModelBySlugOrName([{ name: 'WMI V12' }], '!!!'), undefined);
+    assert.equal(findModelBySlugOrName([{ name: 'WMI V12' }], '   '), undefined);
+
+    // /api/wiki-data vibe lookup ignores Object.prototype keys like constructor
+    const protoVibeRes = await wikiDataGet(
+        new NextRequest('http://localhost:3000/api/wiki-data?type=models&vibe=constructor')
+    );
+    assert.equal(protoVibeRes.status, 200);
+    const protoVibeJson = await protoVibeRes.json();
+    assert.match(String(protoVibeJson.results?.error ?? ''), /not found/i);
+
+    // /api/models/recommend and /api/models/user-pick reject oversized payloads and prototype-pollution keys
+    const oversizedRec = await recommendPost(
+        new NextRequest('http://localhost:3000/api/models/recommend', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.88' },
+            body: JSON.stringify({ vehicleId: 'x'.repeat(17_000), year: 2022 }),
+        })
+    );
+    assert.equal(oversizedRec.status, 413);
+
+    const protoPick = await userPickPost(
+        new NextRequest('http://localhost:3000/api/models/user-pick', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.89' },
+            body: '{"__proto__":{"polluted":true},"vehicleId":"Acura|ILX 2016-18|Technology Plus Package or AcuraWatch Plus","year":2016,"isUnknown":true}',
+        })
+    );
+    assert.equal(protoPick.status, 400);
+
+    // /api/models/recommend sets an HMAC-signed HttpOnly sl_voter_token cookie
+    const recRes = await recommendPost(
+        new NextRequest('http://localhost:3000/api/models/recommend', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.90' },
+            body: JSON.stringify({
+                vehicleId: 'Acura|ILX 2016-18|Technology Plus Package or AcuraWatch Plus',
+                year: 2016,
+            }),
+        })
+    );
+    assert.equal(recRes.status, 200);
+    const recCookie = recRes.headers.get('set-cookie') || '';
+    assert.match(recCookie, /sl_voter_token=/);
+    assert.match(recCookie, /HttpOnly/i);
+    const tokenMatch = /sl_voter_token=([^;]+)/.exec(recCookie);
+    assert.ok(tokenMatch && verifySignedVoterToken(tokenMatch[1]), 'recommend cookie should be HMAC-signed');
+});
+
+

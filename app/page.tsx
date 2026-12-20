@@ -4,6 +4,7 @@ import { fetchAllDiscourseContent } from '../lib/discourse-sync';
 import { mapDiscourseContent } from '../lib/discourse-mapper';
 import HomeClient from '../components/HomeClient';
 import togglesData from '@/data/toggles.json';
+import { safeJsonLd } from '@/lib/safeJsonLd';
 
 export const revalidate = 3600;
 
@@ -210,19 +211,19 @@ export default async function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(settingsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(settingsJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(definedTermsJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
       />
       <HomeClient discourseSettings={discourseSettings} />
 

@@ -8,6 +8,7 @@ import { LanguageProvider } from '@/lib/i18n';
 import WebMCP from '@/components/WebMCP';
 import SessionDonateModal from '@/components/SessionDonateModal';
 import LocalizedDocumentTitle from '@/components/LocalizedDocumentTitle';
+import { safeJsonLd } from '@/lib/safeJsonLd';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -93,7 +94,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(siteJsonLd) }}
         />
         {/* Theme bootstrap — applies saved/system theme before first paint to prevent flash */}
         <script

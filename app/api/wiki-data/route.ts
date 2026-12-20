@@ -151,7 +151,7 @@ function searchModels(query?: string, vibe?: string) {
 
   // 2. If vibe is provided (without query), return that vibe's info and all its models
   if (vibeKey) {
-    const guide = vibeGuide[vibeKey];
+    const guide = Object.hasOwn(vibeGuide, vibeKey) ? vibeGuide[vibeKey] : undefined;
     const catModels = categoryFilter.flatMap(c => c.models ?? []);
     if (guide || catModels.length > 0) {
       return {

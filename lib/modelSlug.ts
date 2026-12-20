@@ -27,6 +27,7 @@ export function findModelBySlugOrName<T extends { name: string }>(
         // ignore decode errors
     }
     const querySlug = modelNameToSlug(cleanQuery);
+    if (!querySlug) return undefined;
 
     // 1. Direct match by slug or exact lowercase name
     const exact = models.find(m => {

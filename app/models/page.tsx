@@ -7,6 +7,7 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import type { Metadata } from 'next';
 import modelsData from '@/data/models.json';
 import { fetchModelForumActivity, type ForumActivityMap } from '@/lib/discourse-models-sync';
+import { safeJsonLd } from '@/lib/safeJsonLd';
 
 // Weekly sync of forum vote/comment activity onto each model card.
 // Pairs with the per-fetch revalidate inside lib/discourse-models-sync.
@@ -315,19 +316,19 @@ export default async function ModelsPage() {
 
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+                    dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
                 />
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+                    dangerouslySetInnerHTML={{ __html: safeJsonLd(faqLd) }}
                 />
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }}
+                    dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageLd) }}
                 />
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(MODEL_LIST_LD) }}
+                    dangerouslySetInnerHTML={{ __html: safeJsonLd(MODEL_LIST_LD) }}
                 />
             </div>
         </PageShell>

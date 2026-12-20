@@ -19,16 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
 
@@ -47,6 +49,8 @@ jobs:
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
         run: |
+          umask 077
           mkdir -p ~/.config/gcp
-          echo "$GCP_SA_KEY" > ~/.config/gcp/sunnylink-wiki-key.json
+          trap 'rm -f ~/.config/gcp/sunnylink-wiki-key.json' EXIT
+          printf '%s' "$GCP_SA_KEY" > ~/.config/gcp/sunnylink-wiki-key.json
           python3 scripts/deploy.py

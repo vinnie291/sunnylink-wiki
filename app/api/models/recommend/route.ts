@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import crypto from 'crypto';
 import supportedCars from '@/data/supported-cars.json';
-import { generateVoterHash } from '@/lib/modelVotes';
+import { checkRateLimit, generateVoterHash } from '@/lib/modelVotes';
 import { recommendModelForVehicle } from '@/lib/jevModelRecommender';
+import {
+    getClientIp,
+    readBoundedJsonObject,
+    resolveSignedVoterToken,
+    VOTER_COOKIE_OPTIONS,
+} from '@/lib/requestSecurity';
 
 export const runtime = 'nodejs';
 
@@ -21,34 +26,26 @@ const CARS_BY_ID = new Map<string, SupportedCarEntry>(
     (supportedCars.vehicles as SupportedCarEntry[]).map((v) => [v.id, v]),
 );
 
-function getClientIp(req: NextRequest): string {
-    const forwarded = req.headers.get('x-forwarded-for');
-    if (forwarded) return forwarded.split(',')[0].trim();
-    const realIp = req.headers.get('x-real-ip');
-    if (realIp) return realIp.trim();
-    return '127.0.0.1';
-}
-
-function getVoterToken(req: NextRequest): { token: string; isNew: boolean } {
-    const cookieToken = req.cookies.get('sl_voter_token')?.value;
-    if (cookieToken && cookieToken.length >= 10) {
-        return { token: cookieToken, isNew: false };
-    }
-    return { token: crypto.randomUUID(), isNew: true };
-}
-
 export async function POST(req: NextRequest) {
     try {
-        const body = (await req.json().catch(() => null)) as {
+        const parsed = await readBoundedJsonObject(req);
+        if (!parsed.ok) {
+            return NextResponse.json(
+                { success: false, error: parsed.error },
+                { status: parsed.status, headers: { 'Cache-Control': 'no-store' } },
+            );
+        }
+
+        const body = parsed.data as {
             vehicleId?: unknown;
             year?: unknown;
             device?: unknown;
-        } | null;
+        };
 
-        if (!body || typeof body.vehicleId !== 'string' || typeof body.year !== 'number') {
+        if (typeof body.vehicleId !== 'string' || typeof body.year !== 'number') {
             return NextResponse.json(
                 { success: false, error: 'vehicleId and numeric year are required' },
-                { status: 400 },
+                { status: 400, headers: { 'Cache-Control': 'no-store' } },
             );
         }
 
@@ -61,7 +58,7 @@ export async function POST(req: NextRequest) {
         ) {
             return NextResponse.json(
                 { success: false, error: 'Invalid vehicleId or year' },
-                { status: 400 },
+                { status: 400, headers: { 'Cache-Control': 'no-store' } },
             );
         }
 
@@ -71,8 +68,18 @@ export async function POST(req: NextRequest) {
                 : undefined;
 
         const ip = getClientIp(req);
-        const { token, isNew } = getVoterToken(req);
+        const { token, shouldSetCookie, hadVerifiedToken } = resolveSignedVoterToken(req);
         const voterHash = generateVoterHash(ip, token);
+
+        if (
+            !checkRateLimit(`rec:${voterHash}`, 30) ||
+            (!hadVerifiedToken && !checkRateLimit(`rec:ip:${ip}`, 40))
+        ) {
+            return NextResponse.json(
+                { success: false, error: 'Too many requests. Please try again in a minute.' },
+                { status: 429, headers: { 'Cache-Control': 'no-store' } },
+            );
+        }
 
         const recommendation = await recommendModelForVehicle(
             {
@@ -92,13 +99,8 @@ export async function POST(req: NextRequest) {
             { headers: { 'Cache-Control': 'no-store' } },
         );
 
-        if (isNew) {
-            res.cookies.set('sl_voter_token', token, {
-                path: '/',
-                maxAge: 60 * 60 * 24 * 365,
-                sameSite: 'lax',
-                httpOnly: false,
-            });
+        if (shouldSetCookie) {
+            res.cookies.set('sl_voter_token', token, VOTER_COOKIE_OPTIONS);
         }
 
         return res;
@@ -106,7 +108,7 @@ export async function POST(req: NextRequest) {
         console.error('[API /api/models/recommend POST] Error:', err);
         return NextResponse.json(
             { success: false, error: 'Failed to generate recommendation' },
-            { status: 500 },
+            { status: 500, headers: { 'Cache-Control': 'no-store' } },
         );
     }
 }

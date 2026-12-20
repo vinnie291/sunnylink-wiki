@@ -208,11 +208,14 @@ export async function GET(req: NextRequest) {
             data = getAllModelVoteSummaries(voterHash, allModels);
         }
 
-        const res = NextResponse.json({
-            success: true,
-            data,
-            voterToken: token,
-        });
+        const res = NextResponse.json(
+            {
+                success: true,
+                data,
+                voterToken: token,
+            },
+            { headers: { 'Cache-Control': 'no-store' } }
+        );
 
         if (shouldSetCookie) {
             res.cookies.set('sl_voter_token', token, VOTER_COOKIE_OPTIONS);
@@ -333,12 +336,15 @@ export async function POST(req: NextRequest) {
             found.sentiment
         );
 
-        const res = NextResponse.json({
-            success: true,
-            stats,
-            userVote,
-            voterToken: token,
-        });
+        const res = NextResponse.json(
+            {
+                success: true,
+                stats,
+                userVote,
+                voterToken: token,
+            },
+            { headers: { 'Cache-Control': 'no-store' } }
+        );
 
         if (shouldSetCookie) {
             res.cookies.set('sl_voter_token', token, VOTER_COOKIE_OPTIONS);

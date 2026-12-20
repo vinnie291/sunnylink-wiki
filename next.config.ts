@@ -20,6 +20,7 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  poweredByHeader: false,
   staticPageGenerationTimeout: 180,
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
