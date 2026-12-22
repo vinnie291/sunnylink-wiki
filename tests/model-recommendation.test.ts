@@ -126,7 +126,7 @@ test('collectVehicleEvidence gathers reviews and Discord feedback for Ioniq 5 an
         model: 'ILX',
         requiredPackage: 'Technology Plus Package or AcuraWatch Plus',
     });
-    assert.equal(ilx.matchedCars.length, 0);
+    assert.equal(ilx.driverReviews.length, 0);
     assert.equal(ilx.candidates.length, 0);
 });
 

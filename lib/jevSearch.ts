@@ -3,6 +3,7 @@ import toggles from '../data/toggles.json';
 import models from '../data/models.json';
 import features from '../data/features.json';
 import cars from '../data/cars.json';
+import { getSymptomKeywordsForSetting } from './symptomSearch';
 
 interface SearchDocument {
     id: string;
@@ -17,7 +18,7 @@ const describe = (...values: unknown[]) => values.flat().filter(value => typeof 
 export const searchDocuments: SearchDocument[] = [
     ...toggles.categories.flatMap(category => category.settings.map(setting => ({
         id: `setting:${setting.key}`, title: setting.label,
-        description: describe(category.name, setting.description, setting.useCase, setting.userNote),
+        description: describe(category.name, setting.description, setting.useCase, setting.userNote, getSymptomKeywordsForSetting(setting.key)),
     }))),
     ...models.categories.flatMap(category => category.models.map(model => ({
         id: `model:${model.name}`, title: model.name,

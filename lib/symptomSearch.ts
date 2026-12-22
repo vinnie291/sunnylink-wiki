@@ -15,6 +15,7 @@ export const SYMPTOM_SEARCH_EXAMPLES: SymptomSearchExample[] = [
 const SETTING_SYMPTOM_KEYWORDS: Record<string, string[]> = {
   AdjustCameraOffset: [
     'car hugs left or right lane',
+    'car drives too far left or right',
     'lane hugging',
     'hugs left',
     'hugs right',
