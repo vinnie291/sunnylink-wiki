@@ -1,11 +1,11 @@
 // Refresh with: node scripts/sync_supported_cars.mjs [downloaded CARS.md]
-// Source: commaai/openpilot (MIT). Preserve package requirements and source links.
+// Source: sunnypilot/sunnypilot (MIT). Preserve package requirements and source links.
 import { readFile, writeFile } from 'node:fs/promises';
 
-const sourceUrl = 'https://github.com/commaai/openpilot/blob/master/docs/CARS.md';
+const sourceUrl = 'https://github.com/sunnypilot/sunnypilot/blob/master/docs/CARS.md';
 const input = process.argv[2];
 const markdown = input ? await readFile(input, 'utf8') : await fetch(
-    'https://raw.githubusercontent.com/commaai/openpilot/master/docs/CARS.md'
+    'https://raw.githubusercontent.com/sunnypilot/sunnypilot/master/docs/CARS.md'
 ).then(response => {
     if (!response.ok) throw new Error(`Vehicle download failed: ${response.status}`);
     return response.text();

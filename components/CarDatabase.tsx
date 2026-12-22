@@ -95,10 +95,10 @@ interface GroupedVehicle extends Vehicle {
 }
 
 const CAR_MAKES = [
-    'Acura', 'Audi', 'BMW', 'BYD', 'Chevrolet', 'Chrysler', 'Citroen', 'CUPRA', 'Ford',
-    'Genesis', 'Honda', 'Hyundai', 'Jaguar', 'Jeep', 'Kia', 'Land Rover', 
-    'Lexus', 'Lincoln', 'Mazda', 'Nissan', 'Opel', 'Peugeot', 'Ram', 
-    'Rivian', 'Škoda', 'Subaru', 'Tata', 'Tesla', 'Toyota', 'Volkswagen', 'Volvo'
+    'Acura', 'Audi', 'BMW', 'BYD', 'Chevrolet', 'Chrysler', 'Citroen', 'CUPRA', 'Dodge', 'Ford',
+    'Genesis', 'GMC', 'Honda', 'Hyundai', 'Jaguar', 'Jeep', 'Kia', 'Land Rover',
+    'Lexus', 'Lincoln', 'MAN', 'Mazda', 'Nissan', 'Opel', 'Peugeot', 'Ram',
+    'Rivian', 'SEAT', 'Škoda', 'Subaru', 'Tata', 'Tesla', 'Toyota', 'Volkswagen', 'Volvo'
 ];
 
 export default function CarDatabase() {
