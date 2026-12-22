@@ -174,8 +174,20 @@ async function main() {
         )
     );
 
+    // 8. Google Analytics 4 & Search Console Snapshot Sync
+    results.push(
+        runStep(
+            '8. Sync Google Analytics 4 & Search Console Insights',
+            'node',
+            [
+                'scripts/sync_analytics_insights.mjs',
+                ...(OFFLINE ? ['--offline'] : []),
+            ]
+        )
+    );
+
     const modifiedFiles = getModifiedFiles();
-    const stateOnlyFiles = new Set(['data/upstream-docs-state.json', 'data/clarity_insights.json', 'data/discord-sync-state.json']);
+    const stateOnlyFiles = new Set(['data/upstream-docs-state.json', 'data/clarity_insights.json', 'data/analytics_insights.json', 'data/discord-sync-state.json']);
     const deployableFiles = modifiedFiles.filter(f => !stateOnlyFiles.has(f));
     const changed = modifiedFiles.length > 0;
     const deployNeeded = deployableFiles.length > 0 || FORCE;
