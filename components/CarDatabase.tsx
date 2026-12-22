@@ -12,6 +12,7 @@ import dynamic from 'next/dynamic';
 import Fuse from 'fuse.js';
 import { useLanguage } from '../lib/i18n';
 import { useTranslatedCars } from '../lib/useTranslatedData';
+import { useMyCar } from '../lib/myCar';
 import { useViewMode } from '../hooks/useViewMode';
 import { useStickySearch } from '../hooks/useStickySearch';
 import { useDesktopSidebarSticky } from '../hooks/useDesktopSidebarSticky';
@@ -104,12 +105,24 @@ export default function CarDatabase() {
   const tx = useTextTranslation();
     const { t } = useLanguage();
     const carsData = useTranslatedCars();
+    const myCar = useMyCar();
     const vehicles = carsData.vehicles as Vehicle[];
 
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedMake, setSelectedMake] = useState<string>('');
+    const [hasManualMakeOverride, setHasManualMakeOverride] = useState(false);
     const [selectedModelFilter, setSelectedModelFilter] = useState<string>('');
     const [showRecommended, setShowRecommended] = useState<boolean>(false);
+
+    // Automatically scope /cars to the user's saved My Car make unless they manually override
+    useEffect(() => {
+        if (hasManualMakeOverride) return;
+        if (myCar?.vehicle.make) {
+            setSelectedMake(myCar.vehicle.make);
+        } else {
+            setSelectedMake('');
+        }
+    }, [myCar?.vehicle.make, hasManualMakeOverride]);
 
     const topFleetModels = useMemo(() => getTopDrivenModels(10), []);
 
@@ -554,6 +567,7 @@ export default function CarDatabase() {
                 onToggleCategory={handleToggleCategory}
                 onSelectCategory={(id) => {
                     const make = categoryMeta.find(m => m.id === id)?.name || '';
+                    setHasManualMakeOverride(true);
                     setSelectedMake(make);
                     setSearchQuery('');
                 }}
@@ -608,7 +622,7 @@ export default function CarDatabase() {
                             categories={categoryMeta}
                             activeCategories={activeCategories}
                             onToggleCategory={handleToggleCategory}
-                            onClearAll={() => { setSelectedMake(''); setShowRecommended(false); }}
+                            onClearAll={() => { setHasManualMakeOverride(true); setSelectedMake(''); setShowRecommended(false); }}
                             vertical={true}
                             recommendedCount={recommendedCount}
                         />
@@ -683,6 +697,31 @@ export default function CarDatabase() {
 
             {/* Main Content Area */}
             <div className="flex-1 min-w-0">
+                {myCar && (
+                    <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs sm:text-sm text-cyan-200">
+                        <span>
+                            <TranslatedText text="Active car context:" />{' '}
+                            <strong className="text-white">{myCar.year} {myCar.vehicle.make} {myCar.vehicle.model}{myCar.device ? ` · ${myCar.device}` : ''}</strong>
+                        </span>
+                        {selectedMake ? (
+                            <button
+                                type="button"
+                                onClick={() => { setHasManualMakeOverride(true); setSelectedMake(''); }}
+                                className="rounded-lg border border-cyan-400/40 bg-slate-900/60 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-cyan-200 transition-colors cursor-pointer"
+                            >
+                                <TranslatedText text="Show all makes" />
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => { setHasManualMakeOverride(false); setSelectedMake(myCar.vehicle.make); }}
+                                className="rounded-lg border border-cyan-400/40 bg-slate-900/60 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-cyan-200 transition-colors cursor-pointer"
+                            >
+                                <TranslatedText text="Filter to my car" />
+                            </button>
+                        )}
+                    </div>
+                )}
                 {/* Sentinel for sticky detection */}
                 <div ref={sentinelRef} className="lg:hidden h-0" />
 
@@ -705,7 +744,7 @@ export default function CarDatabase() {
                             categories={categoryMeta}
                             activeCategories={activeCategories}
                             onToggleCategory={handleToggleCategory}
-                            onClearAll={() => { setSelectedMake(''); setShowRecommended(false); }}
+                            onClearAll={() => { setHasManualMakeOverride(true); setSelectedMake(''); setShowRecommended(false); }}
                             collapsible={true}
                             vertical={true}
                             recommendedCount={recommendedCount}

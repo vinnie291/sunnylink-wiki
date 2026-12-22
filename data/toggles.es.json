@@ -56,7 +56,11 @@
             "Solo activo a 20 mph (32 km/h) o menos."
           ],
           "userNote": "Habilite para giros más suaves a baja velocidad en las intersecciones.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "AdjustLaneTurnSpeed",
@@ -79,7 +83,11 @@
             }
           ],
           "userNote": "Solo aparece cuando Usar deseos de giro de carril y Mostrar controles avanzados están habilitados.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DrivingModel",
@@ -88,7 +96,11 @@
           "description": "Seleccione el modelo de conducción AI. Cada modelo tiene características de conducción únicas.",
           "useCase": "Elija un modelo que se adapte a su estilo de conducción y a las condiciones de la carretera.",
           "userNote": "La wiki documenta 137 modelos. La disponibilidad depende del hardware, la versión del selector y la rama instalada.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (Model Manager)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ModelLibrary",
@@ -97,7 +109,11 @@
           "description": "Explore 137 modelos de conducción documentados. Una entrada publicada no demuestra compatibilidad con todos los dispositivos o ramas antiguas.",
           "useCase": "Encuentra el modelo perfecto para tu estilo de conducción.",
           "userNote": "Incluye los modelos de la serie WMI, Dark Souls, Down to Ride, Tomb Raider y Legacy.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (Model Manager)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "RefreshModelList",
@@ -106,7 +122,11 @@
           "description": "Obtiene el catálogo de modelos disponibles del servidor. PR #2018, fusionado en master el 14 de septiembre, agrega la acción a comma four (MICI) y mejora el progreso de actualización en las interfaces de usuario de ambos dispositivos.",
           "userNote": "Disponible en todo terreno, sin descargar ni actualizar el modelo en ejecución. El botón muestra el progreso de la búsqueda. Requiere una compilación que contenga PR #2018; La disponibilidad de la versión estable depende de la rama.",
           "deviceAvailability": "config-hidden",
-          "deepDive": "Master/dev/staging inspeccionados usan catálogos de selector 21: Chestnut v28 y Qualcomm v25. Las versiones antiguas de selector 20 usan otros catálogos. Compruebe su versión antes de actualizar. Fuente: https://github.com/sunnypilot/sunnypilot/blob/861fd118a1fe4ffec2283208456032b3616da968/openpilot/sunnypilot/models/fetcher.py."
+          "deepDive": "Master/dev/staging inspeccionados usan catálogos de selector 21: Chestnut v28 y Qualcomm v25. Las versiones antiguas de selector 20 usan otros catálogos. Compruebe su versión antes de actualizar. Fuente: https://github.com/sunnypilot/sunnypilot/blob/861fd118a1fe4ffec2283208456032b3616da968/openpilot/sunnypilot/models/fetcher.py.",
+          "branchStatus": "master / v2026.002.004 (Model Manager)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ClearModelCache",
@@ -114,7 +134,11 @@
           "type": "action",
           "description": "Elimina todos los modelos descargados excepto el actualmente activo. Se muestra el tamaño de caché actual en MB. Útil para liberar espacio de almacenamiento.",
           "userNote": "Libera espacio de almacenamiento eliminando archivos de modelos antiguos. Borrar los modelos almacenados en caché es independiente de actualizar el catálogo y no puede reparar un tiempo de ejecución compilado obsoleto incluido en una compilación de software.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (Model Manager)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LiveLearningSteerDelay",
@@ -126,7 +150,11 @@
           "useCase": "Compensa automáticamente la latencia de dirección específica del vehículo.",
           "deepDive": "Mide el retraso entre el ángulo de dirección ordenado y el movimiento real de la rueda y luego ajusta las predicciones para compensar.",
           "userNote": "Manténgalo encendido para obtener una respuesta óptima de la dirección.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ManualSoftwareDelay",
@@ -142,7 +170,11 @@
           ],
           "warning": "Solo aparece cuando Live Learning Steer Delay está deshabilitado y Mostrar controles avanzados está habilitado.",
           "userNote": "Modifique solo si el retardo de dirección de aprendizaje en vivo está deshabilitado.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     },
@@ -161,7 +193,11 @@
           "safetyLevel": "safe",
           "useCase": "Úselo cuando esté estacionado para cambiar la configuración, descargar actualizaciones o realizar mantenimiento.",
           "userNote": "'Offroad' significa estacionado/no conduciendo. 'Onroad' significa conducir. Sólo disponible en estacionado.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DeviceBootMode",
@@ -175,7 +211,11 @@
           "description": "Controla lo que hace el dispositivo cuando arranca o sale del modo de suspensión. Valor predeterminado: arranca normalmente y está listo para activarse. Offroad: habilita automáticamente Always Offroad en cada arranque o activación.",
           "useCase": "Configúrelo en Offroad si desea que el dispositivo se inicie en modo de configuración/mantenimiento de forma predeterminada.",
           "userNote": "Esta configuración persiste tras los reinicios.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
+          "sourceLabel": "sunnypilot device.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "UseMetricUnits",
@@ -185,7 +225,11 @@
           "description": "Cambia la visualización de millas por hora (mph) a kilómetros por hora (km/h) en toda la interfaz.",
           "useCase": "Establezca según el sistema de medición de su región.",
           "userNote": "Habilítelo si prefiere unidades métricas.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
+          "sourceLabel": "sunnypilot toggles.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "QuietMode",
@@ -195,7 +239,11 @@
           "description": "Suprime los sonidos no críticos al tiempo que conserva todas las alertas relacionadas con la seguridad. Las alertas de seguridad (advertencias suaves, advertencias inmediatas, indicaciones de distracción, indicaciones de atención repetidas) siempre se reproducen. Silenciado en modo silencioso: sonido de activación, sonido de desconexión, sonido de rechazo, indicaciones estándar.",
           "useCase": "Reduzca el audio no crítico para una experiencia de conducción más silenciosa mientras mantiene activas las alertas de seguridad.",
           "userNote": "Se puede alternar mientras se conduce.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
+          "sourceLabel": "sunnypilot device.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "OnroadUploads",
@@ -205,7 +253,11 @@
           "description": "Alterna la carga de datos mientras conduce. Cuando está habilitado, el dispositivo carga segmentos de conducción a través de una conexión celular o Wi-Fi durante su viaje. Cuando está deshabilitado, las cargas se posponen hasta que el vehículo esté estacionado y el dispositivo esté en modo estacionado.",
           "useCase": "Desactívelo para conservar el ancho de banda en conexiones de datos medidas o limitadas.",
           "userNote": "Habilitado de forma predeterminada. Desactívelo si utiliza un punto de acceso móvil con medidor.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
+          "sourceLabel": "sunnypilot device.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "Language",
@@ -221,7 +273,11 @@
           "description": "Selección de idioma de la interfaz de usuario.",
           "useCase": "Elija su idioma de visualización preferido.",
           "userNote": "Seleccione su idioma preferido para la interfaz.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
+          "sourceLabel": "sunnypilot device.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "RecordUploadDriverCamera",
@@ -235,7 +291,11 @@
             "Utiliza almacenamiento y ancho de banda adicionales."
           ],
           "userNote": "Cambiar esta opción requiere que el dispositivo esté en modo estacionado.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
+          "sourceLabel": "sunnypilot toggles.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "RecordUploadMicAudio",
@@ -249,7 +309,11 @@
             "Utiliza almacenamiento y ancho de banda adicionales."
           ],
           "userNote": "Cambiar esta opción requiere que el dispositivo esté en modo estacionado.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
+          "sourceLabel": "sunnypilot toggles.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GsmMetered",
@@ -259,7 +323,11 @@
           "description": "Permite la medición de datos móviles para rastrear y limitar el uso de datos.",
           "useCase": "Supervise el consumo de datos cuando utilice un punto de acceso móvil o una conexión celular.",
           "userNote": "Manténgalo activado para realizar un seguimiento del uso de datos en conexiones medidas.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GsmRoaming",
@@ -273,7 +341,11 @@
             "Puede tener velocidades de conexión más lentas."
           ],
           "warning": "Puede incurrir en cargos por roaming. Mantenga OFF a menos que viaje.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GsmApn",
@@ -283,7 +355,11 @@
           "description": "Nombre del punto de acceso para la conexión de datos móviles.",
           "useCase": "Configure ajustes personalizados de APN para su operador de telefonía celular.",
           "userNote": "Modifique solo si su operador requiere configuraciones específicas de APN.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "CreateBackup",
@@ -292,7 +368,11 @@
           "description": "Haga una copia de seguridad de la configuración actual en el almacenamiento del dispositivo.",
           "useCase": "Guarde su configuración actual antes de actualizaciones o cambios.",
           "userNote": "Recomendado antes de actualizaciones importantes o reinstalaciones.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "RestoreVersion",
@@ -301,7 +381,11 @@
           "description": "Restaurar la configuración de una copia de seguridad anterior.",
           "useCase": "Recupera tu configuración después de un reseteo o una nueva instalación.",
           "warning": "Esto sobrescribirá la configuración actual.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "UninstallSunnypilot",
@@ -311,7 +395,11 @@
           "useCase": "Desinstalación limpia antes de cambiar a una bifurcación diferente.",
           "warning": "Esto eliminará todos los datos y configuraciones de sunnypilot.",
           "safetyLevel": "crítico",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "MaxTimeOffroad",
@@ -340,7 +428,11 @@
             "Always On mantiene el dispositivo encendido hasta que se apaga manualmente o la batería baja demasiado."
           ],
           "userNote": "Por defecto 30 horas.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
+          "sourceLabel": "sunnypilot device.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ForcePowerDown",
@@ -350,7 +442,11 @@
           "description": "Forzar el apagado inmediato del dispositivo.",
           "useCase": "Apague rápidamente cuando deje el vehículo por períodos prolongados.",
           "userNote": "Úselo para apagar inmediatamente en lugar de esperar el tiempo de espera.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "Reboot",
@@ -359,7 +455,11 @@
           "description": "Reinicie el dispositivo inmediatamente.",
           "useCase": "Aplique cambios de configuración o solucione problemas de software.",
           "userNote": "Úselo después de realizar cambios importantes en la configuración.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "PowerOff",
@@ -368,7 +468,11 @@
           "description": "Apague el dispositivo inmediatamente.",
           "useCase": "Apague de forma segura antes de desconectar la energía.",
           "userNote": "Úselo en lugar de desconectarlo para un apagado elegante.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GithubUsername",
@@ -378,7 +482,11 @@
           "description": "Cuenta GitHub conectada para desarrollo y actualizaciones.",
           "useCase": "Vincula tu cuenta GitHub para una gestión de bifurcaciones personalizada.",
           "userNote": "Requerido para impulsar cambios personalizados o acceder a bifurcaciones privadas.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "RecordFrontLock",
@@ -388,7 +496,11 @@
           "description": "Evita que el dispositivo borre las imágenes de la cámara frontal.",
           "useCase": "Conserve grabaciones de unidades específicas para evidencia o revisión.",
           "userNote": "Útil si necesita guardar una unidad específica como prueba.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DeviceId",
@@ -396,7 +508,11 @@
           "type": "readonly",
           "description": "Identificador único del dispositivo.",
           "userNote": "Sólo lectura. Se utiliza para identificación y soporte de dispositivos.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GitCommit",
@@ -404,7 +520,11 @@
           "type": "readonly",
           "description": "Hash de la versión actual del software.",
           "userNote": "Sólo lectura. Útil para informes de errores.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "OpenpilotVersion",
@@ -412,7 +532,11 @@
           "type": "readonly",
           "description": "Número de versión del software.",
           "userNote": "Sólo lectura. Muestra la versión instalada actual.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GitBranch",
@@ -420,7 +544,11 @@
           "type": "readonly",
           "description": "Nombre de la rama actual de git.",
           "userNote": "Sólo lectura. Muestra qué rama estás ejecutando (por ejemplo, 'dev', 'release').",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "UptimeOffroad",
@@ -428,7 +556,11 @@
           "type": "readonly",
           "description": "Tiempo de inactividad del sistema en segundos.",
           "userNote": "Sólo lectura. Muestra cuánto tiempo ha estado encendido el dispositivo mientras estaba estacionado.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SerialNumber",
@@ -436,7 +568,11 @@
           "type": "readonly",
           "description": "Número de serie del hardware.",
           "userNote": "Sólo lectura. Se utiliza para la identificación de dispositivos.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "RouteCount",
@@ -444,7 +580,11 @@
           "type": "readonly",
           "description": "Número total de rutas registradas.",
           "userNote": "Sólo lectura. Muestra cuántas unidades se han grabado.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GitCommitDate",
@@ -452,7 +592,11 @@
           "type": "readonly",
           "description": "Fecha del compromiso actual.",
           "userNote": "Sólo lectura. Muestra cuándo se creó la versión actual.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "UptimeOnroad",
@@ -460,7 +604,11 @@
           "type": "readonly",
           "description": "Tiempo de conducción de la sesión en segundos.",
           "userNote": "Sólo lectura. Muestra el tiempo total de conducción para la sesión actual.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ChestnutPowerLimit",
@@ -469,7 +617,11 @@
           "default": "Development only",
           "description": "Open PR #2023 propone el parámetro ChestnutPowerLimit para Chestnut GPU. El valor del parámetro 0 preserva el comportamiento del stock; Los límites distintos de cero se fijan entre 40 y 100 W.",
           "userNote": "Control avanzado de página de dispositivo sunnylink propuesto para comma four con Chestnut; sin interfaz de usuario en el dispositivo. Una aplicación de límite de energía fallida cancela la carga del modelo grande y vuelve al modelo pequeño. No confirmado en una versión estable.",
-          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2023. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado."
+          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2023. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado.",
+          "branchStatus": "Open PR (unmerged)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2023",
+          "sourceLabel": "sunnypilot PR #2023",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LowBatteryVoltageShutdownDevelopment",
@@ -478,7 +630,11 @@
           "default": "Development only",
           "description": "Open PR #1741 propone un voltaje de apagado estacionado configurable y se mantiene en el hito 2026.003.000.",
           "userNote": "Los umbrales y la interfaz de usuario aún están bajo revisión. La asignación de hitos no establece la disponibilidad en cada compilación provisional.",
-          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/1741. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado."
+          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/1741. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado.",
+          "branchStatus": "Open PR (unmerged)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/1741",
+          "sourceLabel": "sunnypilot PR #1741",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "PairDevice",
@@ -487,7 +643,11 @@
           "description": "Vincula tu dispositivo comma con tu cuenta de comma connect para ver rutas, gestionar el dispositivo de forma remota y acceder a grabaciones de dashcam.",
           "useCase": "Vincula tu dispositivo a comma connect para acceso remoto a rutas y dashcam.",
           "userNote": "Disponible en comma 3X/3, comma four y sunnylink.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ResetCalibration",
@@ -496,7 +656,11 @@
           "description": "Restablece los datos de calibración del dispositivo. Tras restablecer, el sistema volverá a aprender la posición de montaje de la cámara en tu próximo viaje.",
           "useCase": "Úsalo después de volver a montar el dispositivo o si el centrado de carril está desplazado.",
           "userNote": "El estado actual de calibración se muestra en el dispositivo.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DriverCameraPreview",
@@ -505,7 +669,11 @@
           "description": "Abre una vista previa en vivo de la cámara orientada al conductor para verificar su posición y ángulo.",
           "useCase": "Comprobar el encuadre de la cámara de monitoreo antes de conducir.",
           "userNote": "Deshabilitado mientras el vehículo está en marcha (onroad).",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "TrainingGuide",
@@ -514,7 +682,11 @@
           "description": "Abre la guía de entrenamiento de sunnypilot, que explica las reglas, funciones y limitaciones del sistema.",
           "useCase": "Revisar las reglas de seguridad y el comportamiento del sistema en cualquier momento.",
           "userNote": "Deshabilitado mientras el vehículo está en marcha (onroad).",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "Regulatory",
@@ -522,7 +694,11 @@
           "type": "action",
           "description": "Muestra la información regulatoria de la FCC para el dispositivo.",
           "userNote": "Deshabilitado mientras el vehículo está en marcha (onroad).",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ResetSettings",
@@ -531,7 +707,11 @@
           "description": "Restablece todos los ajustes de sunnypilot a sus valores predeterminados tras una confirmación en dos pasos y reinicia el dispositivo.",
           "warning": "Esta acción no se puede deshacer. Se perderán todos los ajustes personalizados.",
           "userNote": "Deshabilitado en marcha (onroad). No se muestra en la pantalla del comma four.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     },
@@ -551,7 +731,11 @@
           "useCase": "Habilite/deshabilite rápidamente todas las funciones de sunnypilot.",
           "warning": "Cambiar esta opción requiere que el dispositivo esté en modo estacionado. Es necesario reiniciar para que el cambio surta efecto.",
           "userNote": "Manténgalo encendido para un funcionamiento normal.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
+          "sourceLabel": "sunnypilot toggles.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ExperimentalMode",
@@ -568,7 +752,11 @@
           "deepDive": "La planificación longitudinal MPC se reemplaza por la planificación E2E del modelo mundial cuando se activa.",
           "warning": "Requiere control longitudinal. No disponible en vehículos que utilizan control de crucero adaptativo original.",
           "userNote": "Requiere control longitudinal.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "v2026.002.004 (check master)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.002.004/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (v2026.002.004)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DrivingPersonality",
@@ -588,7 +776,11 @@
             "El modo relajado puede frustrar a los conductores detrás de usted con grandes espacios."
           ],
           "userNote": "Requiere control longitudinal. 'Estándar' es el valor predeterminado.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LaneDepartureWarnings",
@@ -602,7 +794,11 @@
             "Solo activo por encima de 31 mph (50 km/h)."
           ],
           "userNote": "Útil para viajes largos por carretera para mantener el estado de alerta.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
+          "sourceLabel": "sunnypilot toggles.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DisengageOnAccelerator",
@@ -616,7 +812,11 @@
             "ENCENDIDO: Cualquier pisada del pedal del acelerador desactiva completamente el sistema."
           ],
           "userNote": "Mantenga OFF si desea poder ayudar al automóvil a acelerar sin cancelar la dirección.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "AlwaysOnDriverMonitor",
@@ -630,7 +830,11 @@
             "Mayor consumo de energía."
           ],
           "userNote": "Supervisa la atención del conductor incluso cuando la asistencia a la conducción está desactivada.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
+          "sourceLabel": "sunnypilot toggles.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DisablePowerDown",
@@ -644,7 +848,11 @@
             "El dispositivo se calienta continuamente."
           ],
           "warning": "Agotará la batería del coche.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DisableUpdates",
@@ -659,7 +867,11 @@
           ],
           "userNote": "Úsala si encuentras una versión que te encanta y no quieres que cambie. Problema conocido n.º 2020: iniciar el encendido antes de tocar Instalar ahora puede descartar una actualización preparada. Instálelo mientras está estacionado y permita que finalice la instalación/reinicio antes de iniciar el encendido. Si el mensaje desaparece, regrese en modo estacionado con Wi-Fi no medido y deje que el actualizador busque/prepare nuevamente; las conexiones medidas pueden retrasar la recuperación.",
           "deviceAvailability": "config-hidden",
-          "deepDive": "Aviso de problema abierto, no una solución confirmada: https://github.com/sunnypilot/sunnypilot/issues/2020."
+          "deepDive": "Aviso de problema abierto, no una solución confirmada: https://github.com/sunnypilot/sunnypilot/issues/2020.",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/software.yaml",
+          "sourceLabel": "sunnypilot software.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     },
@@ -685,9 +897,9 @@
           "userNote": "Crítico. Ésta es la característica principal de Sunnypilot. Seguir. El comportamiento de retención del freno está en desarrollo: PR #2031 propone pausar el MADS cuando el freno ya está presionado, y PR #2039 propone bloquear el acoplamiento del Honda durante la retención del freno. No asuma que ninguna de las propuestas está incluida en su compilación.",
           "deviceAvailability": "config-hidden",
           "branchStatus": "master / v2026.002.004",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot",
-          "sourceLabel": "sunnypilot core",
-          "lastHumanVerified": "2026-12-21"
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "MadsSteeringMode",
@@ -713,7 +925,11 @@
             "Requiere más atención para anular la dirección al cambiar de carril intencionalmente."
           ],
           "userNote": "Configúrelo en 'Permanecer activo' para mantener el carril centrado mientras frena manualmente.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "MadsMainCruiseAllowed",
@@ -729,7 +945,11 @@
             }
           ],
           "userNote": "Sigue encendido.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "MadsUnifiedEngagementMode",
@@ -745,7 +965,11 @@
           ],
           "useCase": "Simplifica la activación: presionar un botón permite controlar la velocidad y la dirección.",
           "userNote": "Conveniente para la activación con un solo botón.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "NeuralNetworkLateralControl",
@@ -798,7 +1022,11 @@
           "description": "Obliga al automóvil a utilizar un controlador basado en el par para la dirección.",
           "useCase": "Para vehículos que responden mejor a los comandos de torsión directa que a los comandos de ángulo.",
           "userNote": "Generalmente se mantiene OFF si se usa NNLC. En sunnypilot 2026.002+, Enforce Torque Control y NNLC son mutuamente excluyentes. Habilitar uno deshabilita el otro.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SelfTune",
@@ -813,7 +1041,11 @@
             "Los valores pueden variar si las condiciones de conducción son inusuales."
           ],
           "userNote": "Manténgalo encendido para obtener un mejor rendimiento a medida que conduce más.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LessRestrictSettingsForSelfTune",
@@ -832,7 +1064,11 @@
             "Es posible que sea necesario un reinicio manual si los valores varían demasiado."
           ],
           "warning": "Úselo con precaución; permite un aprendizaje más rápido pero valores potencialmente más salvajes.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "EnableCustomTorqueTuning",
@@ -846,7 +1082,11 @@
             "Los valores incorrectos pueden hacer que la dirección sea peligrosa."
           ],
           "warning": "Sólo avanzado. No lo toques a menos que conozcas la física específica de tu auto.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (check device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages",
+          "sourceLabel": "sunnypilot settings UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ManualTuneFriction",
@@ -871,7 +1111,11 @@
           ],
           "userNote": "Predeterminado 0,10. Prefiere pequeños cambios de 0,01. El número 1847 informa que sunnylink expone TorqueParamsOverrideFriction en pasos aproximados de 0,1, aunque se desea una entrada decimal más fina. Verifique el valor mostrado y guardado después de cada cambio; no asuma que cada interfaz de usuario utiliza incrementos de 0,01.",
           "deviceAvailability": "config-hidden",
-          "deepDive": "Problema de fricción en los pasos: https://github.com/sunnypilot/sunnypilot/issues/1847. El informe se refiere a TorqueParamsOverrideFriction; este catálogo utiliza ManualTuneFriction para su entrada de fricción existente."
+          "deepDive": "Problema de fricción en los pasos: https://github.com/sunnypilot/sunnypilot/issues/1847. El informe se refiere a TorqueParamsOverrideFriction; este catálogo utiliza ManualTuneFriction para su entrada de fricción existente.",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "TorqueControlTuneVersion",
@@ -892,7 +1136,11 @@
           ],
           "deepDive": "Esta palanca cambia la lógica del controlador de par entre v0.0 y v1.0. La versión 1.0 es el controlador de \"par\" estandarizado del moderno openpilot, mientras que la versión 0.0 conserva los modelos matemáticos heredados que algunos firmware de dirección antiguos aún requieren para la estabilidad. La mayoría de los usuarios deberían permanecer en el modo Predeterminado a menos que solucionen problemas de estabilidad lateral.",
           "userNote": "Consejo de la comunidad: si su automóvil oscila o se siente inestable en los carriles, intente cambiar primero a la versión 1.0 y luego a la versión 0.0 si el problema persiste. Se utiliza mejor con 'Self-Tune' habilitado; Permita más de 20 millas de conducción para que el sistema se calibre completamente después de un cambio.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "BlinkerMinLateralControlSpeed",
@@ -903,7 +1151,11 @@
           "description": "La velocidad mínima a la que el automóvil seguirá conduciendo mientras la luz intermitente esté encendida.",
           "useCase": "Evita la lucha con la dirección durante giros lentos en las intersecciones.",
           "userNote": "Evita que el volante te moleste durante los giros lentos en las intersecciones.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "BlinkerPauseLateralControl",
@@ -917,7 +1169,11 @@
             "No mantenerse en el carril durante cambios de carril intencionales."
           ],
           "userNote": "Preferido por conductores que desean control total durante los cambios de carril.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "HyundaiLongitudinalTuning",
@@ -937,7 +1193,11 @@
             "Puede afectar la eficiencia del combustible."
           ],
           "userNote": "\"Dinámico\" puede corregir la aceleración lenta en los modos Eco/Normal.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "TeslaCoopSteering",
@@ -948,7 +1208,11 @@
           "helpText": "Valor predeterminado: Falso",
           "deepDive": "Permite la 'combinación de par' donde el sistema se combina con sus entradas para una experiencia más intuitiva y menos agresiva. Permite la activación de la dirección sin control de crucero (MADS).",
           "userNote": "Específico del vehículo: Sólo para vehículos Tesla.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LateralAccelerationFactor",
@@ -968,7 +1232,11 @@
           ],
           "userNote": "Gama oficial recomendada: 2.3 - 2.7 m/s² para la mayoría de los sedanes y crossovers.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SpeedDependentSteeringDelay",
@@ -977,7 +1245,11 @@
           "default": "Development only",
           "description": "Open PR #2029 propone un aumento de retraso en la ciudad para una compensación fija del retraso de dirección cuando el retraso de dirección de aprendizaje en vivo es OFF. Un retraso mayor a baja velocidad se combina con el retraso configurado en la autopista a medida que aumenta la velocidad.",
           "userNote": "Control de página de modelos propuestos: impulso de 0,00 a 0,30 s (predeterminado 0,30 s), retraso total de la ciudad limitado a 0,50 s, con interpolación de 50 a 80 km/h. El aprendizaje en vivo no ha cambiado. La disponibilidad requiere la rama de desarrollo; no se confirma ningún interruptor liberado.",
-          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2029. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado."
+          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2029. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado.",
+          "branchStatus": "Open PR (unmerged)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2029",
+          "sourceLabel": "sunnypilot PR #2029",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     },
@@ -1002,7 +1274,11 @@
           ],
           "deepDive": "Calcula la aceleración lateral proyectada según la trayectoria del modelo. Reduce la velocidad para mantener las fuerzas G laterales por debajo de ~0,3 g.",
           "userNote": "Esta función solo está disponible cuando sunnypilot controla activamente el control longitudinal del vehículo.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SmartCruiseControlMap",
@@ -1016,7 +1292,11 @@
             "Puede reducir la velocidad prematuramente en curvas que se han enderezado."
           ],
           "userNote": "Buen respaldo, pero Vision suele ser más rápido y reactivo.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SpeedLimitAssistMode",
@@ -1065,7 +1345,11 @@
             "Combinado: mejor cobertura pero posibles conflictos."
           ],
           "userNote": "La \"Prioridad de datos de mapas\" suele ser más precisa en los EE. UU.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SpeedLimitOffsetType",
@@ -1080,7 +1364,11 @@
           "description": "Elija entre un número fijo (por ejemplo, +5 mph) o un porcentaje (por ejemplo, +10%).",
           "useCase": "Corregido para exceso de velocidad constante; Porcentaje para ajustes proporcionales.",
           "userNote": "Establezca en 'Fijo' para un exceso de velocidad constante.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SpeedLimitOffsetValue",
@@ -1093,7 +1381,11 @@
           "userNote": "Ajústelo a su nivel de comodidad (por ejemplo, 5-10 mph más).",
           "deviceAvailability": "config-hidden",
           "min": -30,
-          "max": 30
+          "max": 30,
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "AutoLaneChangeTimer",
@@ -1116,7 +1408,11 @@
             "Empujar: Requiere un ligero movimiento de las ruedas: buen equilibrio entre seguridad y comodidad."
           ],
           "userNote": "'Empujar' es la opción predeterminada y más segura.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "AutoLaneChangeBsmDelay",
@@ -1133,7 +1429,11 @@
           ],
           "useCase": "Evita intentos de cambio de carril cuando un vehículo está en su punto ciego.",
           "userNote": "Solo aparece si su vehículo admite BSM y el cambio automático de carril no está configurado en Desactivado o Empujar.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "MapAdvisorySpeedLimit",
@@ -1144,7 +1444,11 @@
           "recommended": true,
           "useCase": "Disminución automática para velocidades recomendadas de salida de la autopista.",
           "userNote": "Manténgase encendido por seguridad en las rampas de salida.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "CustomAccIncrements",
@@ -1154,7 +1458,11 @@
           "description": "Cambia cuánto cambia la velocidad cuando presionas +/- en la rueda.",
           "useCase": "Ajustes de velocidad precisos: pequeños toques para mayor precisión.",
           "userNote": "Personalice la pulsación corta en ±1 y la pulsación larga en ±5.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "CustomAccShortPressIncrement",
@@ -1174,7 +1482,11 @@
           "description": "Cambio de velocidad al presionar brevemente los botones de crucero.",
           "useCase": "Realice pequeños ajustes de velocidad.",
           "userNote": "Configure el cambio de velocidad para toques rápidos en los botones de crucero.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "CustomAccLongPressIncrement",
@@ -1197,7 +1509,11 @@
             "1",
             "5",
             "10"
-          ]
+          ],
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "IntelligentCruiseButtonManagement",
@@ -1207,7 +1523,11 @@
           "description": "Lógica del botón de crucero mejorada para un control de velocidad más inteligente.",
           "useCase": "Comportamiento más intuitivo de los botones del control de crucero.",
           "userNote": "Habilítelo para un comportamiento más inteligente del botón de crucero.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SmoothFinalStopBraking",
@@ -1216,7 +1536,11 @@
           "default": "Development only",
           "description": "El borrador PR #2034 refina la aceleración de parada para suavizar la transición de frenado final bajo el control longitudinal sunnypilot/openpilot.",
           "userNote": "Este es un cambio de controlador en desarrollo. No se documenta ningún valor predeterminado o de alternancia de cara al usuario por separado; El frenado original ACC está fuera de su alcance.",
-          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2034. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado."
+          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2034. Estado verificado el 2 de octubre de 2026. Esta entrada wiki describe el trabajo de desarrollo; no es un parámetro del dispositivo exportado.",
+          "branchStatus": "Draft PR (unmerged)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2034",
+          "sourceLabel": "sunnypilot PR #2034",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     },
@@ -1238,7 +1562,11 @@
             "Puede distraer."
           ],
           "userNote": "Divertido efecto cosmético. Sin impacto en la conducción.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DisplayRoadName",
@@ -1248,7 +1576,11 @@
           "description": "Muestra el nombre de la carretera por la que conduce actualmente. Requiere descargar la base de datos de mapas OSM a través del panel OSM.",
           "useCase": "Conciencia situacional al navegar por áreas desconocidas.",
           "userNote": "Requiere la descarga de datos de mapas OSM.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GreenLightAlert",
@@ -1259,7 +1591,11 @@
           "recommended": true,
           "useCase": "Alerta cuando el semáforo cambia a verde mientras está parado.",
           "userNote": "Solo se activa cuando se detiene sin ningún vehículo líder delante.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LeadDepartAlert",
@@ -1270,7 +1606,11 @@
           "recommended": true,
           "useCase": "Evita que te toquen la bocina en el tráfico con paradas y arranques.",
           "userNote": "Le notifica cuando el vehículo líder comienza a moverse.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ShowTurnSignals",
@@ -1280,7 +1620,11 @@
           "description": "Dibuja indicadores visuales de señales de giro en el HUD cuando las señales de giro están activas.",
           "useCase": "Confirmación visual de que el intermitente está activo.",
           "userNote": "Compatible únicamente con comma 3X/3.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "BlindSpotDetection",
@@ -1291,7 +1635,11 @@
           "recommended": true,
           "useCase": "Aviso redundante BSM en la pantalla de conducción.",
           "userNote": "Compatible con todos los dispositivos. Los usuarios de comma four deben usar sunnylink para cambiar esta configuración.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ScreenBrightness",
@@ -1307,7 +1655,11 @@
           "description": "Establece el nivel de retroiluminación de la pantalla.",
           "recommended": "Auto",
           "userNote": "'Auto' suele funcionar mejor.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "OnroadBrightness",
@@ -1322,7 +1674,11 @@
           "default": "Auto (Default)",
           "description": "Establece el brillo específicamente al conducir.",
           "recommended": "Auto",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
+          "sourceLabel": "sunnypilot display.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "OnroadBrightnessDelay",
@@ -1336,7 +1692,11 @@
           "description": "Tiempo antes de que se reduzca el brillo en carretera.",
           "useCase": "Controle la rapidez con la que se atenúa el brillo después de comenzar a conducir.",
           "userNote": "Ajústelo según sus preferencias en cuanto al retardo de atenuación de la pantalla.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
+          "sourceLabel": "sunnypilot display.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DeveloperUIInfo",
@@ -1352,7 +1712,11 @@
           "description": "Controla la visualización de métricas del desarrollador en tiempo real en la pantalla de conducción. Apagado: sin información. Abajo: métricas en la parte inferior. Derecha: métricas en el lado derecho. Derecha e inferior: ambos.",
           "useCase": "Muestra información de depuración técnica en la pantalla.",
           "userNote": "Sólo para desarrolladores y usuarios avanzados. Compatible únicamente con comma 3X/3.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ChevronInfo",
@@ -1369,7 +1733,11 @@
           "description": "Controla qué información aparece debajo del galón del vehículo principal en la pantalla de conducción. Apagado: no se muestra nada. Distancia: distancia al líder. Velocidad: velocidad del vehículo que va delante. Tiempo: intervalo de tiempo. Todos: todo junto.",
           "useCase": "Muestra métricas útiles sobre el vehículo líder.",
           "userNote": "Requiere control longitudinal sunnypilot. Compatible únicamente con comma 3X/3.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "StandstillTimer",
@@ -1379,7 +1747,11 @@
           "description": "Muestra un temporizador en el HUD cuando el vehículo está detenido. El cronómetro muestra cuánto tiempo lleva parado.",
           "useCase": "Muestra cuánto tiempo has estado detenido en un semáforo o en el tráfico.",
           "userNote": "Compatible únicamente con comma 3X/3.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "HideVEgoUI",
@@ -1389,7 +1761,11 @@
           "description": "Oculta completamente el velocímetro de la pantalla de conducción. Cuando está habilitado, no se muestra ninguna velocidad mientras se conduce.",
           "useCase": "Minimiza las distracciones ocultando la visualización de la velocidad.",
           "userNote": "Compatible únicamente con comma 3X/3.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "TrueVEgoUI",
@@ -1399,7 +1775,11 @@
           "description": "Obliga al velocímetro a mostrar siempre la velocidad real del vehículo desde los sensores de velocidad de las ruedas, en lugar de la velocidad basada en GPS. Aplicable a vehículos donde la velocidad de las ruedas y la velocidad GPS difieren.",
           "useCase": "Muestra la lectura real del velocímetro de los sensores del vehículo.",
           "userNote": "Compatible únicamente con comma 3X/3.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DisplayRocketFuelBar",
@@ -1409,7 +1789,11 @@
           "description": "Muestra una barra vertical en el lado izquierdo de la pantalla de conducción que indica aceleración y desaceleración en tiempo real. La barra sube durante la aceleración y baja durante el frenado.",
           "useCase": "Visualice con qué fuerza acelera o frena el sistema.",
           "userNote": "Compatible únicamente con comma 3X/3.",
-          "deviceAvailability": "comma-3x-only"
+          "deviceAvailability": "comma-3x-only",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SteeringArc",
@@ -1419,7 +1803,11 @@
           "description": "Muestra el arco de dirección superpuesto en la pantalla de conducción cuando el control lateral (de dirección) está activo. Este arco ilustra el camino hacia el que se dirige sunnypilot.",
           "useCase": "Información visual de la trayectoria de dirección.",
           "userNote": "Compatible con todos los dispositivos. En comma four, el arco de dirección siempre se muestra.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
+          "sourceLabel": "sunnypilot visuals.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "InteractivityTimeout",
@@ -1433,7 +1821,11 @@
           "description": "Establece la cantidad de segundos de inactividad táctil antes de que la pantalla de carretera se atenúe o entre en modo de ahorro de energía mientras conduce.",
           "useCase": "Reducir el deslumbramiento de la cabina por la noche y gestionar la disipación térmica del dispositivo.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
+          "sourceLabel": "sunnypilot display.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     },
@@ -1452,7 +1844,11 @@
           "recommended": true,
           "useCase": "Accede a todas las opciones de configuración disponibles.",
           "userNote": "Manténgalo activado para ver todas las configuraciones disponibles.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "EnableAdb",
@@ -1462,7 +1858,11 @@
           "description": "Habilita ADB (Android Debug Bridge) para conectarse al dispositivo a través de USB o red para depurar.",
           "useCase": "Acceso de desarrollador mediante cable USB.",
           "userNote": "Sólo se puede cambiar mientras el dispositivo está en todo terreno.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "EnableSsh",
@@ -1477,7 +1877,11 @@
             "Vulnerabilidad de seguridad si el dispositivo está en una red pública.",
             "Cualquiera que tenga una clave instalada tiene acceso completo al dispositivo."
           ],
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SshKeys",
@@ -1487,7 +1891,11 @@
           "warning": "Agregue únicamente claves SSH de usuarios en los que confíe. Cualquiera que tenga una clave instalada tiene acceso completo al dispositivo.",
           "useCase": "Instale las claves SSH para acceso remoto.",
           "userNote": "Solo agregue claves de usuarios confiables.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "JoystickDebugMode",
@@ -1497,7 +1905,11 @@
           "description": "Permite la conducción controlada por joystick con fines de prueba y desarrollo.",
           "useCase": "Pruebas y desarrollo.",
           "userNote": "Oculto en las ramas de liberación. Sólo se puede cambiar mientras el dispositivo está en todo terreno.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "QuickBoot",
@@ -1511,7 +1923,11 @@
             "No debe estar en una rama de lanzamiento o desarrollo."
           ],
           "warning": "Solo aparece cuando Mostrar controles avanzados está habilitado y Desactivar actualizaciones está activo.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "CopypartyService",
@@ -1521,7 +1937,11 @@
           "description": "Habilita un servidor de archivos en el dispositivo para descargar rutas de conducción y registros desde un navegador web a través de la dirección IP local del dispositivo.",
           "useCase": "Descargue videos y registros de unidades sobre WiFi sin SSH.",
           "userNote": "Solo aparece cuando Mostrar controles avanzados está habilitado.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "EnableSunnylinkUploader",
@@ -1531,7 +1951,11 @@
           "description": "Cargue unidades en sunnylink.",
           "useCase": "Habilite la carga de datos de la unidad a servidores sunnylink para almacenamiento y análisis en la nube.",
           "userNote": "Habilite la carga de sus unidades en sunnylink.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LongitudinalManeuverMode",
@@ -1541,7 +1965,11 @@
           "description": "Habilita un modo de depuración longitudinal para probar maniobras de aceleración y frenado.",
           "useCase": "Prueba del comportamiento de aceleración y frenado.",
           "userNote": "Oculto en las ramas de liberación. Requiere control longitudinal y el dispositivo debe ser estacionado.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "AlphaLongitudinal",
@@ -1556,7 +1984,11 @@
           ],
           "warning": "Al habilitar esto se desactiva AEB (frenado automático de emergencia). Aparece un cuadro de diálogo de confirmación antes de la activación.",
           "userNote": "Oculto en las ramas de liberación. Solo aparece si su vehículo admite control longitudinal alfa.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GithubRunnerService",
@@ -1566,7 +1998,11 @@
           "description": "Habilita el servicio de ejecución autohospedado de acciones GitHub en el dispositivo. Esto permite que el dispositivo ejecute trabajos de CI/CD desde su repositorio.",
           "useCase": "Ejecuta el ejecutor de acciones GitHub en el dispositivo.",
           "userNote": "Solo aparece cuando Mostrar controles avanzados está habilitado. Oculto en las ramas de liberación.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GithubRunnerSufficientVoltage",
@@ -1576,7 +2012,11 @@
           "description": "Verifique el voltaje del corredor GitHub.",
           "useCase": "Garantiza suficiente voltaje antes de ejecutar trabajos de CI.",
           "userNote": "Evita que la batería se agote durante las tareas de CI.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "v2026.002.004 (check master)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.002.004/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (v2026.002.004)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "UiDebugMode",
@@ -1586,7 +2026,11 @@
           "description": "Muestra indicadores táctiles, contador FPS y coordenadas del mouse en la pantalla. Útil para el desarrollo de la interfaz de usuario y la resolución de problemas de visualización.",
           "useCase": "Muestra superposiciones de depuración en la interfaz de usuario.",
           "userNote": "Uso exclusivo del desarrollador.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "DisableLogging",
@@ -1600,7 +2044,11 @@
             "No se pueden revisar ni cargar unidades."
           ],
           "warning": "Ahorra espacio, pero pierdes pruebas si ocurre un accidente.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ManualRealTimeTuning",
@@ -1611,7 +2059,11 @@
           "warning": "Sólo depurar. Peligroso para uso normal.",
           "safetyLevel": "crítico",
           "deviceAvailability": "config-hidden",
-          "userNote": "Para FRICTION, verifique el valor decimal guardado real: el número 1847 informa un paso de interfaz de usuario de 0,1 donde se desea una precisión de 0,01. https://github.com/sunnypilot/sunnypilot/issues/1847"
+          "userNote": "Para FRICTION, verifique el valor decimal guardado real: el número 1847 informa un paso de interfaz de usuario de 0,1 donde se desea una precisión de 0,01. https://github.com/sunnypilot/sunnypilot/issues/1847",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "FirehoseMode",
@@ -1626,7 +2078,11 @@
           ],
           "userNote": "Soporte oficial introducido en sunnypilot 2026. Solo carga mientras está conectado a Wi-Fi no medido.",
           "safetyLevel": "safe",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "LateralManeuverMode",
@@ -1635,7 +2091,11 @@
           "default": false,
           "description": "Activa un modo de depuración lateral para probar maniobras de dirección.",
           "warning": "Oculto en las ramas de liberación. Sólo se puede cambiar mientras el dispositivo está en todo terreno.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
+          "sourceLabel": "sunnypilot developer.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ErrorLog",
@@ -1643,7 +2103,11 @@
           "type": "action",
           "description": "Abre el registro de errores de sunnypilot en un visor. Al cerrar, ofrece la opción de eliminar el registro.",
           "userNote": "Oculto en ramas release. No se muestra en comma four.",
-          "deviceAvailability": "full"
+          "deviceAvailability": "full",
+          "branchStatus": "master / v2026.002.004 (on-device UI)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/ui/qt/offroad",
+          "sourceLabel": "sunnypilot offroad UI (master)",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     },
@@ -1659,7 +2123,11 @@
           "type": "readonly",
           "description": "Marca de tiempo del último evento de apagado del monitor de energía AGNOS.",
           "userNote": "Sólo lectura. Muestra cuándo se apagó el dispositivo por última vez debido al monitoreo de energía.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "PlanPlusControls",
@@ -1676,7 +2144,11 @@
             "Valores más bajos = más suaves pero pueden desviarse del centro."
           ],
           "userNote": "Predeterminado 1.0. Aumente si el automóvil se desvía demasiado, disminuya si hace ping-pong.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (sunnylink)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/sunnypilot/sunnylink",
+          "sourceLabel": "sunnypilot sunnylink (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "HasAcceptedSunnypilotTerms",
@@ -1684,7 +2156,11 @@
           "type": "readonly",
           "description": "Indica si el usuario ha aceptado los términos de servicio de sunnypilot.",
           "userNote": "Sólo lectura. Muestra el estado de aceptación.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SupportedCarList",
@@ -1693,7 +2169,11 @@
           "description": "Vea todas las plataformas compatibles en sunnypilot.",
           "useCase": "Comprueba si tu vehículo tiene soporte oficial.",
           "userNote": "Abre la lista JSON de todos los vehículos compatibles.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004 (sunnylink)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/sunnypilot/sunnylink",
+          "sourceLabel": "sunnypilot sunnylink (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "CompletedSunnylinkConsentVersion",
@@ -1701,7 +2181,11 @@
           "type": "readonly",
           "description": "Versión del formulario de consentimiento sunnylink que se completó.",
           "userNote": "Sólo lectura. Muestra qué versión de consentimiento ha aceptado.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ToyotaEnforceFactoryLongitudinalControl",
@@ -1715,7 +2199,11 @@
             "Pierde las funciones avanzadas de parada y marcha de sunnypilot."
           ],
           "userNote": "Habilítelo si prefiere el comportamiento de crucero adaptativo original del Toyota.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SubaruStopAndGo",
@@ -1729,7 +2217,11 @@
             "Puede comportarse de manera diferente según el año del modelo Subaru."
           ],
           "userNote": "Específico del vehículo: Solo visible en vehículos Subaru.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SubaruStopAndGoManualParkingBrake",
@@ -1743,7 +2235,11 @@
             "Comportamiento diferente según el tipo de freno de mano (manual o electrónico)."
           ],
           "userNote": "Específico del vehículo: Solo para Subaru con freno de estacionamiento electrónico.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "SunnylinkDongleId",
@@ -1751,7 +2247,11 @@
           "type": "readonly",
           "description": "Identificador de dispositivo único sunnylink para conectividad en la nube.",
           "userNote": "Sólo lectura. La identificación única de su dispositivo para los servicios sunnylink.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "EnableSunnylink",
@@ -1761,7 +2261,11 @@
           "description": "Alternancia maestra para todas las funciones de la nube de sunnylink, incluida la administración remota de parámetros, la copia de seguridad de la configuración y la sincronización del nivel de patrocinador de GitHub.",
           "useCase": "Permite conectar el dispositivo al portal web sunnylink.ai para la gestión de flotas y copias de seguridad de parámetros.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
+          "sourceLabel": "sunnypilot params_keys.h (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ToyotaStopAndGoHack",
@@ -1771,7 +2275,11 @@
           "description": "Habilita la funcionalidad de parada y arranque total para modelos Toyota más antiguos que desactivan de forma nativa el crucero por debajo de 19 mph / 30 km/h.",
           "useCase": "Modelos más antiguos Toyota Prius, RAV4, Corolla sin control de crucero por radar dinámico de velocidad completa.",
           "safetyLevel": "crítico",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ToyotaZSS",
@@ -1781,7 +2289,11 @@
           "description": "Habilita la compatibilidad con el sensor de dirección óptico Zorro de alta resolución del mercado de accesorios en vehículos Toyota compatibles.",
           "useCase": "Proporciona información precisa sobre el ángulo de dirección en Toyota con sensores originales de baja resolución.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Auto-detected hardware (master / v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/car",
+          "sourceLabel": "sunnypilot car platform detection",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ToyotaSmartDSU",
@@ -1791,7 +2303,11 @@
           "description": "Habilita la compatibilidad con el módulo interceptor Smart DSU, proporcionando control longitudinal openpilot en modelos Toyota con restricciones de crucero por radar.",
           "useCase": "Modelos Toyota que requieren modificación DSU para control longitudinal openpilot.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Auto-detected hardware (master / v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/car",
+          "sourceLabel": "sunnypilot car platform detection",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "HondaGasInterceptor",
@@ -1801,7 +2317,11 @@
           "description": "Habilita la compatibilidad con el interceptor de hardware del pedal comma en vehículos Honda/Acura compatibles, lo que ofrece un control longitudinal total de parada y arranque.",
           "useCase": "Modelos más antiguos Honda Civic, CR-V, Accord que requieren interceptación del pedal para detener y arrancar.",
           "safetyLevel": "crítico",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Auto-detected hardware (master / v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/car",
+          "sourceLabel": "sunnypilot car platform detection",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "RivianLongitudinalHarness",
@@ -1811,7 +2331,11 @@
           "description": "Configura sunnypilot para vehículos Rivian R1T y R1S equipados con un arnés longitudinal auxiliar CAN.",
           "useCase": "Los propietarios de Rivian utilizan un arnés de cableado personalizado para un control ampliado.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Auto-detected hardware (master / v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/car",
+          "sourceLabel": "sunnypilot car platform detection",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "GMNonAccSupport",
@@ -1821,7 +2345,11 @@
           "description": "Habilita el control de dirección lateral y MADS en vehículos GM y Chevrolet no equipados con control de crucero adaptativo de fábrica (ACC).",
           "useCase": "Vehículos GM con sistemas de control de crucero básicos o de solo cámara.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Auto-detected hardware (master / v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/car",
+          "sourceLabel": "sunnypilot car platform detection",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ChryslerSteerToZero",
@@ -1831,7 +2359,11 @@
           "description": "Permite que MADS baje a 0 mph en vehículos compatibles Chrysler, Dodge, Jeep y RAM.",
           "useCase": "Habilitación de asistencia de dirección continua durante el tráfico lento en vehículos FCA.",
           "safetyLevel": "safe",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Auto-detected hardware (master / v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/selfdrive/car",
+          "sourceLabel": "sunnypilot car platform detection",
+          "lastHumanVerified": "2026-12-22"
         },
         {
           "key": "ToyotaTSS2Smooth",
@@ -1840,10 +2372,14 @@
           "default": false,
           "description": "Usa una curva integral personalizada dependiente de la velocidad para suavizar la conducción en tráfico con Toyota TSS2. Requiere capacidad TSS2 y control longitudinal de sunnypilot; se oculta al conducir o al imponer el control longitudinal de fábrica.",
           "userNote": "Incorporado a master el 27 de octubre en PR #1774. Desactivado por defecto; requiere un ciclo de conducción tras cambiarlo. Función alfa, no incluida en la última versión etiquetada v2026.002.002.",
-          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/1774; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml. Estado en master y ramas de desarrollo comprobado el 31 de octubre de 2026."
+          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/1774; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml. Estado en master y ramas de desarrollo comprobado el 31 de octubre de 2026.",
+          "branchStatus": "master (not in v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (master)",
+          "lastHumanVerified": "2026-12-22"
         }
       ]
     }
   ],
-  "lastUpdated": "2026-11-12"
+  "lastUpdated": "2026-12-22"
 }

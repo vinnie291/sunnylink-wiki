@@ -13,6 +13,8 @@ import './ConfigWizard.css';
 import { useTranslatedToggles, useTranslatedCars, useTranslatedModels } from '../lib/useTranslatedData';
 import { getFleetAttribution, formatDeviceCount } from '../lib/fleetStats';
 import { AUTOMATIC_VEHICLE_CAPABILITIES, SUBARU_MANUAL_BRAKE_DESCRIPTION, isSettingApplicableToMake, resetInapplicableVehicleSettings } from '../lib/vehicleSettings';
+import { saveMyCar, useMyCar } from '../lib/myCar';
+import { buildMyCarFromWizard, resolveWizardCarFromMyCar } from '../lib/myCarSync';
 
 // ─── Types ───
 
@@ -345,7 +347,7 @@ function SettingCard({ settingKey, meta, value, onChange, config, isCommunityDef
 
 // ─── Step Components ───
 
-function WelcomeStep({ onNext }: { onNext: () => void }) {
+function WelcomeStep({ onNext, syncedCarSummary }: { onNext: () => void; syncedCarSummary?: string | null }) {
     const { t } = useLanguage();
 
     return (
@@ -357,6 +359,13 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
                 </h1>
                 <p className="text-slate-400 max-w-lg mx-auto leading-relaxed">
                      <TranslatedText text={"Build a complete, device-ready sunnypilot configuration file in minutes. We'll guide you through every setting with community-tested recommendations for your specific vehicle."} /> </p>
+                {syncedCarSummary && (
+                    <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-200">
+                        <span aria-hidden="true">🚗</span>
+                        <span><TranslatedText text="Pre-loaded from My Car:" /></span>
+                        <strong className="text-white">{syncedCarSummary}</strong>
+                    </div>
+                )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-2xl mx-auto">
@@ -414,8 +423,23 @@ function CarStep({
 }) {
   const tx = useTextTranslation();
     const { t } = useLanguage();
-    const makes = useMemo(() => [...getUniqueMakes(carsData), 'Other'], [carsData]);
-    const models = useMemo(() => config.make ? getModelsForMake(carsData, config.make as string) : [], [config.make, carsData]);
+    const makes = useMemo(() => {
+        const base = getUniqueMakes(carsData);
+        const currentMake = String(config.make || '').trim();
+        if (currentMake && currentMake !== 'Other' && !base.some(m => m.toLowerCase() === currentMake.toLowerCase())) {
+            return [...base, currentMake].sort().concat('Other');
+        }
+        return [...base, 'Other'];
+    }, [carsData, config.make]);
+    const models = useMemo(() => {
+        if (!config.make) return [];
+        const base = getModelsForMake(carsData, config.make as string);
+        const currentModel = String(config.model || '').trim();
+        if (currentModel && !base.some(m => m.toLowerCase() === currentModel.toLowerCase())) {
+            return [currentModel, ...base];
+        }
+        return base;
+    }, [config.make, config.model, carsData]);
     const carMatch = useMemo(() => findCarMatch(carsData, config.make as string, config.model as string), [carsData, config.make, config.model]);
 
     return (
@@ -911,6 +935,14 @@ function ExportStep({ config, onBack, onRestart }: { config: ConfigValues; onBac
                 )}
             </div>
 
+            {/* Site-wide car context confirmation */}
+            {config.make && config.model && config.make !== 'Other' && (
+                <div className="max-w-2xl mx-auto rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3.5 text-center text-xs text-cyan-200">
+                    <TranslatedText text="Your car context is synced across the wiki:" />{' '}
+                    <strong className="text-white">{config.year} {config.make} {config.model}{config.device ? ` · ${config.device}` : ''}</strong>
+                </div>
+            )}
+
             {/* How to use */}
             <div className="max-w-2xl mx-auto rounded-xl border border-slate-700/50 bg-slate-800/30 p-4 space-y-2">
                 <h3 className="text-sm font-semibold text-slate-200">{t('cw.export.howTo.title') || 'How to use this file'}</h3>
@@ -1010,12 +1042,62 @@ export default function ConfigWizard() {
     const togglesData = useTranslatedToggles();
     const carsData = useTranslatedCars();
     const modelsData = useTranslatedModels();
+    const myCar = useMyCar();
 
     const [currentStepId, setCurrentStepId] = useState<WizardStepId>('welcome');
     const [isAdvancedMode, setIsAdvancedMode] = useState(false);
     const [config, setConfig] = useState<ConfigValues>({ ...DEFAULT_CONFIG });
     const [communityKeys, setCommunityKeys] = useState<Set<string>>(new Set());
     const containerRef = useRef<HTMLDivElement>(null);
+    const lastExternalCarKeyRef = useRef<string | null>(null);
+    const lastSavedCarKeyRef = useRef<string | null>(null);
+
+    // 1. Transpose saved "My Car" into ConfigWizard automatically (on mount & external My Car updates)
+    useEffect(() => {
+        if (!myCar) return;
+        const extKey = `${myCar.vehicleId}|${myCar.year}|${myCar.device ?? ''}`;
+        if (lastExternalCarKeyRef.current === extKey) return;
+        lastExternalCarKeyRef.current = extKey;
+
+        const communityVehicles = ((carsData as { vehicles?: CarMatch[] })?.vehicles ?? []);
+        const mapped = resolveWizardCarFromMyCar(myCar, communityVehicles);
+        const savedKey = `${mapped.make.toLowerCase()}|${mapped.model.toLowerCase()}|${mapped.year}|${mapped.device ?? ''}`;
+        lastSavedCarKeyRef.current = savedKey;
+
+        setConfig(prev => {
+            const next: ConfigValues = {
+                ...prev,
+                make: mapped.make,
+                model: mapped.model,
+                year: mapped.year,
+                device: mapped.device ?? prev.device,
+            };
+            return resetInapplicableVehicleSettings(next, DEFAULT_CONFIG, mapped.make);
+        });
+    }, [myCar, carsData]);
+
+    // 2. Sync ConfigWizard vehicle selection back to site-wide "My Car" so the whole wiki tracks this car
+    useEffect(() => {
+        const make = String(config.make || '').trim();
+        const model = String(config.model || '').trim();
+        const year = Number(config.year);
+        const device = String(config.device || '').trim();
+        if (!make || !model || make === 'Other' || !Number.isFinite(year)) return;
+
+        const wizardKey = `${make.toLowerCase()}|${model.toLowerCase()}|${year}|${device}`;
+        if (lastSavedCarKeyRef.current === wizardKey) return;
+
+        const nextMyCar = buildMyCarFromWizard({ make, model, year, device });
+        if (!nextMyCar) return;
+
+        lastSavedCarKeyRef.current = wizardKey;
+        lastExternalCarKeyRef.current = `${nextMyCar.vehicleId}|${nextMyCar.year}|${nextMyCar.device ?? ''}`;
+        saveMyCar(nextMyCar);
+    }, [config.make, config.model, config.year, config.device]);
+
+    const syncedCarSummary = myCar
+        ? `${myCar.year} ${myCar.vehicle.make} ${myCar.vehicle.model}${myCar.device ? ` · ${myCar.device}` : ''}`
+        : null;
 
     const stepsLabels: Record<string, string> = {
         welcome: t('cw.welcome.title') || 'Welcome',
@@ -1208,7 +1290,7 @@ export default function ConfigWizard() {
             )}
 
             {/* Steps */}
-            {currentStepId === 'welcome' && <WelcomeStep onNext={goNext} />}
+            {currentStepId === 'welcome' && <WelcomeStep onNext={goNext} syncedCarSummary={syncedCarSummary} />}
             {currentStepId === 'car' && <CarStep config={config} onChange={handleChange} onNext={goNext} onBack={goBack} carsData={carsData} />}
             {currentStepId === 'expert' && (
                 <SettingsStep title={t('cw.step.expert.title') || "Expert & System"} icon="⚙️" description={t('cw.step.expert.desc') || "Configure device-level system settings and power user features"}

@@ -3,11 +3,17 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import catalogue from '../data/supported-cars.json';
 import { trackCarSet, trackCarCleared } from './analytics';
+import {
+    COMMA_DEVICES,
+    type CommaDevice,
+    type MyCarSelection,
+    resolveStoredMyCar,
+} from './myCarSync';
 
 export const supportedCars = catalogue;
-export const COMMA_DEVICES = ['comma 3', 'comma 3X', 'comma 4'] as const;
-export type CommaDevice = typeof COMMA_DEVICES[number];
-export type MyCar = { year: number; vehicleId: string; device?: CommaDevice };
+export { COMMA_DEVICES };
+export type { CommaDevice };
+export type MyCar = MyCarSelection;
 export const MY_CAR_STORAGE_KEY = 'sunnylink-my-car-v1';
 const CHANGE_EVENT = 'sunnylink-my-car-changed';
 let memorySelection: string | null = null;
@@ -50,14 +56,14 @@ export function saveMyCar(selection: MyCar | null) {
     window.dispatchEvent(new Event(CHANGE_EVENT));
 
     if (selection) {
-        const vehicle = catalogue.vehicles.find(car => car.id === selection.vehicleId);
+        const resolved = resolveStoredMyCar(selection);
         trackCarSet({
             year: selection.year,
-            make: vehicle?.make ?? 'Unknown',
-            model: vehicle?.model ?? 'Unknown',
+            make: resolved?.vehicle.make ?? selection.make ?? 'Unknown',
+            model: resolved?.vehicle.model ?? selection.model ?? 'Unknown',
             vehicleId: selection.vehicleId,
             device: selection.device,
-            package: vehicle?.requiredPackage,
+            package: resolved?.vehicle.requiredPackage,
         });
     } else {
         trackCarCleared(previousCar);
@@ -70,10 +76,7 @@ export function useMyCar() {
         if (!raw) return null;
         try {
             const selection = JSON.parse(raw) as MyCar;
-            const vehicle = catalogue.vehicles.find(car => car.id === selection?.vehicleId);
-            if (!vehicle || !Number.isInteger(selection.year) || selection.year < vehicle.startYear || selection.year > vehicle.endYear) return null;
-            const device = COMMA_DEVICES.includes(selection.device as CommaDevice) ? selection.device : undefined;
-            return { year: selection.year, vehicleId: selection.vehicleId, device, vehicle };
+            return resolveStoredMyCar(selection);
         } catch { return null; }
     }, [raw]);
 }

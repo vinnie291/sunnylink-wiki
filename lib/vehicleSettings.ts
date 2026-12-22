@@ -7,6 +7,7 @@ const VEHICLE_MAKES: Record<string, readonly string[]> = {
     TeslaCoopSteering: ['Tesla'],
     ToyotaEnforceFactoryLongitudinalControl: ['Toyota', 'Lexus'],
     ToyotaStopAndGoHack: ['Toyota', 'Lexus'],
+    ToyotaTSS2Smooth: ['Toyota', 'Lexus'],
     ToyotaZSS: ['Toyota', 'Lexus'],
     ToyotaSmartDSU: ['Toyota', 'Lexus'],
     SubaruStopAndGo: ['Subaru'],

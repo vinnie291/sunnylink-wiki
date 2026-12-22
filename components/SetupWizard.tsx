@@ -2,10 +2,12 @@
 import TranslatedText from '@/components/TranslatedText';
 
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import WizardHero from './WizardHero';
 import { useLanguage } from '../lib/i18n';
+import { useMyCar } from '../lib/myCar';
+import { mapMakeToClassicWizardGroup } from '../lib/myCarSync';
 
 // --- Types ---
 type WizardStep = 'intro' | 'disclaimer' | 'hardware' | 'complexity' | 'vibe' | 'capabilities' | 'laneChange' | 'mads' | 'results';
@@ -43,6 +45,8 @@ const StepHeader = ({ title, icon }: { title: string, icon?: string }) => (
 
 export default function SetupWizard() {
     const { t } = useLanguage();
+    const myCar = useMyCar();
+    const lastSyncedCarRef = useRef<string | null>(null);
     const [step, setStep] = useState<WizardStep>('intro');
     const [answers, setAnswers] = useState<WizardState>({
         device: 'comma3',
@@ -55,6 +59,19 @@ export default function SetupWizard() {
         madsMode: 'default',
     });
     const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
+
+    // Transpose saved My Car into classic wizard defaults when available
+    useEffect(() => {
+        if (!myCar) return;
+        const key = `${myCar.vehicleId}|${myCar.device ?? ''}`;
+        if (lastSyncedCarRef.current === key) return;
+        lastSyncedCarRef.current = key;
+        setAnswers((prev) => ({
+            ...prev,
+            device: myCar.device === 'comma 4' ? 'comma4' : 'comma3',
+            carMake: mapMakeToClassicWizardGroup(myCar.vehicle.make),
+        }));
+    }, [myCar]);
 
 
     // --- Sparkle Effect ---
