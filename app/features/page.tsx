@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         'NNLC sunnypilot',
         'Speed Limit Assist',
         'Dynamic Lane Profile',
-        'Dynamic Experimental Control',
+        'Dynamic Experimental Control (legacy)',
         'openpilot features',
         'sunnylink wiki features',
     ],

@@ -22,11 +22,14 @@
           "useCase": "Corrija la posición de montaje de la cámara o la preferencia del conductor por la posición en el carril.",
           "tradeoffs": [
             "Los valores positivos desplazan el vehículo hacia el lado izquierdo del carril.",
-            "Los valores negativos desplazan el vehículo hacia el lado derecho del carril.",
-            "Demasiado desplazamiento puede provocar advertencias de cambio de carril."
+            "Los valores negativos desplazan el vehículo hacia el lado derecho del carril."
           ],
           "userNote": "Predeterminado 0,00. Ajústelo si siente que el automóvil se desplaza demasiado hacia la izquierda o hacia la derecha. Consejo de la comunidad: si utiliza modelos como Down to Ride v6 en Comma 4 y experimenta \"conducir demasiado cerca del límite derecho del carril actual\", pruebe con una compensación de -0,05 a -0,10.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "Blendful",
@@ -35,7 +38,11 @@
           "default": false,
           "description": "Añade una suave corrección hacia el centro del carril a la dirección del modelo cuando se ven bien las líneas y cede ante obstáculos. Solo disponible con un modelo personalizado activo; no con el modelo predeterminado.",
           "userNote": "Incorporado a master de sunnypilot el 29 de octubre en PR #2073. Función alfa, no incluida en la última versión etiquetada v2026.002.002.",
-          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. Estado en master y ramas de desarrollo comprobado el 31 de octubre de 2026."
+          "deepDive": "Fuente: https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. Estado en master y ramas de desarrollo comprobado el 31 de octubre de 2026.",
+          "branchStatus": "master (alpha)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2073",
+          "sourceLabel": "sunnypilot PR #2073",
+          "lastHumanVerified": "2026-10-31"
         },
         {
           "key": "LaneTurnDesire",
@@ -676,7 +683,11 @@
           ],
           "deepDive": "Separa la máquina de estado de Control lateral del estado de Crucero longitudinal. MADS permanece en el estado \"Activo\" incluso cuando el estado \"Crucero\" pasa a \"Desactivado\". Propuestas abiertas: https://github.com/sunnypilot/sunnypilot/pull/2031 y https://github.com/sunnypilot/sunnypilot/pull/2039.",
           "userNote": "Crítico. Ésta es la característica principal de Sunnypilot. Seguir. El comportamiento de retención del freno está en desarrollo: PR #2031 propone pausar el MADS cuando el freno ya está presionado, y PR #2039 propone bloquear el acoplamiento del Honda durante la retención del freno. No asuma que ninguna de las propuestas está incluida en su compilación.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot",
+          "sourceLabel": "sunnypilot core",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "MadsSteeringMode",
@@ -751,7 +762,11 @@
           ],
           "deepDive": "Configuración y datos informados: https://github.com/sunnypilot/sunnypilot/issues/2019. Protección de UI: https://github.com/sunnypilot/sunnypilot/pull/1863.",
           "userNote": "Requiere un modelo entrenado para tu vehículo y dirección por par; excluye los vehículos con control por ángulo. Configura con el vehículo estacionado. NNLC y Enforce Torque Control son incompatibles. El informe #2019 describe oscilaciones a baja velocidad en una configuración Prius Prime/Chestnut, sin demostrar un fallo en todos los vehículos.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/1863",
+          "sourceLabel": "sunnypilot PR #1863",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "DynamicExperimentalControl",
@@ -769,7 +784,11 @@
           ],
           "deepDive": "Fuente de la eliminación: https://github.com/sunnypilot/sunnypilot/pull/2056. Conserve el contexto de versiones anteriores; no suponga el mismo comportamiento en todas las ramas.",
           "userNote": "Eliminado de master mediante el PR #2056 el 16 de octubre. El dev inspeccionado lo omite; staging lo conserva. Compruebe rama y notas de versión antes de usar este ajuste antiguo.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Legacy (removed on master/dev/staging; present in v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2056",
+          "sourceLabel": "sunnypilot PR #2056",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "EnforceTorqueControl",
@@ -1019,7 +1038,11 @@
           ],
           "deepDive": "El código actual define los modos 0–3 como Off, Information, Warning y Assist. El parámetro del dispositivo es SpeedLimitMode; el wiki conserva su clave histórica de catálogo. Fuente: https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
           "userNote": "Assist no cambia SET automáticamente en todos los casos. Según la configuración del vehículo y la velocidad, puede requerir confirmación con los botones de crucero. La PR #2042 propone un modo Auto SET opcional basado en mapas, limitado al Honda City 7G con control longitudinal openpilot y crucero no PCM. Sigue abierta y sin integrar; falta validar el cuadro de instrumentos físico. Fuente: https://github.com/sunnypilot/sunnypilot/pull/2042",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
+          "sourceLabel": "sunnypilot speed_limit/common.py",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "SpeedLimitSource",

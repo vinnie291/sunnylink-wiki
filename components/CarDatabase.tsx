@@ -713,37 +713,44 @@ export default function CarDatabase() {
                     </div>
                 </div>
 
-                {/* Header Section */}
-                <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                {/* Active Filter / Sort Controls (no duplicated page hero) */}
+                <div className="mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div className="flex-1 min-w-0 pr-2">
-                        <h2 className="text-2xl font-bold text-slate-100 mb-2 flex items-center gap-3">
-                            {searchQuery ? (
-                                <><span>🔍</span> {t('settings.searchResults') || 'Search Results'}</>
-                            ) : selectedMake ? (
-                                (() => {
-                                    const SelectedIcon = BRAND_ICONS[selectedMake.toLowerCase()];
-                                    return (
-                                        <>
-                                            {SelectedIcon ? (
-                                                <SelectedIcon className="w-6 h-6 text-slate-100 shrink-0" />
-                                            ) : (
-                                                <DefaultCarIcon className="w-6 h-6 text-slate-100 shrink-0" />
-                                            )}
-                                            <TranslatedText text={selectedMake} />
-                                        </>
-                                    );
-                                })()
-                            ) : (
-                                <><span>🚗</span> {t('cars.title') || 'Car Database'}</>
-                            )}
-                        </h2>
-                        <p className="text-sm text-slate-400">
-                            <TranslatedText text={searchQuery
-                                ? t('cars.searchFound', { count: filteredVehicles.length, query: searchQuery })
-                                : selectedMake
-                                    ? t('cars.browseBrandDesc', { make: selectedMake }) || `Browse all community-verified ${selectedMake} configurations.`
-                                    : t('cars.description') || 'Explore verified hardware and tuning settings for your vehicle.'} />
-                        </p>
+                        {searchQuery ? (
+                            <>
+                                <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+                                    <span>🔍</span> {t('settings.searchResults') || 'Search Results'}
+                                </h2>
+                                <p className="text-xs text-slate-400 mt-0.5">
+                                    <TranslatedText text={t('cars.searchFound', { count: filteredVehicles.length, query: searchQuery })} />
+                                </p>
+                            </>
+                        ) : selectedMake ? (
+                            <>
+                                <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+                                    {(() => {
+                                        const SelectedIcon = BRAND_ICONS[selectedMake.toLowerCase()];
+                                        return (
+                                            <>
+                                                {SelectedIcon ? (
+                                                    <SelectedIcon className="w-5 h-5 text-slate-100 shrink-0" />
+                                                ) : (
+                                                    <DefaultCarIcon className="w-5 h-5 text-slate-100 shrink-0" />
+                                                )}
+                                                <TranslatedText text={selectedMake} />
+                                            </>
+                                        );
+                                    })()}
+                                </h2>
+                                <p className="text-xs text-slate-400 mt-0.5">
+                                    <TranslatedText text={t('cars.browseBrandDesc', { make: selectedMake }) || `Browse all community-verified ${selectedMake} configurations.`} />
+                                </p>
+                            </>
+                        ) : (
+                            <p className="text-sm text-slate-400">
+                                <TranslatedText text="Filter by brand, search your model, or narrow by steering, longitudinal, and comma hardware below." />
+                            </p>
+                        )}
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">

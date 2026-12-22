@@ -9,6 +9,9 @@ import WebMCP from '@/components/WebMCP';
 import SessionDonateModal from '@/components/SessionDonateModal';
 import LocalizedDocumentTitle from '@/components/LocalizedDocumentTitle';
 import { safeJsonLd } from '@/lib/safeJsonLd';
+import togglesData from '@/data/toggles.json';
+import modelsData from '@/data/models.json';
+import carsData from '@/data/cars.json';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,21 +20,24 @@ const inter = Inter({
 });
 
 const SITE_URL = 'https://sunnylink.wiki';
+const SETTINGS_COUNT = togglesData.categories.reduce((acc, c) => acc + c.settings.length, 0);
+const MODELS_COUNT = modelsData.totalModels ?? modelsData.categories.reduce((acc, c) => acc + c.models.length, 0);
+const CARS_COUNT = (carsData as { vehicles?: unknown[] }).vehicles?.length ?? 0;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sunnylink Wiki | Sunnypilot Settings & Driving Models Database",
+    default: "Sunnylink Wiki — Sunnypilot Settings & Compatibility",
     template: "%s | Sunnylink Wiki",
   },
-  description: "The complete wiki for Sunnypilot and openpilot. Searchable database of 100+ settings, 136+ driving models, 330+ supported cars, and features.",
+  description: `Car-, device-, and branch-aware reference for Sunnypilot and openpilot: ${SETTINGS_COUNT} settings, ${MODELS_COUNT} driving models, ${CARS_COUNT} supported vehicles, and feature guides.`,
   keywords: ["sunnylink", "sunnylink wiki", "sunnylink ai", "sunnypilot", "sunnypilot wiki", "sunnypilot features", "sunnylink app", "sunnypilot settings", "sunnypilot sunnylink", "sunnylink sunnypilot latest version", "openpilot", "MADS", "NNLC", "self-driving", "comma.ai", "settings", "toggles", "models"],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: "Sunnylink Wiki | Sunnypilot Settings & Driving Models Database",
-    description: "The complete wiki for Sunnypilot. 100+ settings, 136+ driving models, 330+ supported cars, and in-depth ADAS features.",
+    title: "Sunnylink Wiki — Sunnypilot Settings & Compatibility",
+    description: `Car-, device-, and branch-aware reference for Sunnypilot: ${SETTINGS_COUNT} settings, ${MODELS_COUNT} driving models, and ${CARS_COUNT} supported vehicles.`,
     url: SITE_URL,
     siteName: "Sunnylink Wiki",
     type: "website",
@@ -39,8 +45,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sunnylink Wiki | Sunnypilot Settings & Models Database",
-    description: "The complete wiki for Sunnypilot. 100+ settings, 136+ driving models, 330+ supported cars, and features.",
+    title: "Sunnylink Wiki — Sunnypilot Settings & Compatibility",
+    description: `Reference for ${SETTINGS_COUNT} Sunnypilot settings, ${MODELS_COUNT} driving models, and ${CARS_COUNT} supported vehicles.`,
   },
   robots: {
     index: true,

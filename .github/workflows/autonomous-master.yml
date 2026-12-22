@@ -26,6 +26,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 jobs:
   autonomous-sync-and-deploy:
@@ -72,13 +73,37 @@ jobs:
           npm test
           node scripts/check-i18n.mjs --data-only
 
+      - name: Check safety-sensitive documentation review gate
+        id: safety_gate
+        if: steps.sync.outputs.changed == 'true'
+        run: node scripts/check_safety_review_gate.mjs --github-output
+
       - name: Sync Clarity UX alerts to GitHub Issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync_clarity_github_issues.mjs
 
-      - name: Commit and push updated datasets and auto-fixes
-        if: steps.sync.outputs.changed == 'true'
+      - name: Open PR for human review when safety-sensitive docs changed
+        if: steps.sync.outputs.changed == 'true' && steps.safety_gate.outputs.requires_human_review == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="autonomy/safety-review-${{ github.run_id }}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/ locales/ app/ components/ lib/ scripts/update_locales.mjs
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "chore(autonomy): review required for safety-sensitive documentation sync"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Review required: safety-sensitive documentation sync" \
+            --body "Automated sync modified safety-sensitive documentation or translations and was blocked from direct deploy:\n\n- Blocked files: \`${{ steps.safety_gate.outputs.blocked_files }}\`\n\nPlease review against upstream sunnypilot sources before merging to \`main\`."
+
+      - name: Commit and push routine non-safety datasets and auto-fixes
+        if: steps.sync.outputs.changed == 'true' && steps.safety_gate.outputs.requires_human_review != 'true'
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -90,7 +115,7 @@ jobs:
           git push
 
       - name: Deploy to Cloud Run
-        if: steps.sync.outputs.deploy_needed == 'true' || inputs.force_deploy == true
+        if: (steps.sync.outputs.deploy_needed == 'true' || inputs.force_deploy == true) && steps.safety_gate.outputs.requires_human_review != 'true'
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
         run: |

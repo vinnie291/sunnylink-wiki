@@ -56,6 +56,10 @@ interface ToggleSetting {
   dependencies?: { key: string; label: string }[];
   discourseHtml?: string;
   deviceAvailability?: 'full' | 'config-hidden' | 'comma-3x-only' | string;
+  branchStatus?: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
+  lastHumanVerified?: string;
 }
 
 interface ToggleCardProps {
@@ -719,9 +723,43 @@ export default function ToggleCard({
           <div className={hasRightColumn ? 'lg:col-span-7' : 'lg:col-span-12'}>
 
             {/* Description */}
-            <p className="text-slate-300 text-sm lg:text-base leading-relaxed mb-5">
+            <p className="text-slate-300 text-sm lg:text-base leading-relaxed mb-4">
               <TranslatedText text={setting.description} />
             </p>
+
+            {/* Provenance Metadata: Branch/Version, Authoritative Source, Human Verification */}
+            <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-slate-700/40 bg-slate-900/40 px-3 py-2 text-xs text-slate-400">
+              <span className="inline-flex items-center gap-1">
+                <span className="text-slate-500 font-medium"><TranslatedText text="Branch:" /></span>
+                <span className={setting.branchStatus ? 'text-slate-200 font-medium' : 'text-amber-400/90'}>
+                  <TranslatedText text={setting.branchStatus || 'Unverified — check your build'} />
+                </span>
+              </span>
+              <span className="text-slate-700" aria-hidden="true">•</span>
+              <span className="inline-flex items-center gap-1">
+                <span className="text-slate-500 font-medium"><TranslatedText text="Source:" /></span>
+                {setting.sourceUrl ? (
+                  <a
+                    href={setting.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                  >
+                    <TranslatedText text={setting.sourceLabel || 'Upstream source'} />
+                  </a>
+                ) : (
+                  <span className="text-slate-500"><TranslatedText text="Upstream source unlinked" /></span>
+                )}
+              </span>
+              <span className="text-slate-700" aria-hidden="true">•</span>
+              <span className="inline-flex items-center gap-1">
+                <span className="text-slate-500 font-medium"><TranslatedText text="Verified:" /></span>
+                <span className={setting.lastHumanVerified ? 'text-emerald-400 font-mono' : 'text-amber-400/90'}>
+                  {setting.lastHumanVerified ? setting.lastHumanVerified : <TranslatedText text="Unverified" />}
+                </span>
+              </span>
+            </div>
 
             {/* Official Discourse Documentation */}
             {setting.discourseHtml && (
@@ -818,6 +856,9 @@ export default function ToggleCard({
             {/* Control Simulator — placed under description / deep dive */}
             {simulatorNode && (
               <div className="mb-5">
+                <p className="mb-1.5 text-[11px] font-medium text-slate-500">
+                  <TranslatedText text="Simulated preview — does not change your device" />
+                </p>
                 {simulatorNode}
               </div>
             )}
@@ -859,13 +900,16 @@ export default function ToggleCard({
               </div>
             )}
 
-            {/* Tip Box */}
+            {/* Community / Editorial Note (separated from upstream docs) */}
             {setting.userNote && (
               <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-700/40">
                 <div className="flex items-start gap-3">
                   <span className="text-lg mt-0.5 flex-shrink-0 w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center">💡</span>
                   <div>
-                    <span className="text-amber-400 font-semibold text-sm">{t('settings.tip')}</span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-amber-400 font-semibold text-sm"><TranslatedText text="Community & Editorial Note" /></span>
+                      <span className="text-[11px] text-slate-500"><TranslatedText text="Separate from upstream docs" /></span>
+                    </div>
                     <p className="text-slate-400 text-sm mt-1"><TranslatedText text={setting.userNote} /></p>
                   </div>
                 </div>

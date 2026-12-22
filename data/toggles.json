@@ -21,11 +21,14 @@
           "description": "Virtually shift camera's perspective to move model's center to Left (+ values) or Right (- values).",
           "useCase": "Correct for camera mounting position or driver preference for lane position.",
           "tradeoffs": [
-            "Positive values shift car towards left side of lane.",
-            "Negative values shift car towards right side of lane.",
-            "Too much offset can cause lane departure warnings."
+            "Positive (+) values virtually shift camera perspective toward the left; negative (-) values toward the right (per upstream UI wording).",
+            "Too much offset can cause lane departure warnings or unintended lane positioning."
           ],
-          "userNote": "Default 0.00. Adjust if you feel the car drives too far left or right. Community Tip: If using models like Down to Ride v6 on Comma 4 and experiencing 'right-hugging', try an offset of -0.05 to -0.10.",
+          "userNote": "Default 0.00 m (range -0.35 to +0.35 m, step 0.01 m). Reset calibration first if your mount changed. Directional sign examples for specific models were removed pending human verification against on-car behavior.",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-21",
           "deviceAvailability": "config-hidden"
         },
         {
@@ -35,7 +38,11 @@
           "default": false,
           "description": "Adds a gentle lane-centering nudge to the model steering when lane lines are clear, and yields around obstacles. Available only with an active custom model; unavailable with the Default model.",
           "userNote": "Merged to sunnypilot master October 29 in PR #2073. Alpha control, not part of the latest tagged v2026.002.002 release.",
-          "deepDive": "Source: https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. Master/development status checked October 31, 2026."
+          "deepDive": "Source: https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. Master/development status checked October 31, 2026.",
+          "branchStatus": "master (alpha)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2073",
+          "sourceLabel": "sunnypilot PR #2073",
+          "lastHumanVerified": "2026-10-31"
         },
         {
           "key": "LaneTurnDesire",
@@ -676,6 +683,10 @@
           ],
           "deepDive": "Separates the Lateral Control state machine from the Longitudinal Cruise state. MADS remains in 'Active' state even when 'Cruise' state goes to 'Disabled'. Open proposals: https://github.com/sunnypilot/sunnypilot/pull/2031 and https://github.com/sunnypilot/sunnypilot/pull/2039.",
           "userNote": "Critical. This is the core feature of Sunnypilot. Keep ON. Brake-hold behavior is under development: PR #2031 proposes pausing MADS when the brake is already held, and PR #2039 proposes blocking Honda engagement during brake hold. Do not assume either proposal is included in your build.",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot",
+          "sourceLabel": "sunnypilot core",
+          "lastHumanVerified": "2026-12-21",
           "deviceAvailability": "config-hidden"
         },
         {
@@ -751,6 +762,10 @@
           ],
           "deepDive": "Reported setup and data: https://github.com/sunnypilot/sunnypilot/issues/2019. UI guard: https://github.com/sunnypilot/sunnypilot/pull/1863.",
           "userNote": "Requires a trained model for your vehicle and torque-based steering; angle-steering vehicles are excluded. Configure while parked. NNLC and Enforce Torque Control are mutually exclusive. Issue #2019 reports low-speed oscillation on one Prius Prime/Chestnut setup; that report does not establish a fault on every vehicle.",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/1863",
+          "sourceLabel": "sunnypilot PR #1863",
+          "lastHumanVerified": "2026-12-21",
           "deviceAvailability": "config-hidden"
         },
         {
@@ -758,17 +773,21 @@
           "label": "Dynamic Experimental Control",
           "type": "toggle",
           "default": false,
-          "description": "Legacy automatic switching between Chill and Experimental modes; unavailable on inspected current master/dev.",
+          "description": "Legacy automatic switching between Chill and Experimental longitudinal modes. Removed from master, dev, and staging after PR #2056; still present in tagged v2026.002.004.",
           "recommended": false,
-          "useCase": "For legacy builds that still implement DEC; not a recommendation for current master/dev.",
+          "useCase": "Legacy builds (such as tagged v2026.002.004) that still implement DEC; unavailable on current master, dev, and staging.",
           "tradeoffs": [
             "Can cause phantom braking if it falsely detects a red light or stop sign.",
             "May switch modes unpredictably in complex intersections.",
             "Can cause late braking for lights/signs.",
             "Makes evaluating specific models harder due to mode switching."
           ],
-          "deepDive": "Removal source: https://github.com/sunnypilot/sunnypilot/pull/2056. Preserve older-build context; do not infer identical behavior across branches.",
-          "userNote": "Removed from master by PR #2056 on October 16. Inspected dev omits DEC; staging retains it. Check branch and release notes before using this legacy setting.",
+          "deepDive": "Removal source: https://github.com/sunnypilot/sunnypilot/pull/2056. Verified absent from master, dev, and staging params_keys.h and present in tagged v2026.002.004.",
+          "userNote": "Removed from master by PR #2056 on October 16, 2026, and absent from inspected dev and staging branches. Still present in tagged release v2026.002.004. Check your installed branch or release tag before expecting this legacy setting.",
+          "branchStatus": "Legacy (removed on master/dev/staging; present in v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2056",
+          "sourceLabel": "sunnypilot PR #2056",
+          "lastHumanVerified": "2026-12-21",
           "deviceAvailability": "config-hidden"
         },
         {
@@ -1019,6 +1038,10 @@
           ],
           "deepDive": "The current source defines modes 0–3 as Off, Information, Warning, and Assist. The device parameter is SpeedLimitMode; this wiki retains its legacy catalog key. Source: https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
           "userNote": "Assist is not an unconditional automatic SET mode. Speed-limit changes may require cruise-button confirmation, depending on vehicle configuration and speed. PR #2042 proposes a separate opt-in map-based Auto SET mode limited to Honda City 7G with openpilot longitudinal and non-PCM cruise. It is open and unmerged; physical instrument-cluster validation is pending. Source: https://github.com/sunnypilot/sunnypilot/pull/2042",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
+          "sourceLabel": "sunnypilot speed_limit/common.py",
+          "lastHumanVerified": "2026-12-21",
           "deviceAvailability": "config-hidden"
         },
         {

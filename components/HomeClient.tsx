@@ -14,6 +14,7 @@ import { useLanguage } from '../lib/i18n';
 import { useTranslatedToggles } from '../lib/useTranslatedToggles';
 import { useMyCar } from '../lib/myCar';
 import { AUTOMATIC_CAPABILITY_NOTES, SUBARU_MANUAL_BRAKE_DESCRIPTION, isSettingApplicableToMake } from '../lib/vehicleSettings';
+import { getSymptomKeywordsForSetting } from '../lib/symptomSearch';
 
 const ScrollToTop = dynamic(() => import('./ScrollToTop'), { ssr: false });
 
@@ -31,6 +32,10 @@ interface ToggleSetting {
     helpText?: string;
     dependencies?: { key: string; label: string }[];
     discourseHtml?: string;
+    branchStatus?: string;
+    sourceUrl?: string;
+    sourceLabel?: string;
+    lastHumanVerified?: string;
 }
 
 interface Category {
@@ -155,6 +160,7 @@ export default function HomeClient({ discourseSettings }: HomeClientProps) {
                     categoryId: category.id,
                     categoryName: category.name,
                     categoryIcon: category.icon,
+                    _symptoms: getSymptomKeywordsForSetting(setting.key),
                     ...(AUTOMATIC_CAPABILITY_NOTES[setting.key] ? {
                         type: 'readonly',
                         default: 'Auto-detected',
@@ -340,10 +346,10 @@ export default function HomeClient({ discourseSettings }: HomeClientProps) {
         return filtered;
     }, [applicableSettings, activeCategories]);
 
-    // Fuzzy search over category-filtered settings (with acronym indexing on label)
+    // Fuzzy search over category-filtered settings (with acronym & symptom indexing)
     const localSettings = useFuzzySearch({
         items: categoryFiltered,
-        keys: ['label', 'key', 'description', 'userNote'],
+        keys: ['label', 'key', 'description', 'userNote', '_symptoms'],
         query: searchQuery,
         threshold: 0.3,
         acronymKey: 'label',

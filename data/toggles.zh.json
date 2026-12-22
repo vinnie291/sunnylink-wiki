@@ -22,11 +22,14 @@
           "useCase": "修正攝像頭安裝位置或駕駛員對車道位置的偏好。",
           "tradeoffs": [
             "正值將汽車移向車道左側。",
-            "負值會將汽車移向車道右側。",
-            "偏移量太大可能會導致車道偏離警告。"
+            "負值會將汽車移向車道右側。"
           ],
           "userNote": "預設 0.00。如果您感覺汽車向左或向右行駛太遠，請進行調整。社羣提示：如果在 Comma 4 上使用 Down to Ride v6 等模型並遇到「行駛距離目前車道右邊界太近」的情況，請嘗試使用 -0.05 到 -0.10 的偏移量。",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "Blendful",
@@ -35,7 +38,11 @@
           "default": false,
           "description": "車道線清楚時，在模型轉向上加入輕微的車道置中修正，遇到障礙物時減少介入。僅適用於已啟用的自訂模型；預設模型不可用。",
           "userNote": "10 月 29 日透過 PR #2073 合併至 sunnypilot master。這是 Alpha 功能，尚未包含於最新標籤版本 v2026.002.002。",
-          "deepDive": "來源： https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. 已於 2026 年 10 月 31 日檢查 master 及開發分支狀態。"
+          "deepDive": "來源： https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. 已於 2026 年 10 月 31 日檢查 master 及開發分支狀態。",
+          "branchStatus": "master (alpha)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2073",
+          "sourceLabel": "sunnypilot PR #2073",
+          "lastHumanVerified": "2026-10-31"
         },
         {
           "key": "LaneTurnDesire",
@@ -676,7 +683,11 @@
           ],
           "deepDive": "將橫向控制狀態機與縱向巡航狀態分開。即使“巡航”狀態變爲“禁用”，MADS 仍保持“活動”狀態。公開提案：https://github.com/sunnypilot/sunnypilot/pull/2031 和 https://github.com/sunnypilot/sunnypilot/pull/2039.",
           "userNote": "至關重要。這是Sunnypilot的核心功能。繼續。制動保持行爲正在開發中：PR #2031 建議在制動已保持時暫停 MADS，PR #2039 建議在制動保持期間阻止 Honda 接合。不要假設任何一個提案都包含在您的構建中。",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot",
+          "sourceLabel": "sunnypilot core",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "MadsSteeringMode",
@@ -751,7 +762,11 @@
           ],
           "deepDive": "報告的設置和數據：https://github.com/sunnypilot/sunnypilot/issues/2019. UI 防護：https://github.com/sunnypilot/sunnypilot/pull/1863.",
           "userNote": "需要適用於車輛的訓練模型和扭矩式轉向；不支持角度式轉向車輛。請在停車時配置。NNLC 與 Enforce Torque Control 互斥。問題 #2019 報告了一套 Prius Prime/Chestnut 配置的低速振盪，並不能證明所有車輛都有此問題。",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/1863",
+          "sourceLabel": "sunnypilot PR #1863",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "DynamicExperimentalControl",
@@ -769,7 +784,11 @@
           ],
           "deepDive": "移除依據：https://github.com/sunnypilot/sunnypilot/pull/2056。請保留舊版本脈絡，不要假設各分支行為相同。",
           "userNote": "master 已於 10 月 16 日透過 PR #2056 移除 DEC。檢查的 dev 也已移除，staging 則保留。使用舊設定前請查閱分支與版本說明。",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Legacy (removed on master/dev/staging; present in v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2056",
+          "sourceLabel": "sunnypilot PR #2056",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "EnforceTorqueControl",
@@ -1019,7 +1038,11 @@
           ],
           "deepDive": "當前源碼中的模式 0–3 爲 Off、Information、Warning、Assist。設備參數爲 SpeedLimitMode；此維基保留原有目錄鍵。來源：https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
           "userNote": "Assist 並非無條件自動更改 SET 的模式。根據車輛配置和速度，限速變化可能需要巡航按鈕確認。PR #2042 提議爲採用 openpilot 縱向控制和非 PCM 巡航的 Honda City 7G 增加可選的地圖 Auto SET 模式。該提案仍開放且未合併，實際儀表盤驗證尚未完成。來源：https://github.com/sunnypilot/sunnypilot/pull/2042",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
+          "sourceLabel": "sunnypilot speed_limit/common.py",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "SpeedLimitSource",

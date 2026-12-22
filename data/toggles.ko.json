@@ -22,11 +22,14 @@
           "useCase": "카메라 장착 위치 또는 차선 위치에 대한 운전자 선호도에 맞게 수정됩니다.",
           "tradeoffs": [
             "양수 값은 차량을 차선 왼쪽으로 이동시킵니다.",
-            "음수 값은 자동차를 차선 오른쪽으로 이동시킵니다.",
-            "오프셋이 너무 많으면 차선 이탈 경고가 발생할 수 있습니다."
+            "음수 값은 자동차를 차선 오른쪽으로 이동시킵니다."
           ],
           "userNote": "기본값은 0.00입니다. 자동차가 왼쪽이나 오른쪽으로 너무 멀리 주행한다고 느끼면 조정하십시오. 커뮤니티 팁: Comma 4에서 Down to Ride v6와 같은 모델을 사용하고 '현재 차선의 오른쪽 경계에 너무 가깝게 운전'하는 경우 오프셋을 -0.05~-0.10으로 시도해 보세요.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (master)",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "Blendful",
@@ -35,7 +38,11 @@
           "default": false,
           "description": "차선이 선명할 때 모델 조향에 차선 중앙 방향의 부드러운 보정을 더하고 장애물 주변에서는 개입을 줄입니다. 활성 사용자 지정 모델에서만 사용할 수 있으며 기본 모델에서는 사용할 수 없습니다.",
           "userNote": "10월 29일 PR #2073으로 sunnypilot master에 병합되었습니다. 알파 기능이며 최신 태그 릴리스 v2026.002.002에는 포함되지 않습니다.",
-          "deepDive": "출처: https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. 2026년 10월 31일 master 및 개발 브랜치 상태 확인."
+          "deepDive": "출처: https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. 2026년 10월 31일 master 및 개발 브랜치 상태 확인.",
+          "branchStatus": "master (alpha)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2073",
+          "sourceLabel": "sunnypilot PR #2073",
+          "lastHumanVerified": "2026-10-31"
         },
         {
           "key": "LaneTurnDesire",
@@ -676,7 +683,11 @@
           ],
           "deepDive": "측면 제어 상태 머신을 세로 순항 상태에서 분리합니다. MADS는 '크루즈' 상태가 '비활성화'로 변경되어도 '활성' 상태를 유지합니다. 공개 제안: https://github.com/sunnypilot/sunnypilot/pull/2031 및 https://github.com/sunnypilot/sunnypilot/pull/2039.",
           "userNote": "치명적입니다. 이것이 Sunnypilot의 핵심 기능입니다. 계속 켜두세요. 브레이크 유지 동작은 개발 중입니다. PR #2031은 브레이크가 이미 잡혀 있을 때 MADS를 일시 중지할 것을 제안하고, PR #2039는 브레이크를 유지하는 동안 Honda 연결을 차단할 것을 제안합니다. 두 제안 중 하나라도 빌드에 포함되어 있다고 가정하지 마세요.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot",
+          "sourceLabel": "sunnypilot core",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "MadsSteeringMode",
@@ -751,7 +762,11 @@
           ],
           "deepDive": "보고된 설정 및 데이터: https://github.com/sunnypilot/sunnypilot/issues/2019. UI 가드: https://github.com/sunnypilot/sunnypilot/pull/1863.",
           "userNote": "차량에 맞는 학습 모델과 토크 기반 조향이 필요하며, 각도 기반 조향 차량은 지원하지 않습니다. 정차 상태에서 설정하세요. NNLC와 Enforce Torque Control은 동시에 사용할 수 없습니다. 이슈 #2019는 Prius Prime/Chestnut 조합의 저속 진동 사례이며 모든 차량의 결함을 입증하지는 않습니다.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/1863",
+          "sourceLabel": "sunnypilot PR #1863",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "DynamicExperimentalControl",
@@ -769,7 +784,11 @@
           ],
           "deepDive": "제거 근거: https://github.com/sunnypilot/sunnypilot/pull/2056. 이전 빌드의 맥락을 유지하고 브랜치 간 동작이 동일하다고 가정하지 마세요.",
           "userNote": "10월 16일 PR #2056으로 master에서 제거되었습니다. 확인한 dev에는 없고 staging에는 남아 있습니다. 기존 설정을 사용하기 전에 브랜치와 릴리스 노트를 확인하세요.",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "Legacy (removed on master/dev/staging; present in v2026.002.004)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2056",
+          "sourceLabel": "sunnypilot PR #2056",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "EnforceTorqueControl",
@@ -1019,7 +1038,11 @@
           ],
           "deepDive": "현재 소스의 모드 0–3은 Off, Information, Warning, Assist입니다. 실제 기기 매개변수는 SpeedLimitMode이며 이 위키는 기존 카탈로그 키를 유지합니다. 출처: https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
           "userNote": "Assist는 항상 자동으로 SET을 바꾸는 모드가 아닙니다. 차량 구성과 속도에 따라 크루즈 버튼 확인이 필요할 수 있습니다. PR #2042는 openpilot 종방향 제어와 비 PCM 크루즈를 사용하는 Honda City 7G 전용 지도 기반 Auto SET 선택 모드를 제안합니다. 아직 열려 있으며 병합되지 않았고, 실제 계기판 검증도 남아 있습니다. 출처: https://github.com/sunnypilot/sunnypilot/pull/2042",
-          "deviceAvailability": "config-hidden"
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "master / v2026.002.004",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
+          "sourceLabel": "sunnypilot speed_limit/common.py",
+          "lastHumanVerified": "2026-12-21"
         },
         {
           "key": "SpeedLimitSource",

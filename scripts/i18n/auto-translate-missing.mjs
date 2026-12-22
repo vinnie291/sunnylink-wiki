@@ -10,9 +10,10 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 const write = (rel, data) => writeFileSync(path.join(ROOT, rel), JSON.stringify(data, null, 2) + '\n', 'utf8');
 
@@ -24,7 +25,7 @@ const CANONICAL_FIELDS = new Set([
     'unit', 'years', 'user', 'icon', 'options', 'default', 'recommended',
     'settingsKeys', 'tags', 'testedOn', 'includes', 'steeringFeel',
     'manifestUrl', 'modelRef', 'shortName', 'minimumSelectorVersion',
-    'dataSource'
+    'dataSource', 'branchStatus', 'sourceUrl', 'sourceLabel', 'lastHumanVerified'
 ]);
 
 const TARGET_LANGS = {

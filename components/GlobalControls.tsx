@@ -8,7 +8,6 @@ import LanguageSwitcher from './LanguageSwitcher';
 import SearchButton from './SearchButton';
 import ThemeToggle from './ThemeToggle';
 import ExitWizardButton from './ExitWizardButton';
-import MyCarSelector from './MyCarSelector';
 import { useLanguage } from '../lib/i18n';
 import { COMMA_REFERRAL_URL, trackReferralClick } from '../lib/analytics';
 
@@ -94,33 +93,30 @@ export default function GlobalControls() {
                     <ThemeToggle />
                     <SearchButton />
                 </div>
-                <div className={`w-full ${scrolledPastHeader || searchActive ? 'max-lg:hidden' : ''}`}><MyCarSelector stretch /></div>
                 {isWizard && <ExitWizardButton />}
             </div>
 
-            {/* Top-Right: Dashboard Button & Referral Link */}
-            {/* Fades out on scroll (60px on mobile, 300px on desktop) or when search is active
-                to prevent overlapping sticky filter bars and page content. */}
+            {/* Top-Right: Subtle contextual off-site links (keeps wiki navigation primary) */}
             <div className={`
                 absolute top-3 right-3 sm:top-8 sm:right-8 flex flex-col items-end pointer-events-auto
                 transition-opacity duration-200 ease-out
                 ${hideRightControls ? 'opacity-0 pointer-events-none' : 'opacity-100'}
             `}>
-                <div className="flex flex-col gap-1.5 sm:gap-2 w-[calc(100vw-172px)] max-w-44 sm:w-60 sm:max-w-none">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                     <a
                         href="https://www.sunnylink.ai/dashboard"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="
-                            flex items-center justify-center gap-1.5 sm:gap-2 w-full h-10 sm:h-12 px-3 sm:px-4
-                            bg-indigo-600 hover:bg-indigo-500 text-white
-                            rounded-xl font-semibold text-[11px] sm:text-sm
-                            shadow-lg shadow-indigo-600/30
-                            transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+                            flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5
+                            bg-slate-800/70 hover:bg-slate-700/80 text-slate-200 hover:text-white
+                            border border-slate-700/60 hover:border-indigo-500/50 backdrop-blur-sm
+                            rounded-xl font-medium text-[11px] sm:text-xs
+                            transition-colors
                         "
                     >
                         <span className="truncate">{t('dashboard.button')}</span>
-                        <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                        <svg className="w-3 h-3 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                     </a>
                     <a
                         href={COMMA_REFERRAL_URL}
@@ -128,16 +124,16 @@ export default function GlobalControls() {
                         rel="noopener noreferrer"
                         onClick={() => trackReferralClick('dashboard')}
                         className="
-                            flex items-center justify-center gap-1.5 sm:gap-2 w-full h-10 sm:h-12 px-3 sm:px-4
-                            bg-emerald-700 hover:bg-emerald-600 text-white
-                            rounded-xl font-bold text-xs sm:text-sm
-                            shadow-md shadow-emerald-600/30
-                            transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+                            hidden md:flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5
+                            bg-slate-800/70 hover:bg-slate-700/80 text-emerald-300 hover:text-emerald-200
+                            border border-emerald-500/30 hover:border-emerald-400/50 backdrop-blur-sm
+                            rounded-xl font-medium text-xs
+                            transition-colors
                         "
                     >
                         <span className="truncate sm:hidden"><TranslatedText text={"Save $50 comma 4"} /></span>
                         <span className="truncate hidden sm:inline"><TranslatedText text={"Save $50 on comma four"} /></span>
-                        <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                        <svg className="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                     </a>
                 </div>
             </div>

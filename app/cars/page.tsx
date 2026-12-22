@@ -13,7 +13,7 @@ const VEHICLE_COUNT = vehiclesList.length;
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: `Sunnypilot Supported Cars & Compatibility Database (${VEHICLE_COUNT}+ Vehicles) | Sunnylink Wiki`,
+    title: `Sunnypilot Supported Cars & Compatibility Database (${VEHICLE_COUNT}+ Vehicles)`,
     description: `Check compatibility and recommended settings for ${VEHICLE_COUNT}+ cars supported by Sunnypilot and openpilot. View required harnesses, comma 3X/comma 4 support, radar compatibility, and tuning presets.`,
     keywords: [
         'sunnypilot cars',
@@ -70,12 +70,12 @@ export default function CarsPage() {
                 dangerouslySetInnerHTML={{ __html: safeJsonLd(carsJsonLd) }}
             />
             <div>
-                <header className="mb-8">
-                    <h1 id="cars-database-heading" className="text-2xl md:text-3xl font-bold text-slate-100 mb-2 leading-tight">
+                <header className="mb-4">
+                    <h1 id="cars-database-heading" className="text-2xl md:text-3xl font-bold text-slate-100 mb-1.5 leading-tight">
                         <TranslatedText text="Sunnypilot Supported Cars & Compatibility Database" />
                     </h1>
                     <p className="text-slate-400 text-sm leading-relaxed">
-                        <TranslatedText text={`Explore hardware compatibility, required wiring harnesses, and community-verified configuration presets for ${VEHICLE_COUNT}+ vehicles supported by Sunnypilot across Toyota, Hyundai, Honda, Subaru, GM, Volkswagen, and more.`} />
+                        <TranslatedText text={`Check hardware compatibility, required wiring harnesses, and community-tested presets for ${VEHICLE_COUNT}+ supported vehicles.`} />
                     </p>
                 </header>
                 <Suspense fallback={<div className="h-screen bg-slate-950" />}>

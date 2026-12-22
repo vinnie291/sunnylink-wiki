@@ -4,6 +4,7 @@ import { useTextTranslation } from '@/lib/i18n';
 
 
 import { useState, useMemo, useEffect, Fragment } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import ToggleCard from './ToggleCard';
 import LazyReveal from './LazyReveal';
@@ -13,10 +14,12 @@ import EmptyState from './EmptyState';
 import ViewToggle from './ViewToggle';
 import MobileCategorySidebar from './MobileCategorySidebar';
 import SidebarInlineControls from './SidebarInlineControls';
+import MyCarSelector from './MyCarSelector';
 import { useViewMode } from '../hooks/useViewMode';
 import { useStickySearch } from '../hooks/useStickySearch';
 import { useDesktopSidebarSticky } from '../hooks/useDesktopSidebarSticky';
 import { useLanguage } from '../lib/i18n';
+import { SYMPTOM_SEARCH_EXAMPLES } from '../lib/symptomSearch';
 
 const CategorySidebarButton = dynamic(() => import('./CategorySidebarButton'), { ssr: false });
 
@@ -34,6 +37,10 @@ interface ToggleSetting {
     categoryId?: string;
     categoryName?: string;
     categoryIcon?: string;
+    branchStatus?: string;
+    sourceUrl?: string;
+    sourceLabel?: string;
+    lastHumanVerified?: string;
 }
 
 interface SettingsDatabaseProps {
@@ -185,8 +192,8 @@ export default function SettingsDatabase({
                 <div className="sticky top-8 space-y-6">
                     {/* Inline GlobalControls — visible when sidebar is sticky */}
                     <SidebarInlineControls visible={isSidebarSticky} />
-                    {/* Search */}
-                    <div className="bg-slate-800/30 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-4">
+                    {/* Search & Inline Car Picker */}
+                    <div className="bg-slate-800/30 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-4 space-y-3">
                         <SearchFilter
                             value={searchQuery}
                             onChange={setSearchQuery}
@@ -194,6 +201,12 @@ export default function SettingsDatabase({
                             totalCount={allSettings.length}
                             itemLabel="toggles"
                         />
+                        <div>
+                            <p className="text-[11px] font-medium text-slate-400 mb-1.5">
+                                <TranslatedText text="Optional: filter for your vehicle" />
+                            </p>
+                            <MyCarSelector stretch showFirstVisitTip={false} />
+                        </div>
                     </div>
 
                     {/* Categories */}
@@ -259,16 +272,23 @@ export default function SettingsDatabase({
                 {/* Mobile Filters - Sticky only after scrolling past natural position */}
                 {/* Once it sticks, the bar rises into the row with the language, theme and
                     search buttons — the space the referral buttons vacate on scroll. */}
-                <div className={`lg:hidden -mx-4 px-4 pb-4 space-y-4 mb-6 transition-all duration-300 sticky z-20 ${effectiveIsSticky ? 'top-3 sm:top-8' : 'top-16 sm:top-24'}`}>
-                    <div className="transition-all duration-300" style={effectiveIsSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
-                        <SearchFilter
-                            compact
-                            value={searchQuery}
-                            onChange={setSearchQuery}
-                            resultCount={sortedSettings.length}
-                            totalCount={allSettings.length}
-                            itemLabel="toggles"
-                        />
+                <div className={`lg:hidden -mx-4 px-4 pb-4 space-y-3 mb-6 transition-all duration-300 sticky z-20 ${effectiveIsSticky ? 'top-3 sm:top-8' : 'top-16 sm:top-24'}`}>
+                    <div className="flex items-center gap-2 transition-all duration-300" style={effectiveIsSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
+                        <div className="flex-1 min-w-0">
+                            <SearchFilter
+                                compact
+                                value={searchQuery}
+                                onChange={setSearchQuery}
+                                resultCount={sortedSettings.length}
+                                totalCount={allSettings.length}
+                                itemLabel="toggles"
+                            />
+                        </div>
+                        {!effectiveIsSticky && (
+                            <div className="shrink-0">
+                                <MyCarSelector showFirstVisitTip={false} />
+                            </div>
+                        )}
                     </div>
                     <div className={`transition-all duration-300 overflow-hidden ${effectiveIsSticky ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-[500px] opacity-100'}`}>
                         <CategoryFilter
@@ -280,6 +300,56 @@ export default function SettingsDatabase({
                         />
                     </div>
                 </div >
+                {/* Car-First Tools Strip (explicitly labels community feedback vs simulated output) */}
+                <div className="mb-5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <Link
+                        href="/models"
+                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-cyan-500/40 px-3 py-2.5 transition-colors block"
+                    >
+                        <div className="text-xs font-semibold text-slate-100"><TranslatedText text="Model Explorer" /></div>
+                        <div className="text-[11px] text-cyan-300/90 mt-0.5"><TranslatedText text="Community polls & feedback" /></div>
+                    </Link>
+                    <Link
+                        href="/wizard"
+                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-cyan-500/40 px-3 py-2.5 transition-colors block"
+                    >
+                        <div className="text-xs font-semibold text-slate-100"><TranslatedText text="Setup Wizard" /></div>
+                        <div className="text-[11px] text-slate-400 mt-0.5"><TranslatedText text="Car-first build sheet" /></div>
+                    </Link>
+                    <Link
+                        href="/new-sim"
+                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-amber-500/40 px-3 py-2.5 transition-colors block"
+                    >
+                        <div className="text-xs font-semibold text-slate-100"><TranslatedText text="3D Driving Lab" /></div>
+                        <div className="text-[11px] text-amber-300/90 mt-0.5"><TranslatedText text="Simulated output" /></div>
+                    </Link>
+                    <Link
+                        href="/model-replay"
+                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-emerald-500/40 px-3 py-2.5 transition-colors block"
+                    >
+                        <div className="text-xs font-semibold text-slate-100"><TranslatedText text="rlog Replay" /></div>
+                        <div className="text-[11px] text-emerald-300/90 mt-0.5"><TranslatedText text="Real route logs" /></div>
+                    </Link>
+                </div>
+
+                {/* Symptom-based quick search examples (no setting name required) */}
+                {!searchQuery && (
+                    <div className="mb-5 flex flex-wrap items-center gap-2" aria-label={tx('Common driving symptoms')}>
+                        <span className="text-xs font-medium text-slate-400 mr-1">
+                            <TranslatedText text="Try by symptom:" />
+                        </span>
+                        {SYMPTOM_SEARCH_EXAMPLES.map((example) => (
+                            <button
+                                key={example.query}
+                                type="button"
+                                onClick={() => setSearchQuery(example.query)}
+                                className="rounded-full border border-slate-700/60 bg-slate-800/60 hover:bg-slate-700/80 hover:border-cyan-500/40 px-3 py-1 text-xs text-slate-300 hover:text-cyan-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                            >
+                                <TranslatedText text={example.query} />
+                            </button>
+                        ))}
+                    </div>
+                )}
                 {/* Header Controls */}
                 <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div className="flex-1 min-w-0 pr-2">

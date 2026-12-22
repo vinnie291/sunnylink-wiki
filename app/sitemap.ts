@@ -29,14 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         togglesData.categories.flatMap((c) => c.settings.map((s) => s.key))
     );
 
-    const settingDeepLinks: MetadataRoute.Sitemap = HIGH_VALUE_SETTING_KEYS
-        .filter((key) => existingSettingKeys.has(key))
-        .map((key) => ({
-            url: `${baseUrl}/?setting=${encodeURIComponent(key)}`,
-            lastModified: togglesLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.72,
-        }));
+    const highValueSet = new Set(HIGH_VALUE_SETTING_KEYS);
+    const settingPages: MetadataRoute.Sitemap = [...existingSettingKeys].map((key) => ({
+        url: `${baseUrl}/settings/${encodeURIComponent(key)}`,
+        lastModified: togglesLastModified,
+        changeFrequency: 'monthly',
+        priority: highValueSet.has(key) ? 0.8 : 0.6,
+    }));
 
     return [
         {
@@ -99,6 +98,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'hourly',
             priority: 0.7,
         },
-        ...settingDeepLinks,
+        ...settingPages,
     ];
 }

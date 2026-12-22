@@ -17,21 +17,21 @@
 
 ## 🚀 Overview
 
-Sunnypilot (an advanced community fork of openpilot) offers **100+ customizable toggles**, **130+ catalogued driving models**, and broad vehicle compatibility across dozens of makes. Understanding the interplay between *MADS*, *NNLC*, and *Dynamic Experimental Control*—or choosing between *WMI v12*, *Down to Ride v6*, and *Recertified Herbalist*—can be overwhelming for new and veteran drivers alike.
+Sunnypilot (an advanced community fork of openpilot) offers **140+ customizable toggles**, **157+ catalogued driving models**, and broad vehicle compatibility across dozens of makes. Understanding the interplay between *MADS*, *NNLC*, and *Camera Offset*—or checking whether legacy settings like *Dynamic Experimental Control (DEC)* exist on your branch—can be overwhelming for new and veteran drivers alike.
 
 **Sunnylink Wiki** translates low-level parameters and scattered forum threads into an interactive, mobile-first reference optimized for both desktop exploration and in-car setup.
 
 ### ✨ Key Features
 
-* **🎛️ Toggle Encyclopedia (`/`) & Deep-Dive Features (`/features`):** Searchable documentation for every sunnypilot setting with plain-English explanations, trade-offs, safety warnings, and toggle dependencies.
-* **🧠 Driving Model Explorer (`/models`):** 130+ driving models organized by architecture and era, complete with "Vibe Check" tags, Discourse community poll tallies, Discord sentiment scores, live community voting, and multi-domain skill ratings (lateral centering, chill longitudinal, E2E longitudinal).
+* **🎛️ Toggle Encyclopedia (`/` & `/settings/[key]`):** Searchable documentation for 140+ sunnypilot settings with dedicated canonical setting URLs, branch/source/verification provenance, plain-English explanations, trade-offs, and symptom-based search.
+* **🧠 Driving Model Explorer (`/models`):** 157+ driving models organized by architecture and era, complete with "Vibe Check" tags, Discourse community poll tallies, Discord sentiment scores, live community voting, and multi-domain skill ratings (lateral centering, chill longitudinal, E2E longitudinal).
 * **🛣️ 3D Driving Lab (`/new-sim`):** Interactive **Three.js** procedural multi-lane highway simulation modeling synthetic driver profiles derived from community telemetry and consensus traits in `data/models.json`.
 * **📼 Openpilot `rlog` Replay (`/model-replay`):** Client-side Cap'n Proto (`capnp-es` + `fzstd`) log decoder and trajectory visualizer for inspecting real openpilot `rlog` / `.zst` route segments directly in the browser.
 * **🚗 Supported Vehicles (`/cars`) & Setup Wizard (`/wizard`, `/quiz`):** Filterable vehicle harness & longitudinal support matrix paired with an interactive "My Car" handshake and step-by-step build-sheet consultant.
 * **📊 Fleet Telemetry & Stats (`/stats`):** Interactive **Recharts** dashboards visualizing real-world driving model popularity, vehicle brand market share, and sunnypilot branch adoption.
 * **🔍 Hybrid Jev Semantic Search (`Cmd/Ctrl+K`):** Instant client-side lexical matching (`Fuse.js`) augmented by server-side **TypeSafe Jev** semantic re-ranking (`/api/search`) so natural-language questions like *"steering stays on when I brake"* surface `MADS` immediately.
 * **🌍 6-Locale Internationalization (`i18n`):** Complete UI and dataset translations across **English (`en`)**, **Chinese (`zh`)**, **Spanish (`es`)**, **French (`fr`)**, **German (`de`)**, and **Korean (`ko`)**.
-* **🤖 Autonomous Sync & Auto-Deploy Pipeline:** Every 6 hours, GitHub Actions (`.github/workflows/autonomous-master.yml`) scans upstream sunnypilot repositories, Discourse polls, Discord feedback, and Clarity UX telemetry, validates i18n parity and tests, and auto-deploys to Google Cloud Run.
+* **🤖 Autonomous Sync with Safety Review Gate:** Every 6 hours, GitHub Actions (`.github/workflows/autonomous-master.yml`) scans upstream sunnypilot repositories, Discourse polls, Discord feedback, and Clarity UX telemetry. Routine model/poll updates auto-deploy to Cloud Run, while changes to safety-sensitive documentation or translations are gated by `scripts/check_safety_review_gate.mjs` and routed to a PR for human review.
 * **🔌 AI Agent & Markdown Discovery:** Ships with `/llms.txt`, RFC 8288 `Link` headers, `.well-known` MCP/agent skill manifests, and `/api/markdown` content negotiation.
 
 ---
@@ -143,10 +143,11 @@ Production runs on **Google Cloud Run** (`sunnylink-wiki-service` in `us-central
 
 ## 🤝 Contributing
 
-Contributions are welcome—whether you're a developer improving the 3D simulator or a driver updating a model's consensus notes!
+Contributions are welcome—whether you're a developer improving the 3D simulator or a driver verifying a setting against an upstream release! See **[CONTRIBUTING.md](CONTRIBUTING.md)** for full contribution entry points, safety-sensitive documentation review rules, and localization checks.
 
-* **Update Model or Toggle Data:** Submit a Pull Request updating `data/models.json` or `data/toggles.json` and run `npm run i18n:check`.
-* **Code & Bug Fixes:** Run `npm test` and `npm run lint` before opening a PR.
+* **Report an Inaccuracy:** Use the flag button on any setting card or [open an issue](https://github.com/vinnie291/sunnylink-wiki/issues/new).
+* **Update Model or Toggle Data:** Submit a Pull Request updating `data/models.json` or `data/toggles.json`, run `node scripts/i18n/auto-translate-missing.mjs`, and verify with `npm run i18n:check`.
+* **Code & Bug Fixes:** Run `npm test` and `npm run build` before opening a PR.
 
 ---
 

@@ -5,16 +5,24 @@ import { mapDiscourseContent } from '../lib/discourse-mapper';
 import HomeClient from '../components/HomeClient';
 import togglesData from '@/data/toggles.json';
 import { safeJsonLd } from '@/lib/safeJsonLd';
+import {
+  SITE_URL,
+  TOGGLES_LAST_UPDATED,
+  TOTAL_SETTINGS,
+  featuredSettings,
+  buildSettingsFaq,
+} from '@/lib/settingsCatalog';
+import {
+  LAST_AUTOMATED_SYNC,
+  LAST_HUMAN_VERIFICATION,
+  RECENT_REVIEWED_CHANGES,
+} from '@/lib/reviewStatus';
 
 export const revalidate = 3600;
 
-const SITE_URL = 'https://sunnylink.wiki';
-const LAST_UPDATED = togglesData.lastUpdated ?? '2026-11-01';
-const TOTAL_SETTINGS = togglesData.categories.reduce((acc, c) => acc + c.settings.length, 0);
-
-const TITLE = 'Sunnypilot & Sunnylink Settings Database — Camera Offset, MADS, NNLC & 100+ Toggles | Sunnylink Wiki';
+const TITLE = 'Sunnylink Wiki — Sunnypilot Settings & Compatibility Reference';
 const DESCRIPTION =
-  `Searchable database of ${TOTAL_SETTINGS}+ Sunnypilot and Sunnylink settings, toggles, sliders, defaults, and community tips — including Adjust Camera Offset (lane hugging fix), Driving Model selector, MADS, NNLC, Dynamic Experimental Control (DEC), and Speed Limit Assist.`;
+  `Car-, device-, and branch-aware reference for ${TOTAL_SETTINGS} Sunnypilot and Sunnylink settings, toggles, defaults, and compatibility notes — including Adjust Camera Offset, Driving Models, MADS, NNLC, and Speed Limit Assist.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -70,67 +78,12 @@ export const metadata: Metadata = {
   },
 };
 
-const FEATURED_SETTING_KEYS = [
-  'AdjustCameraOffset',
-  'DrivingModel',
-  'MadsEnabled',
-  'NeuralNetworkLateralControl',
-  'DynamicExperimentalControl',
-  'ExperimentalMode',
-  'VisionBasedTurnSpeedControl',
-  'SpeedLimitAssistMode',
-  'ResetCalibration',
-  'EnableSunnylink',
-];
-
-const allFlatSettings = togglesData.categories.flatMap((cat) =>
-  cat.settings.map((s) => ({
-    ...s,
-    categoryName: cat.name,
-  }))
-);
-
-const featuredSettings = FEATURED_SETTING_KEYS.map((key) =>
-  allFlatSettings.find((s) => s.key === key)
-).filter((s): s is NonNullable<typeof s> => Boolean(s));
-
-const SETTINGS_FAQ: { q: string; a: string; key?: string }[] = [
-  {
-    q: 'How do I adjust Sunnylink Camera Offset to fix left or right lane hugging?',
-    a: 'Use the Adjust Camera Offset (AdjustCameraOffset) slider under Model Settings in Sunnylink or on your comma device (range: -0.35 m to +0.35 m, default: 0.00 m). Positive (+) values virtually shift the camera perspective to move the car toward the left side of the lane; negative (-) values move the car toward the right side of the lane. Always run Reset Calibration first to rule out mounting pitch/yaw errors, then adjust Camera Offset in small 0.01 m to 0.05 m steps (for example, -0.05 m to -0.10 m for right-hugging models on Comma 4, or +0.05 m to +0.10 m for left-hugging models).',
-    key: 'AdjustCameraOffset',
-  },
-  {
-    q: 'Where is Camera Offset on comma four vs comma 3X?',
-    a: 'On comma 3 and comma 3X, Adjust Camera Offset is available both on-device under Model Settings and remotely via the Sunnylink dashboard. On comma four, on-screen UI settings are streamlined, so comma four drivers configure Adjust Camera Offset, Driving Model, and Lane Turn Desires directly through Sunnylink (sunnylink.ai/dashboard/models#AdjustCameraOffset).',
-    key: 'AdjustCameraOffset',
-  },
-  {
-    q: 'What is MADS (Modular Automated Driving System) in Sunnypilot?',
-    a: 'MADS decouples lateral steering assistance from longitudinal cruise control (ACC), allowing Sunnypilot steering to stay engaged even when you manually press the gas or brake pedal. You can customize engagement behavior using MADS Enabled, MADS Steering Mode, and MADS Unified Engagement Mode.',
-    key: 'MadsEnabled',
-  },
-  {
-    q: 'What is the difference between NNLC (Neural Network Lateral Control) and Enforce Torque Control?',
-    a: 'Neural Network Lateral Control (NNLC) uses a learned vehicle-specific lateral model to predict smooth steering torque across speed and road-bank variations, whereas Enforce Torque Control uses analytical lateral acceleration tuning. NNLC and Enforce Torque Control should not both be enabled at the same time — pick the controller recommended for your vehicle platform.',
-    key: 'NeuralNetworkLateralControl',
-  },
-  {
-    q: 'What does Dynamic Experimental Control (DEC) do?',
-    a: 'Dynamic Experimental Control (DEC) automatically switches between standard ACC longitudinal control on open highways and end-to-end Experimental Mode when approaching traffic lights, stop signs, or urban intersections.',
-    key: 'DynamicExperimentalControl',
-  },
-  {
-    q: 'How do Smart Cruise Control - Vision (SCC-V) and Speed Limit Assist work?',
-    a: 'Smart Cruise Control - Vision (VisionBasedTurnSpeedControl) predicts road curvature from the camera feed and smoothly slows down before sharp curves, while Speed Limit Assist (SpeedLimitAssistMode) adapts set cruise speed to posted road signs, map data, or car dashboard speed limits.',
-    key: 'VisionBasedTurnSpeedControl',
-  },
-];
+const SETTINGS_FAQ = buildSettingsFaq();
 
 const POPULAR_HEADING = 'Popular Sunnylink & Sunnypilot Settings';
-const POPULAR_SUBTITLE = 'Direct deep links to the most searched configuration parameters, including Sunnylink Camera Offset, MADS, NNLC, and DEC.';
+const POPULAR_SUBTITLE = 'Direct deep links to the most searched configuration parameters, including Adjust Camera Offset, MADS, NNLC, and Speed Limit Assist.';
 const FAQ_HEADING = 'Sunnylink & Sunnypilot Settings FAQ';
-const FAQ_SUBTITLE = 'Answers to common configuration questions, lane-centering Camera Offset tuning, and comma device controls.';
+const FAQ_SUBTITLE = 'Answers derived from our setting records covering Camera Offset, MADS, NNLC, legacy DEC status, and comma device controls.';
 
 const settingsJsonLd = {
   '@context': 'https://schema.org',
@@ -145,7 +98,7 @@ const settingsJsonLd = {
       position: catIdx * 100 + idx + 1,
       name: s.key === 'AdjustCameraOffset' ? `${s.label} (Sunnylink Camera Offset)` : s.label,
       description: s.description ?? s.label,
-      url: `${SITE_URL}/?setting=${encodeURIComponent(s.key)}#${encodeURIComponent(s.key)}`,
+      url: `${SITE_URL}/settings/${encodeURIComponent(s.key)}`,
     }))
   ),
 };
@@ -187,7 +140,7 @@ const webPageJsonLd = {
   name: TITLE,
   description: DESCRIPTION,
   inLanguage: 'en',
-  dateModified: LAST_UPDATED,
+  dateModified: TOGGLES_LAST_UPDATED,
   isPartOf: { '@type': 'WebSite', name: 'Sunnylink Wiki', url: SITE_URL },
 };
 
@@ -227,9 +180,45 @@ export default async function Home() {
       />
       <HomeClient discourseSettings={discourseSettings} />
 
-      {/* Server-rendered crawlable quick-jump index & FAQ for search engines (Google, DuckDuckGo, Bing, AI Overviews) */}
+      {/* Server-rendered crawlable quick-jump index, reviewed changes, & FAQ */}
       <div className="bg-slate-950 border-t border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 py-12 sm:py-16 space-y-12">
+          <section aria-labelledby="reviewed-changes-heading" className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 id="reviewed-changes-heading" className="text-lg md:text-xl font-bold text-slate-100">
+                  <TranslatedText text="Recent Human-Reviewed Changes" />
+                </h2>
+                <p className="text-xs text-slate-400 mt-1">
+                  <TranslatedText text="Automated data syncs refresh models and polls separately from human safety verification." />
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-300 font-medium">
+                  <TranslatedText text="Last human verification:" /> <span className="font-mono">{LAST_HUMAN_VERIFICATION}</span>
+                </span>
+                <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-slate-300 font-medium">
+                  <TranslatedText text="Last automated sync:" /> <span className="font-mono">{LAST_AUTOMATED_SYNC}</span>
+                </span>
+              </div>
+            </div>
+            <ul className="space-y-2.5">
+              {RECENT_REVIEWED_CHANGES.map((item) => (
+                <li key={`${item.date}-${item.scope}`} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 text-xs sm:text-sm border-t border-slate-800/60 pt-2.5 first:border-t-0 first:pt-0">
+                  <span className="font-mono text-slate-500 shrink-0">{item.date}</span>
+                  {item.href ? (
+                    <a href={item.href} className="font-semibold text-cyan-400 hover:text-cyan-300 shrink-0">
+                      <TranslatedText text={item.scope} />
+                    </a>
+                  ) : (
+                    <span className="font-semibold text-slate-200 shrink-0"><TranslatedText text={item.scope} /></span>
+                  )}
+                  <span className="text-slate-400"><TranslatedText text={item.summary} /></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <section aria-labelledby="popular-settings-heading">
             <h2 id="popular-settings-heading" className="text-xl md:text-2xl font-bold text-slate-100 mb-2">
               <TranslatedText text={POPULAR_HEADING} />
@@ -241,7 +230,7 @@ export default async function Home() {
               {featuredSettings.map((s) => (
                 <a
                   key={s.key}
-                  href={`/?setting=${encodeURIComponent(s.key)}#${encodeURIComponent(s.key)}`}
+                  href={`/settings/${encodeURIComponent(s.key)}`}
                   className="group rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-cyan-500/40 p-4 transition-colors block"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">

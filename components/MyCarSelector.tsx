@@ -37,7 +37,7 @@ function getTipSeen() {
     catch { return memoryTipSeen; }
 }
 
-export default function MyCarSelector({ stretch = false, showFirstVisitTip = true }: { stretch?: boolean; showFirstVisitTip?: boolean }) {
+export default function MyCarSelector({ stretch = false, showFirstVisitTip: _showFirstVisitTip = false }: { stretch?: boolean; showFirstVisitTip?: boolean }) {
   const tx = useTextTranslation();
     const selection = useMyCar();
     const [open, setOpen] = useState(false);
@@ -45,7 +45,6 @@ export default function MyCarSelector({ stretch = false, showFirstVisitTip = tru
     const [make, setMake] = useState('');
     const [vehicleId, setVehicleId] = useState('');
     const [device, setDevice] = useState<CommaDevice | ''>('');
-    const tipSeen = useSyncExternalStore(subscribeToTip, getTipSeen, () => true);
     const dialogRef = useRef<HTMLDialogElement>(null);
     const id = useId();
     const carsForYear = supportedCars.vehicles.filter(car => Number(year) >= car.startYear && Number(year) <= car.endYear);
@@ -98,14 +97,6 @@ export default function MyCarSelector({ stretch = false, showFirstVisitTip = tru
             )}
             <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true" />
         </button>
-        {showFirstVisitTip && !tipSeen && !selection && (
-            <div role="status" className="absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-cyan-500/30 bg-slate-900 p-3 pr-9 text-left shadow-xl shadow-slate-950/40">
-                <span className="absolute -top-1.5 left-5 h-3 w-3 rotate-45 border-l border-t border-cyan-500/30 bg-slate-900" aria-hidden="true" />
-                <p className="text-xs font-bold text-cyan-300"><TranslatedText text={"Set up My car"} /></p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300"><TranslatedText text={"Choose your vehicle and comma device once. We’ll remember them on this browser."} /></p>
-                <button type="button" onClick={dismissTip} aria-label={tx("Dismiss My car tip")} className="absolute right-2 top-2 rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100"><X className="h-3.5 w-3.5" /></button>
-            </div>
-        )}
         {open && createPortal(
             <dialog ref={dialogRef} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}
                 className="my-car-dialog border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl"

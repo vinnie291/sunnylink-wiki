@@ -33,7 +33,7 @@ for (const locale of locales) {
     for (const kind of ['cars', 'features', 'models', 'toggles']) {
         const source = read(`data/${kind}.json`);
         const target = read(`data/${kind}.${locale}.json`);
-        const canonical = new Set(['id', 'key', 'type', 'make', 'model', 'date', 'version', 'lastUpdated', 'schemaVersion', 'deviceAvailability', 'forumUrl', 'docUrl', 'device', 'harness', 'drivingModel', 'torqueTuning', 'lateralControl', 'longitudinalControl', 'mads', 'experimentalMode', 'badge', 'category', 'unit', 'years', 'user', 'icon', 'options', 'default', 'recommended', 'settingsKeys', 'tags', 'testedOn', 'includes', 'steeringFeel', 'manifestUrl', 'modelRef', 'shortName', 'minimumSelectorVersion']);
+        const canonical = new Set(['id', 'key', 'type', 'make', 'model', 'date', 'version', 'lastUpdated', 'schemaVersion', 'deviceAvailability', 'forumUrl', 'docUrl', 'device', 'harness', 'drivingModel', 'torqueTuning', 'lateralControl', 'longitudinalControl', 'mads', 'experimentalMode', 'badge', 'category', 'unit', 'years', 'user', 'icon', 'options', 'default', 'recommended', 'settingsKeys', 'tags', 'testedOn', 'includes', 'steeringFeel', 'manifestUrl', 'modelRef', 'shortName', 'minimumSelectorVersion', 'branchStatus', 'sourceUrl', 'sourceLabel', 'lastHumanVerified']);
         function walk(from, to, location, field = '') {
             if (Array.isArray(from)) {
                 if (!Array.isArray(to) || from.length !== to.length) { fail(`${locale} ${location}: array topology differs`); return; }

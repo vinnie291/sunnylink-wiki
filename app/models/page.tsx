@@ -128,7 +128,7 @@ const FAQ: { q: string; a: string }[] = [
     },
     {
         q: 'Why do some openpilot models hug the left or right lane?',
-        a: 'Lane bias usually comes from a mismatch between the model\'s training data and your specific camera mount. The standard fix is to adjust the Camera Offset in Sunnylink settings — typically +0.05 to +0.10 for left-hugging models. The model details on each card above call out known left/right hug issues so you know what to expect before you flash.',
+        a: 'Lane bias usually comes from a mismatch between the model\'s training data and your specific camera mount. Reset calibration first to rule out mounting pitch/yaw errors, then review Adjust Camera Offset in Sunnylink settings (-0.35 m to +0.35 m, step 0.01 m). Directional sign examples are omitted here pending human verification against on-car behavior. The model details on each card above call out community-reported left/right bias so you know what to expect before you flash.',
     },
 ];
 
