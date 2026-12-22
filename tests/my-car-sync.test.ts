@@ -1,7 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import carsData from '../data/cars.json';
 import { allFlatSettings } from '../lib/settingsCatalog';
+import { getCarCutoutImage } from '../lib/carImages';
 import {
   buildMyCarFromWizard,
   resolveStoredMyCar,
@@ -74,5 +77,19 @@ describe('Bidirectional My Car <-> Config Wizard sync', () => {
       assert.ok(s.sourceLabel && s.sourceLabel.length > 0, `Missing sourceLabel on ${s.key}`);
       assert.match(s.lastHumanVerified ?? '', /^\d{4}-\d{2}-\d{2}$/, `Missing lastHumanVerified on ${s.key}`);
     }
+  });
+
+  it('resolves every vehicle in data/cars.json to an existing white cutout PNG in public/cars/', () => {
+    const vehicles = (carsData as { vehicles: Array<{ make: string; model: string }> }).vehicles;
+    assert.ok(vehicles.length >= 200, `Expected expanded car database, got ${vehicles.length}`);
+    const missing: string[] = [];
+    for (const v of vehicles) {
+      const imgPath = getCarCutoutImage(v.make, v.model);
+      const diskPath = path.join(process.cwd(), 'public', imgPath.replace(/^\//, ''));
+      if (!fs.existsSync(diskPath)) {
+        missing.push(`${v.make} ${v.model} -> ${imgPath}`);
+      }
+    }
+    assert.deepEqual(missing, [], `Missing car cutout PNGs:\n${missing.join('\n')}`);
   });
 });
