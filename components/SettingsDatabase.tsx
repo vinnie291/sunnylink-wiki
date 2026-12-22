@@ -301,7 +301,7 @@ export default function SettingsDatabase({
                     </div>
                 </div >
                 {/* Car-First Tools Strip (explicitly labels community feedback vs simulated output) */}
-                <div className="mb-5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <Link
                         href="/models"
                         className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-cyan-500/40 px-3 py-2.5 transition-colors block"
@@ -322,13 +322,6 @@ export default function SettingsDatabase({
                     >
                         <div className="text-xs font-semibold text-slate-100"><TranslatedText text="3D Driving Lab" /></div>
                         <div className="text-[11px] text-amber-300/90 mt-0.5"><TranslatedText text="Simulated output" /></div>
-                    </Link>
-                    <Link
-                        href="/model-replay"
-                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-emerald-500/40 px-3 py-2.5 transition-colors block"
-                    >
-                        <div className="text-xs font-semibold text-slate-100"><TranslatedText text="rlog Replay" /></div>
-                        <div className="text-[11px] text-emerald-300/90 mt-0.5"><TranslatedText text="Real route logs" /></div>
                     </Link>
                 </div>
 

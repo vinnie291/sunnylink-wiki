@@ -81,12 +81,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.78,
         },
         {
-            url: `${baseUrl}/model-replay`,
-            lastModified: modelsLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.75,
-        },
-        {
             url: `${baseUrl}/quiz`,
             lastModified: modelsLastModified,
             changeFrequency: 'monthly',
