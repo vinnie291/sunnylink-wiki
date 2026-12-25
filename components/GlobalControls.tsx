@@ -102,13 +102,13 @@ export default function GlobalControls() {
                 transition-opacity duration-200 ease-out
                 ${hideRightControls ? 'opacity-0 pointer-events-none' : 'opacity-100'}
             `}>
-                <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex flex-col items-end md:flex-row md:items-center gap-1.5 sm:gap-2 w-[calc(100vw-172px)] max-w-44 sm:w-auto sm:max-w-none">
                     <a
                         href="https://www.sunnylink.ai/dashboard"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="
-                            flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5
+                            flex items-center justify-center gap-1.5 w-full md:w-auto h-9 sm:h-10 px-2.5 sm:px-3.5
                             bg-slate-800/70 hover:bg-slate-700/80 text-slate-200 hover:text-white
                             border border-slate-700/60 hover:border-indigo-500/50 backdrop-blur-sm
                             rounded-xl font-medium text-[11px] sm:text-xs
@@ -124,10 +124,10 @@ export default function GlobalControls() {
                         rel="noopener noreferrer"
                         onClick={() => trackReferralClick('dashboard')}
                         className="
-                            hidden md:flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5
+                            flex items-center justify-center gap-1.5 w-full md:w-auto h-9 sm:h-10 px-2.5 sm:px-3.5
                             bg-slate-800/70 hover:bg-slate-700/80 text-emerald-300 hover:text-emerald-200
                             border border-emerald-500/30 hover:border-emerald-400/50 backdrop-blur-sm
-                            rounded-xl font-medium text-xs
+                            rounded-xl font-medium text-[11px] sm:text-xs
                             transition-colors
                         "
                     >
