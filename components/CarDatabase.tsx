@@ -19,6 +19,7 @@ import { useDesktopSidebarSticky } from '../hooks/useDesktopSidebarSticky';
 import SearchFilter from './SearchFilter';
 import CategoryFilter from './CategoryFilter';
 import CarDetailView from './CarDetailView';
+import CarsMyCarHero from './CarsMyCarHero';
 import ViewToggle from './ViewToggle';
 import MobileCategorySidebar from './MobileCategorySidebar';
 import SidebarInlineControls from './SidebarInlineControls';
@@ -555,6 +556,23 @@ export default function CarDatabase() {
     const effectiveIsSticky = isSticky || isSearchActive;
 
     return (
+        <>
+        <CarsMyCarHero
+            myCar={myCar}
+            vehicles={vehicles}
+            selectedMake={selectedMake}
+            onShowAllMakes={() => { setHasManualMakeOverride(true); setSelectedMake(''); }}
+            onFilterToMyCar={() => {
+                if (myCar?.vehicle.make) {
+                    setHasManualMakeOverride(false);
+                    setSelectedMake(myCar.vehicle.make);
+                }
+            }}
+            onOpenVehicle={(vehicleId) => {
+                const found = vehicles.find(v => v.id === vehicleId);
+                if (found) handleOpenVehicle(found);
+            }}
+        />
         <div className="lg:flex lg:gap-8">
             {/* Mobile Category Sidebar */}
             <MobileCategorySidebar
@@ -697,31 +715,6 @@ export default function CarDatabase() {
 
             {/* Main Content Area */}
             <div className="flex-1 min-w-0">
-                {myCar && (
-                    <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs sm:text-sm text-cyan-200">
-                        <span>
-                            <TranslatedText text="Active car context:" />{' '}
-                            <strong className="text-white">{myCar.year} {myCar.vehicle.make} {myCar.vehicle.model}{myCar.device ? ` · ${myCar.device}` : ''}</strong>
-                        </span>
-                        {selectedMake ? (
-                            <button
-                                type="button"
-                                onClick={() => { setHasManualMakeOverride(true); setSelectedMake(''); }}
-                                className="rounded-lg border border-cyan-400/40 bg-slate-900/60 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-cyan-200 transition-colors cursor-pointer"
-                            >
-                                <TranslatedText text="Show all makes" />
-                            </button>
-                        ) : (
-                            <button
-                                type="button"
-                                onClick={() => { setHasManualMakeOverride(false); setSelectedMake(myCar.vehicle.make); }}
-                                className="rounded-lg border border-cyan-400/40 bg-slate-900/60 hover:bg-slate-800 px-2.5 py-1 text-xs font-medium text-cyan-200 transition-colors cursor-pointer"
-                            >
-                                <TranslatedText text="Filter to my car" />
-                            </button>
-                        )}
-                    </div>
-                )}
                 {/* Sentinel for sticky detection */}
                 <div ref={sentinelRef} className="lg:hidden h-0" />
 
@@ -1268,5 +1261,6 @@ export default function CarDatabase() {
                 />
             )}
         </div>
+        </>
     );
 }

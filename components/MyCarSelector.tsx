@@ -37,7 +37,17 @@ function getTipSeen() {
     catch { return memoryTipSeen; }
 }
 
-export default function MyCarSelector({ stretch = false, showFirstVisitTip: _showFirstVisitTip = false }: { stretch?: boolean; showFirstVisitTip?: boolean }) {
+export default function MyCarSelector({
+    stretch = false,
+    showFirstVisitTip: _showFirstVisitTip = false,
+    triggerLabel,
+    triggerClassName,
+}: {
+    stretch?: boolean;
+    showFirstVisitTip?: boolean;
+    triggerLabel?: string;
+    triggerClassName?: string;
+}) {
   const tx = useTextTranslation();
     const selection = useMyCar();
     const [open, setOpen] = useState(false);
@@ -83,20 +93,34 @@ export default function MyCarSelector({ stretch = false, showFirstVisitTip: _sho
     }
 
     return <div className={`relative ${stretch ? 'w-full' : ''}`}>
-        <button type="button" onClick={showSelector} aria-haspopup="dialog" aria-expanded={open}
-            aria-label={tx(selection ? `My car: ${summary}. Change car` : 'Select my car')} title={tx(summary)}
-            className={`my-car-trigger flex items-center gap-2 h-10 sm:h-12 px-3 rounded-xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm hover:bg-slate-700/50 hover:border-cyan-500/50 text-slate-300 transition-colors focus-visible:outline-2 focus-visible:outline-cyan-400 ${stretch ? 'w-full' : 'w-[136px] sm:w-52'}`}>
-            <CarFront className="w-5 h-5 shrink-0 text-cyan-400" aria-hidden="true" />
-            {selection ? (
-                <span className="flex-1 min-w-0 text-left font-semibold leading-[1.05]">
-                    <span className="block truncate text-[10px] sm:text-xs text-slate-300">{selection.year} {selection.vehicle.make}</span>
-                    <span className="block truncate text-[10px] sm:text-xs text-slate-400 mt-0.5">{vehicleModelLabel(selection.vehicle.model, tx)}<TranslatedText text={selection.device ? ` · ${selection.device.replace('comma ', 'C')}` : ''} /></span>
-                </span>
-            ) : (
-                <span className="truncate text-xs sm:text-sm font-semibold flex-1 text-left"><TranslatedText text={"My car"} /></span>
-            )}
-            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-        </button>
+        {triggerClassName ? (
+            <button
+                type="button"
+                onClick={showSelector}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-label={tx(selection ? `My car: ${summary}. Change car` : 'Select my car')}
+                className={triggerClassName}
+            >
+                <CarFront className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{triggerLabel ?? tx(selection ? 'My car' : 'My car')}</span>
+            </button>
+        ) : (
+            <button type="button" onClick={showSelector} aria-haspopup="dialog" aria-expanded={open}
+                aria-label={tx(selection ? `My car: ${summary}. Change car` : 'Select my car')} title={tx(summary)}
+                className={`my-car-trigger flex items-center gap-2 h-10 sm:h-12 px-3 rounded-xl border border-slate-700/50 bg-slate-800/50 backdrop-blur-sm hover:bg-slate-700/50 hover:border-cyan-500/50 text-slate-300 transition-colors focus-visible:outline-2 focus-visible:outline-cyan-400 ${stretch ? 'w-full' : 'w-[136px] sm:w-52'}`}>
+                <CarFront className="w-5 h-5 shrink-0 text-cyan-400" aria-hidden="true" />
+                {selection ? (
+                    <span className="flex-1 min-w-0 text-left font-semibold leading-[1.05]">
+                        <span className="block truncate text-[10px] sm:text-xs text-slate-300">{selection.year} {selection.vehicle.make}</span>
+                        <span className="block truncate text-[10px] sm:text-xs text-slate-400 mt-0.5">{vehicleModelLabel(selection.vehicle.model, tx)}<TranslatedText text={selection.device ? ` · ${selection.device.replace('comma ', 'C')}` : ''} /></span>
+                    </span>
+                ) : (
+                    <span className="truncate text-xs sm:text-sm font-semibold flex-1 text-left"><TranslatedText text={"My car"} /></span>
+                )}
+                <ChevronDown className="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+            </button>
+        )}
         {open && createPortal(
             <dialog ref={dialogRef} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}
                 className="my-car-dialog border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl"
