@@ -1229,8 +1229,8 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                 {/* Mobile Filters - Sticky only after scrolling past natural position */}
                 {/* Once it sticks, the bar rises into the row with the language, theme and
                     search buttons — the space the referral buttons vacate on scroll. */}
-                <div className={`lg:hidden -mx-4 px-4 pb-4 space-y-4 mb-6 transition-all duration-300 sticky z-20 ${effectiveIsSticky ? 'top-3 sm:top-8' : 'top-16 sm:top-24'}`}>
-                    <div className="transition-all duration-300" style={effectiveIsSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
+                <div className={`lg:hidden -mx-4 px-4 pb-4 space-y-4 mb-6 transition-all duration-300 sticky z-20 ${isSticky ? 'top-3 sm:top-8' : 'top-16 sm:top-24'}`}>
+                    <div className="transition-all duration-300" style={isSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
                         <SearchFilter
                             compact
                             value={searchQuery}
