@@ -1244,8 +1244,9 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                     <div className={`transition-all duration-300 overflow-hidden ${stickyCollapseActive ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-[2000px] opacity-100'}`}>
                         <div className="space-y-4 pt-2">
                             <button
+                                type="button"
                                 onClick={() => setShowVibeGuide(!showVibeGuide)}
-                                className="flex items-center justify-between w-full text-left"
+                                className="flex items-center justify-between w-full min-h-11 py-2 text-left cursor-pointer"
                             >
                                 <span className="text-sm text-slate-500 uppercase tracking-wider font-medium">{t('models.vibeGuide')}</span>
                                 <svg
@@ -1278,8 +1279,9 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
 
                             <div className="space-y-3">
                                 <button
+                                    type="button"
                                     onClick={() => setShowMobileCategories(!showMobileCategories)}
-                                    className="flex items-center justify-between w-full text-left"
+                                    className="flex items-center justify-between w-full min-h-11 py-2 text-left cursor-pointer"
                                 >
                                     <span className="text-sm text-slate-500 uppercase tracking-wider font-medium">{t('filter.categories')}</span>
                                     <svg

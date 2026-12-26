@@ -300,35 +300,35 @@ export default function SettingsDatabase({
                         />
                     </div>
                 </div >
-                {/* Car-First Tools Strip (explicitly labels community feedback vs simulated output) */}
-                <div className="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {/* Car-First Tools Strip (horizontal scroll on mobile so settings stay above the fold) */}
+                <div className="mb-3 sm:mb-4 flex sm:grid sm:grid-cols-3 gap-2 overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 px-4 sm:mx-0 sm:px-0">
                     <Link
                         href="/models"
-                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-cyan-500/40 px-3 py-2.5 transition-colors block"
+                        className="shrink-0 min-w-[164px] sm:min-w-0 rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-cyan-500/40 px-3 py-2.5 transition-colors block"
                     >
                         <div className="text-xs font-semibold text-slate-100"><TranslatedText text="Model Explorer" /></div>
                         <div className="text-[11px] text-cyan-300/90 mt-0.5"><TranslatedText text="Community polls & feedback" /></div>
                     </Link>
                     <Link
                         href="/wizard"
-                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-cyan-500/40 px-3 py-2.5 transition-colors block"
+                        className="shrink-0 min-w-[164px] sm:min-w-0 rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-cyan-500/40 px-3 py-2.5 transition-colors block"
                     >
                         <div className="text-xs font-semibold text-slate-100"><TranslatedText text="Setup Wizard" /></div>
                         <div className="text-[11px] text-slate-400 mt-0.5"><TranslatedText text="Car-first build sheet" /></div>
                     </Link>
                     <Link
                         href="/new-sim"
-                        className="rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-amber-500/40 px-3 py-2.5 transition-colors block"
+                        className="shrink-0 min-w-[164px] sm:min-w-0 rounded-xl border border-slate-700/50 bg-slate-800/40 hover:bg-slate-800/80 hover:border-amber-500/40 px-3 py-2.5 transition-colors block"
                     >
                         <div className="text-xs font-semibold text-slate-100"><TranslatedText text="3D Driving Lab" /></div>
                         <div className="text-[11px] text-amber-300/90 mt-0.5"><TranslatedText text="Simulated output" /></div>
                     </Link>
                 </div>
 
-                {/* Symptom-based quick search examples (no setting name required) */}
+                {/* Symptom-based quick search examples (single scrollable row on mobile with 36px+ touch targets) */}
                 {!searchQuery && (
-                    <div className="mb-5 flex flex-wrap items-center gap-2" aria-label={tx('Common driving symptoms')}>
-                        <span className="text-xs font-medium text-slate-400 mr-1">
+                    <div className="mb-4 sm:mb-5 flex sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 px-4 sm:mx-0 sm:px-0" aria-label={tx('Common driving symptoms')}>
+                        <span className="shrink-0 text-xs font-medium text-slate-400 mr-0.5">
                             <TranslatedText text="Try by symptom:" />
                         </span>
                         {SYMPTOM_SEARCH_EXAMPLES.map((example) => (
@@ -336,7 +336,7 @@ export default function SettingsDatabase({
                                 key={example.query}
                                 type="button"
                                 onClick={() => setSearchQuery(example.query)}
-                                className="rounded-full border border-slate-700/60 bg-slate-800/60 hover:bg-slate-700/80 hover:border-cyan-500/40 px-3 py-1 text-xs text-slate-300 hover:text-cyan-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                                className="shrink-0 whitespace-nowrap min-h-9 rounded-full border border-slate-700/60 bg-slate-800/60 hover:bg-slate-700/80 hover:border-cyan-500/40 px-3.5 py-1.5 text-xs text-slate-300 hover:text-cyan-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
                             >
                                 <TranslatedText text={example.query} />
                             </button>
@@ -374,7 +374,7 @@ export default function SettingsDatabase({
                     <div className="flex items-center gap-3 shrink-0">
                         <ViewToggle viewMode={viewMode} onChange={setViewMode} id="settings-view" />
 
-                        <div className="relative group flex items-center bg-slate-800/50 border border-slate-700/50 rounded-xl focus-within:border-cyan-500/50 focus-within:ring-1 focus-within:ring-cyan-500/50 transition-all hover:bg-slate-800 cursor-pointer">
+                        <div className="relative group flex items-center bg-slate-800/50 border border-slate-700/50 rounded-xl focus-within:border-cyan-500/50 focus-within:ring-1 focus-within:ring-cyan-500/50 transition-all hover:bg-slate-800">
                             <label htmlFor="settings-sort" className="pl-3 flex items-center pointer-events-none whitespace-nowrap">
                                 <span className="text-slate-400 text-xs uppercase font-bold tracking-wider">{t('settings.sort')}</span>
                             </label>

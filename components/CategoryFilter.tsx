@@ -60,7 +60,7 @@ export default function CategoryFilter({
                         onClick={toggleOpen}
                         aria-expanded={isOpen}
                         aria-controls={listId}
-                        className="flex items-center gap-2 text-sm text-slate-400 uppercase tracking-wider font-medium w-full text-left cursor-pointer hover:text-slate-300"
+                        className="flex items-center gap-2 min-h-11 py-2 text-sm text-slate-400 uppercase tracking-wider font-medium w-full text-left cursor-pointer hover:text-slate-300"
                     >
                         <span>{t('filter.categories')}</span>
                         <svg

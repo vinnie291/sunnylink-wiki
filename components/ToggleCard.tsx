@@ -157,7 +157,7 @@ function SliderSimulator({
         <button
           type="button"
           onClick={() => nudge(-1)}
-          className="flex-shrink-0 text-xl font-bold text-slate-400 hover:text-slate-100 transition-colors w-6 text-center select-none cursor-pointer"
+          className="flex-shrink-0 text-xl font-bold text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors min-h-9 min-w-9 flex items-center justify-center select-none cursor-pointer"
           aria-label={tx(settingLabel ? `Decrease ${settingLabel}` : 'Decrease value')}
         >
           −
@@ -197,7 +197,7 @@ function SliderSimulator({
         <button
           type="button"
           onClick={() => nudge(1)}
-          className="flex-shrink-0 text-xl font-bold text-slate-400 hover:text-slate-100 transition-colors w-6 text-center select-none cursor-pointer"
+          className="flex-shrink-0 text-xl font-bold text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors min-h-9 min-w-9 flex items-center justify-center select-none cursor-pointer"
           aria-label={tx(settingLabel ? `Increase ${settingLabel}` : 'Increase value')}
         >
           +
@@ -558,7 +558,7 @@ export default function ToggleCard({
           {/* Left: Badge + Title + Category */}
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-2">
-              <span className={`px-2.5 py-0.5 text-xs font-semibold rounded-full border select-none ${getTypeBadgeStyle(setting.type)}`}>
+              <span className="px-2.5 py-0.5 text-xs font-medium rounded-full border border-slate-700/70 bg-slate-800/80 text-slate-300 select-none">
                 <TranslatedText text={getTypeBadgeLabel(setting.type)} />
               </span>
               {setting.recommended && (
@@ -610,7 +610,7 @@ export default function ToggleCard({
                     e.stopPropagation();
                     setDeviceNoteOpen((prev) => !prev);
                   }}
-                  className="px-2 py-0.5 text-xs font-medium rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition-colors cursor-pointer"
+                  className="min-h-7 px-2.5 py-0.5 text-xs font-medium rounded-full bg-slate-800/80 text-sky-300 border border-slate-700/70 hover:border-sky-500/40 hover:bg-slate-800 transition-colors cursor-pointer"
                   title={tx("Supported on all devices. comma four users configure via sunnylink.")}
                 >
                   <TranslatedText text={"comma four via sunnylink"} />
@@ -675,7 +675,7 @@ export default function ToggleCard({
               <button
                 type="button"
                 onClick={handleReportIssue}
-                className="p-2 rounded-lg text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 transition-all duration-200 cursor-pointer"
+                className="min-h-10 min-w-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 transition-all duration-200 cursor-pointer"
                 title={tx("Flag this setting")}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -686,7 +686,7 @@ export default function ToggleCard({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="p-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-all duration-200 cursor-pointer"
+                className="min-h-10 min-w-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-all duration-200 cursor-pointer"
                 title={tx(copied ? "Copied!" : "Share this setting")}
               >
                 {copied ? (
@@ -706,7 +706,7 @@ export default function ToggleCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={tx(`${t('settings.viewInSunnylink')}: ${setting.label}`)}
-              className="px-4 py-2 rounded-lg text-sm font-medium bg-[#5b36f5] text-white hover:bg-[#4a2bd0] transition-all duration-200 flex items-center gap-1.5 shadow-lg shadow-[#5b36f5]/25 whitespace-nowrap"
+              className="min-h-10 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>{t('settings.viewInSunnylink')}</span>
               <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

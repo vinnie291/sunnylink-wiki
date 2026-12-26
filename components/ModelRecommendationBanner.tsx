@@ -453,7 +453,7 @@ export default function ModelRecommendationBanner({
                                         setMake('');
                                         setVehicleId('');
                                     }}
-                                    className="my-car-select mt-1.5"
+                                    className="my-car-select mt-1.5 !text-sm !pr-9"
                                 >
                                     <option value="">{tx('Select year')}</option>
                                     {ALL_YEARS.map((y) => (
@@ -475,7 +475,7 @@ export default function ModelRecommendationBanner({
                                         setMake(e.target.value);
                                         setVehicleId('');
                                     }}
-                                    className="my-car-select mt-1.5"
+                                    className="my-car-select mt-1.5 !text-sm !pr-9"
                                 >
                                     <option value="">{tx(year ? 'Select make' : 'Choose year first')}</option>
                                     {makes.map((m) => (
@@ -494,7 +494,7 @@ export default function ModelRecommendationBanner({
                                     disabled={!make}
                                     value={vehicleId}
                                     onChange={(e) => setVehicleId(e.target.value)}
-                                    className="my-car-select mt-1.5"
+                                    className="my-car-select mt-1.5 !text-sm !pr-9"
                                 >
                                     <option value="">{tx(make ? 'Select model' : 'Choose manufacturer first')}</option>
                                     {carModels.map((car) => (
@@ -844,7 +844,7 @@ export default function ModelRecommendationBanner({
                                     id={`${id}-fallback-model`}
                                     value={userSelectedModel}
                                     onChange={(e) => setUserSelectedModel(e.target.value)}
-                                    className="my-car-select mt-1.5"
+                                    className="my-car-select mt-1.5 !text-sm !pr-9"
                                 >
                                     <option value="">{t('models.recSelectModelPlaceholder')}</option>
                                     {sortedModelNames.map((name) => (

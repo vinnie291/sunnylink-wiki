@@ -7,7 +7,7 @@ import { useTextTranslation } from '@/lib/i18n';
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useLanguage } from '../lib/i18n';
 import { buildSunnylinkExport } from '../lib/wizardExport';
-import { RefreshCw, X, CheckCircle2, Download } from 'lucide-react';
+import { RefreshCw, X, CheckCircle2, Download, SlidersHorizontal, CarFront, ListChecks, FileJson, ShieldAlert } from 'lucide-react';
 import './ConfigWizard.css';
 
 import { useTranslatedToggles, useTranslatedCars, useTranslatedModels } from '../lib/useTranslatedData';
@@ -351,58 +351,67 @@ function WelcomeStep({ onNext, syncedCarSummary }: { onNext: () => void; syncedC
     const { t } = useLanguage();
 
     return (
-        <div className="cw-step-enter space-y-6">
-            <div className="text-center space-y-4">
-                <div className="text-5xl mb-2">🛠️</div>
-                <h1 className="text-2xl md:text-3xl font-bold text-slate-100 mb-6">
+        <div className="cw-step-enter space-y-4 sm:space-y-6">
+            <div className="text-center space-y-2 sm:space-y-3">
+                <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+                    <SlidersHorizontal className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+                </div>
+                <h1 className="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
                     {t('cw.welcome.title') === 'cw.welcome.title' ? 'Config Wizard' : t('cw.welcome.title')}
                 </h1>
-                <p className="text-slate-400 max-w-lg mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-400 max-w-lg mx-auto leading-relaxed">
                      <TranslatedText text={"Build a complete, device-ready sunnypilot configuration file in minutes. We'll guide you through every setting with community-tested recommendations for your specific vehicle."} /> </p>
                 {syncedCarSummary && (
                     <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-200">
-                        <span aria-hidden="true">🚗</span>
+                        <CarFront className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
                         <span><TranslatedText text="Pre-loaded from My Car:" /></span>
                         <strong className="text-white">{syncedCarSummary}</strong>
                     </div>
                 )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-2xl mx-auto">
+            {/* Compact non-interactive value strip (avoids dead-click card look and keeps CTA above the fold on mobile) */}
+            <ul className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-5 border-y border-slate-800/80 py-2.5 sm:py-3.5">
                 {[
-                    { icon: '🚗', title: 'Car-Aware Defaults', desc: 'Auto-loads community-tested settings for your vehicle' },
-                    { icon: '📋', title: 'Step-by-Step', desc: 'Every setting explained in plain English with context' },
-                    { icon: '📦', title: 'Ready-to-Use JSON', desc: 'Download a file that works directly on your device' },
-                ].map((f, i) => (
-                    <div key={i} className="rounded-xl border border-slate-700/50 bg-slate-800/40 p-4 text-center">
-                        <div className="text-2xl mb-2"><TranslatedText text={f.icon} /></div>
-                        <div className="text-sm font-semibold text-slate-200"><TranslatedText text={f.title} /></div>
-                        <div className="text-xs text-slate-400 mt-1"><TranslatedText text={f.desc} /></div>
-                    </div>
+                    { Icon: CarFront, title: 'Car-Aware Defaults', desc: 'Auto-loads community-tested settings for your vehicle' },
+                    { Icon: ListChecks, title: 'Step-by-Step', desc: 'Every setting explained in plain English with context' },
+                    { Icon: FileJson, title: 'Ready-to-Use JSON', desc: 'Download a file that works directly on your device' },
+                ].map(({ Icon, title, desc }, i) => (
+                    <li key={i} className="flex sm:flex-col items-start sm:items-center gap-3 sm:gap-1.5 text-left sm:text-center">
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/70 text-cyan-400 shrink-0">
+                            <Icon className="w-4 h-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                            <div className="text-sm font-semibold text-slate-200 leading-snug"><TranslatedText text={title} /></div>
+                            <div className="text-xs text-slate-400 mt-0.5 leading-relaxed"><TranslatedText text={desc} /></div>
+                        </div>
+                    </li>
                 ))}
-            </div>
+            </ul>
 
             {/* Disclaimer */}
-            <div className="max-w-2xl mx-auto rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-3">
-                <div className="flex items-start gap-2">
-                    <span className="text-lg">⚠️</span>
+            <div className="max-w-2xl mx-auto rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 sm:p-4 space-y-2.5 text-left">
+                <div className="flex items-start gap-2.5">
+                    <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                         <h3 className="text-sm font-semibold text-amber-300"><TranslatedText text={"Important Safety Disclaimer"} /></h3>
-                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                        <p className="text-xs text-slate-300/90 mt-1 leading-relaxed">
                              <TranslatedText text={"sunnypilot is an open-source driver assistance system. It does NOT make your car autonomous. You must always keep your hands on the wheel and eyes on the road. Settings generated by this wizard are community recommendations — not guarantees. Always start with conservative settings and test in safe conditions."} /> </p>
                     </div>
                 </div>
-                <div className="mt-2 pt-3 border-t border-amber-500/20 text-center">
-                    <p className="text-xs font-medium text-amber-400/90"><TranslatedText text={"By using this builder you accept the safety terms above."} /></p>
-                </div>
+                <p className="pl-6.5 text-xs font-medium text-amber-300/90 pt-2 border-t border-amber-500/20">
+                    <TranslatedText text={"By using this builder you accept the safety terms above."} />
+                </p>
             </div>
 
             <div className="flex justify-center">
                 <button
+                    type="button"
                     onClick={onNext}
-                    className="px-8 py-3 rounded-xl font-semibold text-sm transition-all bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20"
+                    className="w-full sm:w-auto min-h-12 px-8 py-3 rounded-xl font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-950/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
                 >
-                     <TranslatedText text={"Get Started →"} /> </button>
+                    <span><TranslatedText text={"Get Started →"} /></span>
+                </button>
             </div>
         </div>
     );

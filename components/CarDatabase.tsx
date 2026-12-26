@@ -663,11 +663,12 @@ export default function CarDatabase() {
                             {topFleetModels.slice(0, 5).map((m, idx) => {
                                 const isSelected = selectedModelFilter.toLowerCase() === m.cleanName.toLowerCase();
                                 return (
-                                    <div 
+                                    <button
                                         key={m.slug}
+                                        type="button"
                                         onClick={() => setSelectedModelFilter(isSelected ? '' : m.cleanName)}
-                                        className={`cursor-pointer group p-1.5 rounded-xl transition-all ${
-                                            isSelected ? 'bg-cyan-500/10 border border-cyan-500/30' : 'hover:bg-slate-700/30'
+                                        className={`w-full text-left cursor-pointer group p-1.5 rounded-xl transition-all focus-visible:outline-2 focus-visible:outline-cyan-400 ${
+                                            isSelected ? 'bg-cyan-500/10 border border-cyan-500/30' : 'hover:bg-slate-700/30 border border-transparent'
                                         }`}
                                     >
                                         <div className="flex items-center justify-between text-xs mb-1">
@@ -686,7 +687,7 @@ export default function CarDatabase() {
                                                 style={{ width: `${Math.round((m.routes / topFleetModels[0].routes) * 100)}%` }}
                                             />
                                         </div>
-                                    </div>
+                                    </button>
                                 );
                             })}
                         </div>
@@ -851,8 +852,9 @@ export default function CarDatabase() {
                         </div>
                     </div>
 
-                    {/* Scrollable Model Chips */}
-                    <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
+                    {/* Scrollable Model Chips with right-edge fade */}
+                    <div className="relative">
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1 pr-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         <button
                             onClick={() => setSelectedModelFilter('')}
                             className={`text-xs px-3 py-1.5 rounded-xl font-medium shrink-0 transition-all border ${
@@ -887,6 +889,8 @@ export default function CarDatabase() {
                                 </button>
                             );
                         })}
+                    </div>
+                    <div className="pointer-events-none absolute right-0 top-0 bottom-1 w-10 bg-gradient-to-l from-slate-900/90 to-transparent" aria-hidden="true" />
                     </div>
                 </div>
 

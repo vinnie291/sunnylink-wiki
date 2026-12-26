@@ -125,15 +125,10 @@ export default function FeatureGuide({ discourseFeatures }: FeatureGuideProps) {
 
     return (
         <div className="space-y-6">
-            {/* Header */}
-            <div className="text-center">
-                <h2 className="text-2xl font-bold text-slate-100 mb-2">
-                    📖 {t('features.title')}
-                </h2>
-                <p className="text-slate-400 text-sm">
-                    {t('features.subtitle', { version: featuresData.version }) || `Official definitions from Sunnypilot documentation • v${featuresData.version}`}
-                </p>
-            </div>
+            {/* Metadata subtitle (no duplicated page hero) */}
+            <p className="text-slate-400 text-xs">
+                {t('features.subtitle', { version: featuresData.version }) || `Official definitions from Sunnypilot documentation • v${featuresData.version}`}
+            </p>
 
             {/* Feature Cards */}
             <div className="space-y-3">
@@ -184,7 +179,7 @@ export default function FeatureGuide({ discourseFeatures }: FeatureGuideProps) {
                                     const body = encodeURIComponent(`describe the issue with this feature here...`);
                                     window.open(`https://github.com/vinnie291/sunnylink-wiki/issues/new?title=${title}&body=${body}`, '_blank');
                                 }}
-                                className="mt-1 p-1 rounded-lg text-slate-500 hover:text-amber-400 hover:bg-amber-500/10 transition-colors shrink-0"
+                                className="min-h-10 min-w-10 flex items-center justify-center rounded-lg text-slate-500 hover:text-amber-400 hover:bg-amber-500/10 transition-colors shrink-0 cursor-pointer"
                                 aria-label={tx(`${t('features.flagFeature') || 'Flag this feature'}: ${feature.name}`)}
                                 title={t('features.flagFeature') || 'Flag this feature'}
                             >

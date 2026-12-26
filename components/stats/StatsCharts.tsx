@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import TranslatedText from '@/components/TranslatedText';
 import { useLanguage } from '@/lib/i18n';
 
@@ -40,6 +41,8 @@ const CHART_COLORS = [
 
 export function BranchDistributionChart({ data }: { data: ChartData[] }) {
     const { tx, locale } = useLanguage();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => { setMounted(true); }, []);
     if (!data || data.length === 0) {
         return (
             <div className="flex items-center justify-center h-64 text-slate-500">
@@ -48,8 +51,9 @@ export function BranchDistributionChart({ data }: { data: ChartData[] }) {
     }
 
     return (
-        <div className="w-full h-72">
-            <ResponsiveContainer width="100%" height="100%">
+        <div className="w-full h-72 min-w-0">
+            {mounted ? (
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <PieChart>
                     <Pie
                         data={data}
@@ -90,12 +94,15 @@ export function BranchDistributionChart({ data }: { data: ChartData[] }) {
                     />
                 </PieChart>
             </ResponsiveContainer>
+            ) : <div className="w-full h-full rounded-xl bg-slate-900/40 animate-pulse" />}
         </div>
     );
 }
 
 export function TopModelsChart({ data }: { data: ChartData[] }) {
     const { tx, locale } = useLanguage();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => { setMounted(true); }, []);
     if (!data || data.length === 0) {
         return (
             <div className="flex items-center justify-center h-64 text-slate-500">
@@ -104,12 +111,13 @@ export function TopModelsChart({ data }: { data: ChartData[] }) {
     }
 
     return (
-        <div className="w-full h-72">
-            <ResponsiveContainer width="100%" height="100%">
+        <div className="w-full h-80 min-w-0">
+            {mounted ? (
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <BarChart
                     data={data}
                     layout="vertical"
-                    margin={{ top: 5, right: 30, left: 80, bottom: 5 }}
+                    margin={{ top: 5, right: 24, left: 8, bottom: 5 }}
                 >
                     <XAxis
                         type="number"
@@ -123,7 +131,8 @@ export function TopModelsChart({ data }: { data: ChartData[] }) {
                         tick={{ fill: '#94a3b8', fontSize: 12 }}
                         axisLine={{ stroke: '#475569' }}
                         tickLine={{ stroke: '#475569' }}
-                        width={75}
+                        width={128}
+                        tickFormatter={(val: string) => (val.length > 16 ? `${val.slice(0, 15)}…` : val)}
                     />
                     <Tooltip
                         contentStyle={{
@@ -142,6 +151,7 @@ export function TopModelsChart({ data }: { data: ChartData[] }) {
                     />
                 </BarChart>
             </ResponsiveContainer>
+            ) : <div className="w-full h-full rounded-xl bg-slate-900/40 animate-pulse" />}
         </div>
     );
 }

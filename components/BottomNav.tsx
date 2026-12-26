@@ -24,6 +24,8 @@ export default function BottomNav() {
         return () => observer.disconnect();
     }, []);
 
+    if (pathname === '/wizard') return null;
+
     const isHidden = isSearchActive || scrollDirection === 'down';
 
     return (
