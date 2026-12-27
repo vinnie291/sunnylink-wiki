@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
 import {
     CarFront,
+    Check,
     CheckCircle2,
     ChevronRight,
     Database,
@@ -12,6 +13,7 @@ import {
     MessageSquareQuote,
     Play,
     RefreshCw,
+    Search,
     Sparkles,
     ThumbsUp,
     X,
@@ -22,6 +24,8 @@ import ConfidencePill from '@/components/ConfidencePill';
 import CommaDeviceToggle from '@/components/CommaDeviceToggle';
 import { useLanguage, useTextTranslation } from '@/lib/i18n';
 import { saveMyCar, supportedCars, useMyCar, type CommaDevice } from '@/lib/myCar';
+import { searchSupportedCars, type CarQuickSearchMatch } from '@/lib/carQuickSearch';
+import type { SupportedCarRecord } from '@/lib/myCarSync';
 import { vehicleModelLabel } from '@/lib/vehicleDisplay';
 import { getModelFleetStat } from '@/lib/fleetStats';
 import type { ModelRecommendationResult, EvidenceItem } from '@/lib/jevModelRecommender';
@@ -126,6 +130,15 @@ export default function ModelRecommendationBanner({
     const [make, setMake] = useState('');
     const [vehicleId, setVehicleId] = useState('');
     const [device, setDevice] = useState<CommaDevice | ''>('');
+    const [quickQuery, setQuickQuery] = useState('');
+    const [suggestionsOpen, setSuggestionsOpen] = useState(false);
+    const [highlightedIndex, setHighlightedIndex] = useState(0);
+
+    const allSupportedVehicles = supportedCars.vehicles as SupportedCarRecord[];
+    const quickResults = useMemo(
+        () => searchSupportedCars(allSupportedVehicles, quickQuery, 8),
+        [allSupportedVehicles, quickQuery],
+    );
 
     const [loading, setLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -179,8 +192,20 @@ export default function ModelRecommendationBanner({
         setMake(myCar?.vehicle.make ?? '');
         setVehicleId(myCar?.vehicleId ?? '');
         setDevice(myCar?.device ?? '');
+        setQuickQuery('');
+        setSuggestionsOpen(false);
+        setHighlightedIndex(0);
         setEditingCar(true);
     }, [myCar]);
+
+    const applyQuickMatch = useCallback((match: CarQuickSearchMatch) => {
+        setYear(String(match.suggestedYear));
+        setMake(match.car.make);
+        setVehicleId(match.car.id);
+        setQuickQuery(`${match.suggestedYear} ${match.car.make} ${match.car.model}`);
+        setSuggestionsOpen(false);
+        setHighlightedIndex(0);
+    }, []);
 
     const fetchRecommendation = useCallback(
         async (
@@ -441,6 +466,119 @@ export default function ModelRecommendationBanner({
                         onSubmit={handleCarSubmit}
                         className="rounded-xl border border-slate-700/60 bg-slate-950/50 p-4 sm:p-5 space-y-3"
                     >
+                        {/* Quick-find auto-fill input with fuzzy search fallback */}
+                        <div className="relative">
+                            <label htmlFor={`${id}-quick-find`} className="block text-xs font-medium text-slate-300 mb-1.5">
+                                {t('myCar.quickFindLabel')}
+                            </label>
+                            <div className="relative">
+                                <Search className="w-4 h-4 text-slate-400 pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10" aria-hidden="true" />
+                                <input
+                                    id={`${id}-quick-find`}
+                                    type="text"
+                                    role="combobox"
+                                    aria-expanded={suggestionsOpen && quickQuery.trim().length > 0}
+                                    aria-controls={`${id}-quick-listbox`}
+                                    aria-autocomplete="list"
+                                    value={quickQuery}
+                                    onFocus={() => setSuggestionsOpen(true)}
+                                    onChange={(e) => {
+                                        setQuickQuery(e.target.value);
+                                        setSuggestionsOpen(true);
+                                        setHighlightedIndex(0);
+                                    }}
+                                    onKeyDown={(e) => {
+                                        if (!suggestionsOpen || quickResults.matches.length === 0) return;
+                                        if (e.key === 'ArrowDown') {
+                                            e.preventDefault();
+                                            setHighlightedIndex((i) => (i + 1) % quickResults.matches.length);
+                                        } else if (e.key === 'ArrowUp') {
+                                            e.preventDefault();
+                                            setHighlightedIndex((i) => (i - 1 + quickResults.matches.length) % quickResults.matches.length);
+                                        } else if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                            const picked = quickResults.matches[highlightedIndex] ?? quickResults.matches[0];
+                                            if (picked) applyQuickMatch(picked);
+                                        } else if (e.key === 'Escape') {
+                                            setSuggestionsOpen(false);
+                                        }
+                                    }}
+                                    placeholder={t('myCar.quickFindPlaceholder')}
+                                    className="w-full rounded-xl border border-slate-700 bg-slate-800/80 pl-10 pr-9 py-2.5 text-sm text-slate-100 placeholder-slate-400 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                                />
+                                {quickQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setQuickQuery('');
+                                            setSuggestionsOpen(false);
+                                        }}
+                                        aria-label={t('myCar.clearSearch')}
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-100 hover:bg-slate-700/60"
+                                    >
+                                        <X className="w-3.5 h-3.5" />
+                                    </button>
+                                )}
+                            </div>
+
+                            {suggestionsOpen && quickQuery.trim().length > 0 && (
+                                <div
+                                    id={`${id}-quick-listbox`}
+                                    role="listbox"
+                                    className="absolute left-0 right-0 mt-1.5 z-30 max-h-60 overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 shadow-2xl shadow-black/60 divide-y divide-slate-800/80"
+                                >
+                                    {quickResults.usedFuzzyFallback && quickResults.matches.length > 0 && (
+                                        <div className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium text-amber-300 bg-amber-500/10">
+                                            <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                            <span>{t('myCar.fuzzyFallback')}</span>
+                                        </div>
+                                    )}
+                                    {quickResults.matches.length > 0 ? (
+                                        quickResults.matches.map((match, idx) => {
+                                            const isActive = idx === highlightedIndex;
+                                            return (
+                                                <button
+                                                    key={match.car.id}
+                                                    type="button"
+                                                    role="option"
+                                                    aria-selected={isActive}
+                                                    onMouseEnter={() => setHighlightedIndex(idx)}
+                                                    onClick={() => applyQuickMatch(match)}
+                                                    className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                                        isActive ? 'bg-cyan-500/15 text-white' : 'text-slate-200 hover:bg-slate-800/80'
+                                                    }`}
+                                                >
+                                                    <div className="min-w-0">
+                                                        <div className="text-sm font-semibold truncate">
+                                                            {match.suggestedYear} {match.car.make} {vehicleModelLabel(match.car.model, tx)}
+                                                        </div>
+                                                        <div className="text-[11px] text-slate-400 truncate">
+                                                            {match.car.startYear === match.car.endYear
+                                                                ? `${match.car.startYear}`
+                                                                : `${match.car.startYear}–${match.car.endYear}`}
+                                                            {' · '}
+                                                            <TranslatedText text={match.car.requiredPackage} />
+                                                        </div>
+                                                    </div>
+                                                    <Check className={`w-4 h-4 shrink-0 ${vehicleId === match.car.id ? 'text-cyan-400 opacity-100' : 'opacity-0'}`} aria-hidden="true" />
+                                                </button>
+                                            );
+                                        })
+                                    ) : (
+                                        <div className="px-3.5 py-3 text-xs text-slate-400">
+                                            {t('myCar.noMatches')}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="relative flex items-center gap-3">
+                            <div className="h-px flex-1 bg-slate-800" />
+                            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500">{t('myCar.orSelectManually')}</span>
+                            <div className="h-px flex-1 bg-slate-800" />
+                        </div>
+
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <label className="text-xs font-medium text-slate-300" htmlFor={`${id}-year`}>
                                 {t('models.recYearLabel')}
