@@ -32,6 +32,7 @@ import { parseModelDate } from '../lib/modelMetadata';
 import { useViewMode } from '../hooks/useViewMode';
 import { useStickySearch } from '../hooks/useStickySearch';
 import { useDesktopSidebarSticky } from '../hooks/useDesktopSidebarSticky';
+import { useProgressiveList } from '../hooks/useProgressiveList';
 import { useLanguage, Locale } from '../lib/i18n';
 import { useTranslatedModels } from '../lib/useTranslatedData';
 import {
@@ -763,8 +764,6 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
     const [visualizerModelName, setVisualizerModelName] = useState<string | null>(null);
     const [highlightedModel, setHighlightedModel] = useState<string | null>(null);
     const highlightTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-    const vibeGuideRef = useRef<HTMLDivElement>(null);
-    const [vibeGuideHeight, setVibeGuideHeight] = useState(0);
 
     const handleFilterByTag = useCallback((tag: string) => {
         setDetailModel(null);
@@ -868,18 +867,6 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
     const { viewMode, setViewMode } = useViewMode('models_page', 'grid');
     const { sentinelRef, isSticky } = useStickySearch();
     const { sidebarSentinelRef, isSidebarSticky } = useDesktopSidebarSticky();
-
-    // Measure vibe guide content height for smooth open/close without sporadic scrolling
-    useEffect(() => {
-        const el = vibeGuideRef.current;
-        if (!el) return;
-        const measure = () => setVibeGuideHeight(el.scrollHeight);
-        measure();
-        if (typeof ResizeObserver === 'undefined') return;
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
-        return () => ro.disconnect();
-    }, [vibeGuide]);
 
     // Deep-link to open visualizer or scroll to model when URL contains ?model=..., ?sim=..., ?search=..., or #...
     useEffect(() => {
@@ -1066,6 +1053,27 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
         return enriched.map(e => e.model);
     }, [modelsToDisplay, sortBy, searchQuery, getModelConfidence]);
 
+    const targetModelName = highlightedModel || detailModel?.name || null;
+    const mustIncludeModelIndex = useMemo(() => {
+        if (!targetModelName) return -1;
+        const targetSlug = modelNameToSlug(targetModelName);
+        return activeModels.findIndex(
+            (m) => m.name === targetModelName || modelNameToSlug(m.name) === targetSlug
+        );
+    }, [activeModels, targetModelName]);
+
+    const modelsResetKey = `${searchQuery}|${activeCategory}|${activeFilters.join(',')}|${sortBy}`;
+    const {
+        visibleItems: visibleModels,
+        hasMore: hasMoreModels,
+        loadMoreRef,
+    } = useProgressiveList(activeModels, {
+        initialCount: 12,
+        batchSize: 24,
+        mustIncludeIndex: mustIncludeModelIndex,
+        resetKey: modelsResetKey,
+    });
+
     const handleSort = (key: 'name' | 'score' | 'date') => {
         // Toggle logic for table headers
         if (key === 'name') {
@@ -1227,10 +1235,10 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                 <div ref={sentinelRef} className="lg:hidden h-0" />
 
                 {/* Mobile Filters - Sticky only after scrolling past natural position */}
-                {/* Once it sticks, the bar rises into the row with the language, theme and
-                    search buttons — the space the referral buttons vacate on scroll. */}
-                <div className={`lg:hidden -mx-4 px-4 pb-4 space-y-4 mb-6 transition-all duration-300 sticky z-20 ${isSticky ? 'top-3 sm:top-8' : 'top-16 sm:top-24'}`}>
-                    <div className="transition-all duration-300" style={isSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
+                {/* Once it sticks, the bar rises into a frosted top-0 band shared with the
+                    language, theme and search buttons — the space the referral buttons vacate on scroll. */}
+                <div className={`lg:hidden -mx-4 px-4 mb-6 sticky z-20 ${isSticky ? 'top-0 pt-3 sm:pt-8 pb-3 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/60 shadow-sm' : 'top-16 sm:top-24 pb-4'}`}>
+                    <div style={isSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
                         <SearchFilter
                             compact
                             value={searchQuery}
@@ -1241,8 +1249,9 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                         />
                     </div>
 
-                    <div className={`transition-all duration-300 overflow-hidden ${stickyCollapseActive ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-[2000px] opacity-100'}`}>
-                        <div className="space-y-4 pt-2">
+                    <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${stickyCollapseActive ? 'grid-rows-[0fr] opacity-0 pointer-events-none' : 'grid-rows-[1fr] opacity-100'}`}>
+                        <div className="overflow-hidden">
+                        <div className="space-y-4 pt-4">
                             <button
                                 type="button"
                                 onClick={() => setShowVibeGuide(!showVibeGuide)}
@@ -1259,21 +1268,20 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                                 </svg>
                             </button>
 
-                            <div
-                                style={{ height: showVibeGuide ? vibeGuideHeight : 0 }}
-                                className={`overflow-hidden transition-[height,opacity] duration-300 ease-in-out ${showVibeGuide ? 'opacity-100 mt-2 pb-4' : 'opacity-0 mt-0'}`}
-                            >
-                                <div ref={vibeGuideRef} className="grid gap-2">
-                                    {Object.entries(vibeGuide).map(([key, guide]) => (
-                                        <div key={key} className="p-3 rounded-lg bg-slate-800/50 border border-slate-700/50">
-                                            <h4 className="text-slate-100 font-semibold text-xs mb-1"><TranslatedText text={guide.title} /></h4>
-                                            <p className="text-[10px] text-slate-500 mb-1"><TranslatedText text={guide.includes} /></p>
-                                            <p className="text-[10px] text-slate-400 mb-1"><TranslatedText text={guide.vibe} /></p>
-                                            <p className="text-[10px] text-emerald-400">
-                                                <span className="font-medium"><TranslatedText text={"Best:"} /></span> <TranslatedText text={guide.bestFor} />
-                                            </p>
-                                        </div>
-                                    ))}
+                            <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${showVibeGuide ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'}`}>
+                                <div className="overflow-hidden">
+                                    <div className="grid gap-2 pt-2 pb-4">
+                                        {Object.entries(vibeGuide).map(([key, guide]) => (
+                                            <div key={key} className="p-3 rounded-lg bg-slate-800/50 border border-slate-700/50">
+                                                <h4 className="text-slate-100 font-semibold text-xs mb-1"><TranslatedText text={guide.title} /></h4>
+                                                <p className="text-[10px] text-slate-500 mb-1"><TranslatedText text={guide.includes} /></p>
+                                                <p className="text-[10px] text-slate-400 mb-1"><TranslatedText text={guide.vibe} /></p>
+                                                <p className="text-[10px] text-emerald-400">
+                                                    <span className="font-medium"><TranslatedText text={"Best:"} /></span> <TranslatedText text={guide.bestFor} />
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
 
@@ -1294,31 +1302,36 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                                     </svg>
                                 </button>
 
-                                <div className={`flex flex-wrap gap-2 transition-all duration-300 overflow-hidden ${showMobileCategories ? 'max-h-[500px] opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'}`}>
-                                    {categories.map((cat) => (
-                                        <button
-                                            key={cat.id}
-                                            onClick={() => {
-                                                setActiveCategory(cat.id);
-                                                setSearchQuery('');
-                                            }}
-                                            className={`
-                                                max-w-full flex items-center justify-between shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all text-left border
-                                                ${activeCategory === cat.id && !searchQuery
-                                                    ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30'
-                                                    : 'bg-slate-800/50 text-slate-400 border-slate-700/50'
-                                                }
-                                            `}
-                                        >
-                                            <span className="shrink-0 mr-2"><TranslatedText text={cat.icon} /></span>
-                                            <span className="flex-1 break-words"><TranslatedText text={cat.name} /></span>
-                                            <span className={`shrink-0 ml-2 px-1.5 py-0.5 rounded-md text-xs ${activeCategory === cat.id && !searchQuery ? 'bg-cyan-500/30' : 'bg-slate-700/50'}`}>
-                                                {cat.models.length}
-                                            </span>
-                                        </button>
-                                    ))}
+                                <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${showMobileCategories ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'}`}>
+                                    <div className="overflow-hidden">
+                                        <div className="flex flex-wrap gap-2 pt-2">
+                                            {categories.map((cat) => (
+                                                <button
+                                                    key={cat.id}
+                                                    onClick={() => {
+                                                        setActiveCategory(cat.id);
+                                                        setSearchQuery('');
+                                                    }}
+                                                    className={`
+                                                        max-w-full flex items-center justify-between shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all text-left border
+                                                        ${activeCategory === cat.id && !searchQuery
+                                                            ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30'
+                                                            : 'bg-slate-800/50 text-slate-400 border-slate-700/50'
+                                                        }
+                                                    `}
+                                                >
+                                                    <span className="shrink-0 mr-2"><TranslatedText text={cat.icon} /></span>
+                                                    <span className="flex-1 break-words"><TranslatedText text={cat.name} /></span>
+                                                    <span className={`shrink-0 ml-2 px-1.5 py-0.5 rounded-md text-xs ${activeCategory === cat.id && !searchQuery ? 'bg-cyan-500/30' : 'bg-slate-700/50'}`}>
+                                                        {cat.models.length}
+                                                    </span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                        </div>
                         </div>
                     </div>
 
@@ -1401,6 +1414,7 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                 {/* Model Grid / List */}
                 <div>
                 {activeModels.length > 0 ? (
+                    <>
                     <AnimatePresence mode="wait">
                         {viewMode === 'list' ? (
                             <motion.div
@@ -1421,7 +1435,7 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-slate-800">
-                                            {activeModels.map((model, index) => {
+                                            {visibleModels.map((model, index) => {
                                                 const isTargeted = highlightedModel === model.name;
                                                 const slug = modelNameToSlug(model.name);
                                                 return (
@@ -1487,7 +1501,7 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                                 exit={{ opacity: 0 }}
                                 className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-2"
                             >
-                                {activeModels.map((model, index) => {
+                                {visibleModels.map((model, index) => {
                                     const topicId = model.forumUrl ? extractTopicId(model.forumUrl) : null;
                                     const activity = topicId && forumActivity ? forumActivity[topicId] : undefined;
                                     const isTargeted = highlightedModel === model.name;
@@ -1517,6 +1531,8 @@ export default function ModelLibrary({ forumActivity }: { forumActivity?: ForumA
                             </motion.div>
                         )}
                     </AnimatePresence>
+                    {hasMoreModels && <div ref={loadMoreRef} aria-hidden="true" className="h-1" />}
+                    </>
                 ) : (
                     <div className="text-center py-20 bg-slate-800/30 rounded-2xl border border-slate-700/50">
                         <span className="text-4xl mb-4 block">🔍</span>

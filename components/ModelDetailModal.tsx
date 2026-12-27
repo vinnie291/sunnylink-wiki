@@ -6,7 +6,7 @@ import { useTextTranslation } from '@/lib/i18n';
 import { useEffect, useId, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useLanguage, Locale } from '../lib/i18n';
@@ -217,6 +217,19 @@ export default function ModelDetailModal({
     const { t, locale } = useLanguage();
     const titleId = useId();
     const panelRef = useRef<HTMLDivElement>(null);
+    const prefersReducedMotion = useReducedMotion();
+    const [isMobile, setIsMobile] = useState(
+        () => typeof window !== 'undefined' && window.innerWidth < 640
+    );
+
+    useEffect(() => {
+        if (typeof window === 'undefined' || !window.matchMedia) return;
+        const mql = window.matchMedia('(max-width: 639px)');
+        const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+        setIsMobile(mql.matches);
+        mql.addEventListener('change', onChange);
+        return () => mql.removeEventListener('change', onChange);
+    }, []);
 
     const [copied, setCopied] = useState(false);
     const [userVoteData, setUserVoteData] = useState<{
@@ -354,34 +367,54 @@ export default function ModelDetailModal({
         { key: 'comfort' as const, color: 'from-sky-400 to-indigo-500' },
     ];
 
+    const panelMotionProps = prefersReducedMotion
+        ? {
+            initial: { opacity: 0 },
+            animate: { opacity: 1 },
+            exit: { opacity: 0 },
+            transition: { duration: 0.12 },
+        }
+        : isMobile
+            ? {
+                initial: { y: '100%' },
+                animate: { y: 0 },
+                exit: { y: '100%' },
+                transition: { duration: 0.26, ease: [0.16, 1, 0.3, 1] as const },
+            }
+            : {
+                initial: { opacity: 0, scale: 0.97, y: 10 },
+                animate: { opacity: 1, scale: 1, y: 0 },
+                exit: { opacity: 0, scale: 0.97, y: 10 },
+                transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] as const },
+            };
+
     return createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
+        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6">
             {/* Backdrop */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
+                transition={{ duration: prefersReducedMotion ? 0.12 : 0.2 }}
                 onClick={onClose}
                 aria-hidden="true"
                 className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
             />
 
-            {/* Modal Panel */}
+            {/* Modal Panel / Mobile Bottom Sheet */}
             <motion.div
                 ref={panelRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
                 tabIndex={-1}
-                initial={{ opacity: 0, scale: 0.97, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97, y: 10 }}
-                transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-6xl xl:max-w-7xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-700 bg-slate-900 shadow-2xl outline-none sm:max-h-[90dvh]"
+                {...panelMotionProps}
+                className="relative flex max-h-[92dvh] sm:max-h-[90dvh] w-full max-w-6xl xl:max-w-7xl flex-col overflow-hidden rounded-t-3xl rounded-b-none sm:rounded-3xl border border-slate-700 border-b-0 sm:border-b bg-slate-900 pb-[env(safe-area-inset-bottom)] overscroll-contain shadow-2xl outline-none"
             >
+                <div aria-hidden="true" className="sm:hidden mx-auto mt-2.5 mb-0.5 h-1.5 w-10 shrink-0 rounded-full bg-slate-700/80" />
+
                 {/* Header */}
-                <div className="shrink-0 border-b border-slate-800 p-4 sm:p-5 pr-14 sm:pr-20">
+                <div className="shrink-0 border-b border-slate-800 pt-3 px-4 pb-4 sm:p-5 pr-14 sm:pr-20">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -476,13 +509,13 @@ export default function ModelDetailModal({
                     type="button"
                     onClick={onClose}
                     aria-label={t('models.closeDetails') || 'Close model details'}
-                    className="absolute top-4 right-4 sm:top-5 sm:right-5 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-slate-800/90 text-slate-400 hover:text-white hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-cyan-400 transition-colors z-20"
+                    className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-slate-800/90 text-slate-400 hover:text-white hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-cyan-400 transition-colors z-20"
                 >
                     <X size={18} />
                 </button>
 
                 {/* Scrollable Body: Balanced 3-Column Desktop Grid */}
-                <div className="p-4 sm:p-5 flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+                <div className="p-4 sm:p-5 flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar [-webkit-overflow-scrolling:touch]">
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
                         {/* Column 1: Live Simulation & Driving Personality */}
                         <div className="min-w-0 space-y-5">

@@ -33,6 +33,45 @@
   font-size: 16px;
   color-scheme: dark;
 }
+@keyframes my-car-sheet-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes my-car-dialog-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+}
+
+@keyframes my-car-backdrop-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.my-car-dialog[open] {
+  animation: my-car-sheet-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.my-car-dialog[open]::backdrop {
+  animation: my-car-backdrop-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .my-car-select:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
 .my-car-select:disabled { opacity: .45; cursor: not-allowed; }
 .light .my-car-select { background-color: white; color: #0f172a; border-color: #cbd5e1; color-scheme: light; }
@@ -42,7 +81,10 @@
     margin: 0;
     width: 440px;
     border-radius: 24px;
-    transform: translate(-50%, -50%);
+    transform: translate3d(-50%, -50%, 0);
+  }
+  .my-car-dialog[open] {
+    animation: my-car-dialog-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
 
@@ -64,6 +106,30 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Native mobile touch responsiveness & subtle GPU active press feedback */
+@layer base {
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="option"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :where(button, [role="button"], [role="tab"]) {
+    transition: scale 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :where(button, [role="button"], [role="tab"]):active:not(:disabled):not([aria-disabled="true"]):not(.absolute):not([class*="translate-"]):not([class*="scale-"]) {
+    scale: 0.98;
+  }
 }
 
 /* Smooth scrolling */
@@ -172,6 +238,24 @@ html {
   animation: fade-in-up 0.5s ease-out forwards;
 }
 
+/* Route entrance stays visible if JS stalls and releases transform on completion
+   so position: fixed descendants are never trapped inside a containing block. */
+@keyframes route-enter {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(0, 6px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-route-enter {
+  animation: route-enter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Defer offscreen rendering and isolate layout/paint on below-the-fold cards */
 .cv-auto-card {
   content-visibility: auto;
@@ -181,6 +265,31 @@ html {
 .cv-auto-item {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 16rem;
+}
+
+/* Mobile scroll GPU paint budget: keep backdrop blur only on fixed nav,
+   sticky bars, header chrome, and modal/dialog surfaces. */
+@media (max-width: 768px) {
+  .cv-auto-card {
+    contain-intrinsic-size: auto none auto 32rem;
+  }
+
+  .cv-auto-item {
+    contain-intrinsic-size: auto none auto 12rem;
+  }
+
+  :where(.backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl, .backdrop-blur-3xl, .cw-preview-card):not(
+    nav, nav *,
+    header, header *,
+    dialog, dialog *,
+    [role="dialog"], [role="dialog"] *,
+    [aria-modal="true"], [aria-modal="true"] *,
+    [class*="fixed"], [class*="fixed"] *,
+    [class*="sticky"], [class*="sticky"] *
+  ) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }
 
 @supports not (content-visibility: auto) {
@@ -692,4 +801,63 @@ html.light .btn-coffee:active {
 
 :root:not(.light) .link-coffee:hover {
   color: var(--color-yellow-300) !important;
+}
+
+/* ─── Reduced Motion: remove spatial movement, preserve fast state feedback ─── */
+@keyframes fade-in-reduced {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes route-enter-reduced {
+  0% {
+    opacity: 0.92;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in {
+    animation: fade-in-reduced 120ms ease-out forwards;
+  }
+
+  .animate-route-enter {
+    animation: route-enter-reduced 120ms ease-out;
+  }
+
+  .cw-step-enter {
+    animation: fade-in-reduced 120ms ease-out;
+  }
+
+  .animate-highlight {
+    animation: none;
+  }
+
+  .my-car-dialog[open],
+  .my-car-dialog[open]::backdrop {
+    animation: fade-in-reduced 120ms ease-out forwards;
+  }
+
+  :where(button, [role="button"], [role="tab"]) {
+    transition-property: opacity, color, background-color, border-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  :where(button, [role="button"], [role="tab"]):active:not(:disabled):not([aria-disabled="true"]) {
+    scale: none;
+    opacity: 0.85;
+  }
 }

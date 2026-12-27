@@ -64,7 +64,7 @@ export default function GlobalControls() {
         };
         updateScrollState();
         window.addEventListener('scroll', handleScroll, { passive: true });
-        window.addEventListener('resize', handleScroll);
+        window.addEventListener('resize', handleScroll, { passive: true });
         return () => {
             window.removeEventListener('scroll', handleScroll);
             window.removeEventListener('resize', handleScroll);
@@ -85,8 +85,8 @@ export default function GlobalControls() {
                 sticky (inline version takes over). */}
             <div className={`
                 absolute top-3 left-3 sm:top-8 sm:left-8 flex flex-col items-start gap-2 sm:gap-3 pointer-events-auto
-                transition-opacity duration-200 ease-out
-                ${scrolledPastHeader || sidebarSticky ? 'lg:opacity-0 lg:pointer-events-none' : ''}
+                transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]
+                ${scrolledPastHeader || sidebarSticky ? 'lg:opacity-0 lg:[transform:translate3d(0,-6px,0)] lg:pointer-events-none motion-reduce:lg:[transform:none]' : '[transform:translate3d(0,0,0)]'}
             `}>
                 <div ref={controlRow} className="flex items-center gap-2 sm:gap-3">
                     <LanguageSwitcher />
@@ -99,8 +99,8 @@ export default function GlobalControls() {
             {/* Top-Right: Subtle contextual off-site links (keeps wiki navigation primary) */}
             <div className={`
                 absolute top-3 right-3 sm:top-8 sm:right-8 flex flex-col items-end pointer-events-auto
-                transition-opacity duration-200 ease-out
-                ${hideRightControls ? 'opacity-0 pointer-events-none' : 'opacity-100'}
+                transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]
+                ${hideRightControls ? 'opacity-0 [transform:translate3d(0,-6px,0)] pointer-events-none motion-reduce:[transform:none]' : 'opacity-100 [transform:translate3d(0,0,0)]'}
             `}>
                 <div className="flex flex-col items-end md:flex-row md:items-center gap-1.5 sm:gap-2 w-[calc(100vw-172px)] max-w-44 sm:w-auto sm:max-w-none">
                     <a

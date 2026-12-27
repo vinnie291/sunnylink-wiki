@@ -19,6 +19,7 @@ export function useStickySearch(): {
 } {
     const sentinelRef = useRef<HTMLDivElement | null>(null);
     const [isSticky, setIsSticky] = useState(false);
+    const stickyRef = useRef(false);
 
     useEffect(() => {
         const sentinel = sentinelRef.current;
@@ -28,7 +29,11 @@ export function useStickySearch(): {
         const update = () => {
             rafId = 0;
             const top = sentinel.getBoundingClientRect().top;
-            setIsSticky(prev => (prev ? top < UNSTICK_AT : top < 0));
+            const next = stickyRef.current ? top < UNSTICK_AT : top < 0;
+            if (next !== stickyRef.current) {
+                stickyRef.current = next;
+                setIsSticky(next);
+            }
         };
         const onScroll = () => {
             if (!rafId) rafId = requestAnimationFrame(update);
@@ -36,7 +41,7 @@ export function useStickySearch(): {
 
         update();
         window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
+        window.addEventListener('resize', onScroll, { passive: true });
         return () => {
             if (rafId) cancelAnimationFrame(rafId);
             window.removeEventListener('scroll', onScroll);

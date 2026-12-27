@@ -5,6 +5,7 @@ import TranslatedText from '@/components/TranslatedText';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Search, LoaderCircle, X, Settings2, Car, Brain, BookOpen } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 import ModelModalLoadingOverlay from './ModelModalLoadingOverlay';
@@ -37,6 +38,7 @@ export default function UniversalSearch({ onClose: closeSearch }: { onClose: () 
     const searchParams = useSearchParams();
     const { t, tx, locale } = useLanguage();
     const selectedMake = useMyCar()?.vehicle.make;
+    const prefersReducedMotion = useReducedMotion();
 
     const initialPathnameRef = useRef(pathname);
 
@@ -283,15 +285,27 @@ export default function UniversalSearch({ onClose: closeSearch }: { onClose: () 
     }
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] sm:pt-[20vh] px-4">
+        <div className="fixed inset-0 z-[100] flex items-start justify-center pt-3 sm:pt-[16vh] px-2.5 sm:px-4">
             {/* Backdrop */}
-            <div 
-                className="fixed inset-0 bg-slate-950/60 backdrop-blur-md transition-opacity" 
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: prefersReducedMotion ? 0.12 : 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="fixed inset-0 bg-slate-950/60 backdrop-blur-md"
                 onClick={closeSearch}
+                aria-hidden="true"
             />
 
             {/* Modal */}
-            <div role="dialog" aria-modal="true" aria-label={t('search.label')} className="relative w-full max-w-2xl bg-slate-900/90 backdrop-blur-xl border border-slate-700/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={t('search.label')}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
+                animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                transition={prefersReducedMotion ? { duration: 0.12 } : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="relative w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[75dvh] bg-slate-900/90 backdrop-blur-xl border border-slate-700/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            >
                 <div className="flex items-center px-4 py-4 border-b border-slate-800/50">
                     <Search className="w-5 h-5 text-slate-400 mr-3" />
                     <input
@@ -316,7 +330,7 @@ export default function UniversalSearch({ onClose: closeSearch }: { onClose: () 
                 </div>
 
                 {query.length > 0 && (
-                    <div className="max-h-[60vh] overflow-y-auto p-2" aria-busy={isLoading}>
+                    <div className="max-h-[60dvh] flex-1 min-h-0 overflow-y-auto overscroll-contain p-2 [-webkit-overflow-scrolling:touch]" aria-busy={isLoading}>
                         {isLoading && (
                             <div role="status" className={`flex items-center justify-center gap-3 text-sm text-slate-400 ${displayResults.length ? 'py-3' : 'py-8'}`}>
                                 <LoaderCircle aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none text-cyan-400" />
@@ -380,7 +394,7 @@ export default function UniversalSearch({ onClose: closeSearch }: { onClose: () 
                         inputRef.current?.focus();
                     }} />
                 )}
-            </div>
+            </motion.div>
         </div>
     );
 }

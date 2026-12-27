@@ -9,6 +9,7 @@ import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { AnimatePresence } from 'framer-motion';
 import Fuse from 'fuse.js';
 import { useLanguage } from '../lib/i18n';
 import { useTranslatedCars } from '../lib/useTranslatedData';
@@ -16,6 +17,7 @@ import { useMyCar } from '../lib/myCar';
 import { useViewMode } from '../hooks/useViewMode';
 import { useStickySearch } from '../hooks/useStickySearch';
 import { useDesktopSidebarSticky } from '../hooks/useDesktopSidebarSticky';
+import { useProgressiveList } from '../hooks/useProgressiveList';
 import SearchFilter from './SearchFilter';
 import CategoryFilter from './CategoryFilter';
 import CarDetailView from './CarDetailView';
@@ -544,6 +546,27 @@ export default function CarDatabase() {
         type: 'car', id: item.id, title: `${item.make} ${item.model}`, make: item.make, model: item.model, aliases: item.variants.map(v => v.id),
     }));
 
+    const targetVehicleId = selectedVehicle?.id || searchParams.get('vehicle');
+    const mustIncludeVehicleIndex = useMemo(() => {
+        if (!targetVehicleId) return -1;
+        const needle = targetVehicleId.toLowerCase();
+        return filteredVehicles.findIndex(
+            (v) => v.id.toLowerCase() === needle || v.variants.some((variant) => variant.id.toLowerCase() === needle)
+        );
+    }, [filteredVehicles, targetVehicleId]);
+
+    const carsResetKey = `${searchQuery}|${selectedMake}|${selectedModelFilter}|${showRecommended}|${sortBy}|${stackFilters.lateral ?? ''}|${stackFilters.longitudinal ?? ''}|${stackFilters.hardware ?? ''}`;
+    const {
+        visibleItems: visibleVehicles,
+        hasMore: hasMoreVehicles,
+        loadMoreRef,
+    } = useProgressiveList(filteredVehicles, {
+        initialCount: 18,
+        batchSize: 24,
+        mustIncludeIndex: mustIncludeVehicleIndex,
+        resetKey: carsResetKey,
+    });
+
     // Watch for data-search-active attribute to force sticky behavior when typing
     useEffect(() => {
         const observer = new MutationObserver(() => {
@@ -720,10 +743,10 @@ export default function CarDatabase() {
                 <div ref={sentinelRef} className="lg:hidden h-0" />
 
                 {/* Mobile Filters - Sticky */}
-                {/* Once it sticks, the bar rises into the row with the language, theme and
-                    search buttons — the space the referral buttons vacate on scroll. */}
-                <div className={`lg:hidden -mx-4 px-4 pb-4 space-y-4 mb-6 transition-all duration-300 sticky z-20 ${isSticky ? 'top-3 sm:top-8' : 'top-16 sm:top-24'}`}>
-                    <div className="transition-all duration-300" style={isSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
+                {/* Once it sticks, the bar rises into a frosted top-0 band shared with the
+                    language, theme and search buttons — the space the referral buttons vacate on scroll. */}
+                <div className={`lg:hidden -mx-4 px-4 mb-6 sticky z-20 ${isSticky ? 'top-0 pt-3 sm:pt-8 pb-3 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/60 shadow-sm' : 'top-16 sm:top-24 pb-4'}`}>
+                    <div style={isSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
                         <SearchFilter
                             compact
                             value={searchQuery}
@@ -733,16 +756,20 @@ export default function CarDatabase() {
                             itemLabel="vehicles"
                         />
                     </div>
-                    <div className={`transition-all duration-300 overflow-hidden ${effectiveIsSticky ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-[500px] opacity-100'}`}>
-                        <CategoryFilter
-                            categories={categoryMeta}
-                            activeCategories={activeCategories}
-                            onToggleCategory={handleToggleCategory}
-                            onClearAll={() => { setHasManualMakeOverride(true); setSelectedMake(''); setShowRecommended(false); }}
-                            collapsible={true}
-                            vertical={true}
-                            recommendedCount={recommendedCount}
-                        />
+                    <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${effectiveIsSticky ? 'grid-rows-[0fr] opacity-0 pointer-events-none' : 'grid-rows-[1fr] opacity-100'}`}>
+                        <div className="overflow-hidden">
+                            <div className="pt-4">
+                                <CategoryFilter
+                                    categories={categoryMeta}
+                                    activeCategories={activeCategories}
+                                    onToggleCategory={handleToggleCategory}
+                                    onClearAll={() => { setHasManualMakeOverride(true); setSelectedMake(''); setShowRecommended(false); }}
+                                    collapsible={true}
+                                    vertical={true}
+                                    recommendedCount={recommendedCount}
+                                />
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1035,7 +1062,7 @@ export default function CarDatabase() {
 
                     {filteredVehicles.length > 0 && (
                         <>
-                            {filteredVehicles.map((vehicle, index) => (
+                            {visibleVehicles.map((vehicle, index) => (
                                 <div
                                     key={vehicle.id}
                                     role="button"
@@ -1067,6 +1094,7 @@ export default function CarDatabase() {
                                                 alt={tx(`${vehicle.make} ${vehicle.model}`)}
                                                 className="w-full h-full object-contain filter drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)] opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
                                                 loading="lazy"
+                                                decoding="async"
                                             />
                                         </div>
                                     )}
@@ -1150,6 +1178,7 @@ export default function CarDatabase() {
                                                         alt={tx(`${vehicle.make} ${vehicle.model}`)}
                                                         className="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
                                                         loading="lazy"
+                                                        decoding="async"
                                                     />
                                                 </div>
                                             )}
@@ -1232,6 +1261,8 @@ export default function CarDatabase() {
                     )}
                 </div>
 
+                {hasMoreVehicles && <div ref={loadMoreRef} aria-hidden="true" className="h-1" />}
+
                 {filteredVehicles.length === 0 && (
                     <div className="text-center py-20 bg-slate-800/30 rounded-2xl border border-slate-700/50 mt-6 md:mt-0">
                         <div className="text-5xl mb-4">🔍</div>
@@ -1258,12 +1289,15 @@ export default function CarDatabase() {
             <ScrollToTop />
 
             {/* Detail View Modal */}
-            {selectedVehicle && (
-                <CarDetailView
-                    vehicle={selectedVehicle as GroupedVehicle}
-                    onClose={handleCloseVehicle}
-                />
-            )}
+            <AnimatePresence>
+                {selectedVehicle && (
+                    <CarDetailView
+                        key={selectedVehicle.id}
+                        vehicle={selectedVehicle as GroupedVehicle}
+                        onClose={handleCloseVehicle}
+                    />
+                )}
+            </AnimatePresence>
         </div>
         </>
     );

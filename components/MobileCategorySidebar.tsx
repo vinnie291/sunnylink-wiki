@@ -3,9 +3,12 @@ import TranslatedText from '@/components/TranslatedText';
 import { useTextTranslation } from '@/lib/i18n';
 
 
-import { useEffect, useRef, ReactNode } from 'react';
+import { useEffect, useRef, ReactNode, type TouchEvent } from 'react';
 import { useLanguage } from '../lib/i18n';
 import { getFilterButtonClasses, getFilterBadgeClasses, type FilterVariant } from '../lib/filterStyles';
+
+const SWIPE_CLOSE_THRESHOLD = 56;
+const SWIPE_SLOP = 8;
 
 interface Category {
     id: string;
@@ -85,16 +88,45 @@ export default function MobileCategorySidebar({
   const tx = useTextTranslation();
     const { t } = useLanguage();
     const sidebarRef = useRef<HTMLDivElement>(null);
+    const backdropRef = useRef<HTMLDivElement>(null);
+    const touchRef = useRef<{
+        startX: number;
+        startY: number;
+        currentX: number;
+        isHorizontal: boolean | null;
+        active: boolean;
+    }>({
+        startX: 0,
+        startY: 0,
+        currentX: 0,
+        isHorizontal: null,
+        active: false,
+    });
 
-    // Lock body scroll when sidebar is open
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
+    const resetDragStyles = () => {
+        if (sidebarRef.current) {
+            sidebarRef.current.style.transform = '';
+            sidebarRef.current.style.transition = '';
+            sidebarRef.current.style.willChange = '';
         }
+        if (backdropRef.current) {
+            backdropRef.current.style.opacity = '';
+            backdropRef.current.style.transition = '';
+        }
+    };
+
+    // Lock body scroll when sidebar is open, preserving prior overflow value
+    useEffect(() => {
+        if (!isOpen) {
+            resetDragStyles();
+            touchRef.current.active = false;
+            touchRef.current.isHorizontal = null;
+            return;
+        }
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
         return () => {
-            document.body.style.overflow = '';
+            document.body.style.overflow = prevOverflow;
         };
     }, [isOpen]);
 
@@ -108,6 +140,62 @@ export default function MobileCategorySidebar({
         }
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [isOpen, onClose]);
+
+    const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+        if (!isOpen || e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        touchRef.current = {
+            startX: touch.clientX,
+            startY: touch.clientY,
+            currentX: touch.clientX,
+            isHorizontal: null,
+            active: true,
+        };
+    };
+
+    const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
+        const state = touchRef.current;
+        if (!state.active || e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        const dx = touch.clientX - state.startX;
+        const dy = touch.clientY - state.startY;
+
+        if (state.isHorizontal === null) {
+            if (Math.abs(dx) < SWIPE_SLOP && Math.abs(dy) < SWIPE_SLOP) return;
+            state.isHorizontal = Math.abs(dx) > Math.abs(dy) && dx < 0;
+            if (state.isHorizontal && sidebarRef.current) {
+                sidebarRef.current.style.transition = 'none';
+                sidebarRef.current.style.willChange = 'transform';
+                if (backdropRef.current) {
+                    backdropRef.current.style.transition = 'none';
+                }
+            }
+        }
+
+        if (!state.isHorizontal) return;
+        state.currentX = touch.clientX;
+        const clampedDx = Math.min(0, dx);
+        if (sidebarRef.current) {
+            sidebarRef.current.style.transform = `translate3d(${clampedDx}px, 0, 0)`;
+        }
+        if (backdropRef.current) {
+            const width = sidebarRef.current?.offsetWidth || 288;
+            backdropRef.current.style.opacity = String(Math.max(0, 1 + clampedDx / width));
+        }
+    };
+
+    const finishTouch = (shouldCloseOnSwipe: boolean) => {
+        const state = touchRef.current;
+        if (!state.active) return;
+        const dx = state.currentX - state.startX;
+        const wasHorizontal = state.isHorizontal === true;
+        touchRef.current.active = false;
+        touchRef.current.isHorizontal = null;
+        resetDragStyles();
+        if (shouldCloseOnSwipe && wasHorizontal && dx < -SWIPE_CLOSE_THRESHOLD) {
+            onClose();
+        }
+    };
 
     const isAllActive = mode === 'settings'
         ? activeCategories.length === 0
@@ -123,18 +211,24 @@ export default function MobileCategorySidebar({
         >
             {/* Backdrop */}
             <div
-                className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                ref={backdropRef}
+                className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm transition-opacity duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:duration-150 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 onClick={onClose}
             />
 
             {/* Sidebar drawer */}
             <div
                 ref={sidebarRef}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={() => finishTouch(true)}
+                onTouchCancel={() => finishTouch(false)}
                 className={`
                     fixed top-0 left-0 bottom-0 z-[70] w-72 flex flex-col
                     bg-slate-950/95 backdrop-blur-xl border-r border-slate-700/50
                     shadow-2xl shadow-black/50
-                    transition-transform duration-300 ease-out
+                    transition-transform duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)]
+                    motion-reduce:transition-none
                     ${isOpen ? 'translate-x-0' : '-translate-x-full'}
                 `}
             >
@@ -145,7 +239,7 @@ export default function MobileCategorySidebar({
                     </h2>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-all"
+                        className="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95"
                         aria-label={tx("Close sidebar")}
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -155,7 +249,7 @@ export default function MobileCategorySidebar({
                 </div>
 
                 {/* Category list */}
-                <div className="overflow-y-auto flex-1 p-4 pb-24 space-y-2">
+                <div className="overflow-y-auto overscroll-contain flex-1 p-4 pb-24 space-y-2">
                     {mode === 'settings' ? (
                         /* Settings: multi-select category pills */
                         <>

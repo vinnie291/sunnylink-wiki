@@ -5,7 +5,8 @@ import { useTextTranslation } from '@/lib/i18n';
 
 import { useState, useEffect, useId, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../lib/i18n';
 import { getModelFleetStat, formatRouteCount, getFleetAttribution, formatDeviceCount } from '../lib/fleetStats';
 import { getVehicleForumUrl } from '../lib/carForum';
@@ -75,10 +76,25 @@ export default function CarDetailView({ vehicle, onClose }: CarDetailViewProps) 
     const currentVehicle = vehicle.variants[selectedVariantIdx] || vehicle.variants[0] || vehicle;
     const panelRef = useRef<HTMLDivElement>(null);
     const titleId = useId();
+    const prefersReducedMotion = useReducedMotion();
+    const [isMobile, setIsMobile] = useState(
+        () => typeof window !== 'undefined' && window.innerWidth < 640
+    );
 
     useEffect(() => {
-        // Send focus into the dialog, and hand it back to whatever opened it.
+        if (typeof window === 'undefined' || !window.matchMedia) return;
+        const mql = window.matchMedia('(max-width: 639px)');
+        const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+        setIsMobile(mql.matches);
+        mql.addEventListener('change', onChange);
+        return () => mql.removeEventListener('change', onChange);
+    }, []);
+
+    useEffect(() => {
+        // Send focus into the dialog, lock background scroll, and hand focus back on close.
         const opener = document.activeElement as HTMLElement | null;
+        const previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
         panelRef.current?.focus();
 
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -107,7 +123,8 @@ export default function CarDetailView({ vehicle, onClose }: CarDetailViewProps) 
         window.addEventListener('keydown', handleKeyDown);
         return () => {
             window.removeEventListener('keydown', handleKeyDown);
-            opener?.focus?.();
+            document.body.style.overflow = previousBodyOverflow;
+            opener?.focus?.({ preventScroll: true });
         };
     }, [onClose]);
 
@@ -116,36 +133,60 @@ export default function CarDetailView({ vehicle, onClose }: CarDetailViewProps) 
     ];
     const currentConfig = configs[selectedConfigIdx] || configs[0];
 
-    return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+    const panelMotionProps = prefersReducedMotion
+        ? {
+            initial: { opacity: 0 },
+            animate: { opacity: 1 },
+            exit: { opacity: 0 },
+            transition: { duration: 0.12 },
+        }
+        : isMobile
+            ? {
+                initial: { y: '100%' },
+                animate: { y: 0 },
+                exit: { y: '100%' },
+                transition: { duration: 0.26, ease: [0.16, 1, 0.3, 1] as const },
+            }
+            : {
+                initial: { opacity: 0, scale: 0.96, y: 12 },
+                animate: { opacity: 1, scale: 1, y: 0 },
+                exit: { opacity: 0, scale: 0.96, y: 12 },
+                transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] as const },
+            };
+
+    if (typeof document === 'undefined') return null;
+
+    return createPortal(
+        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6">
             {/* Backdrop */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0.12 : 0.2 }}
                 onClick={onClose}
                 aria-hidden="true"
                 className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
             />
 
-            {/* Modal Content */}
+            {/* Modal Content / Mobile Bottom Sheet */}
             <motion.div
                 ref={panelRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
                 tabIndex={-1}
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="relative w-full max-w-4xl max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] overflow-hidden bg-slate-900 border border-slate-700 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col outline-none"
+                {...panelMotionProps}
+                className="relative w-full max-w-4xl max-h-[92dvh] sm:max-h-[90dvh] overflow-hidden bg-slate-900 border border-slate-700 border-b-0 sm:border-b rounded-t-3xl rounded-b-none sm:rounded-3xl pb-[env(safe-area-inset-bottom)] overscroll-contain shadow-2xl flex flex-col outline-none"
             >
+                <div aria-hidden="true" className="sm:hidden mx-auto mt-2.5 mb-0.5 h-1.5 w-10 shrink-0 rounded-full bg-slate-700/80" />
+
                 {/* Close Button */}
                 <button
                     type="button"
                     onClick={onClose}
                     aria-label={t('cars.closeDetails') || 'Close car details'}
-                    className="absolute top-6 right-6 p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-100 transition-colors z-10"
+                    className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-100 transition-colors z-10"
                 >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -153,7 +194,7 @@ export default function CarDetailView({ vehicle, onClose }: CarDetailViewProps) 
                 </button>
 
                 {/* Content Header */}
-                <div className="p-6 pr-16 sm:p-8 sm:pr-20 border-b border-slate-800 shrink-0">
+                <div className="pt-3 px-5 pb-4 pr-14 sm:p-8 sm:pr-20 border-b border-slate-800 shrink-0">
                     <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                         <div>
                             <button
@@ -165,7 +206,7 @@ export default function CarDetailView({ vehicle, onClose }: CarDetailViewProps) 
                                 <span>{t('cars.title') || 'Supported Cars'}</span>
                             </button>
                             <div className="text-sm font-bold text-cyan-500 uppercase tracking-widest mb-1">{vehicle.make}</div>
-                            <h2 id={titleId} className="text-4xl font-bold text-slate-100">{vehicle.make} {vehicle.model}</h2>
+                            <h2 id={titleId} className="text-2xl sm:text-4xl font-bold text-slate-100">{vehicle.make} {vehicle.model}</h2>
                             {vehicle.variants.length > 1 ? (
                                 <div className="relative mt-2 inline-block">
                                     <select
@@ -219,7 +260,7 @@ export default function CarDetailView({ vehicle, onClose }: CarDetailViewProps) 
                 </div>
 
                 {/* Scrollable Body */}
-                <div className="p-4 sm:p-8 flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+                <div className="p-4 sm:p-8 flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar [-webkit-overflow-scrolling:touch]">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                         {/* Highlights & Hardware */}
                         <div className="lg:col-span-2 space-y-8">
@@ -552,6 +593,7 @@ export default function CarDetailView({ vehicle, onClose }: CarDetailViewProps) 
                     </div>
                 </div>
             </motion.div>
-        </div>
+        </div>,
+        document.body
     );
 }

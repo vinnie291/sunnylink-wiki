@@ -221,7 +221,7 @@ function WizardDropdown({ value, options, onChange }: { value: string; options: 
         <select
             value={value}
             onChange={e => onChange(e.target.value)}
-            className="cw-select bg-slate-800/40 border border-slate-700/50 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all min-w-[140px] hover:bg-slate-800/60"
+            className="cw-select w-full sm:w-auto sm:min-w-[160px] sm:max-w-[240px] min-w-0 bg-slate-800/40 border border-slate-700/50 rounded-lg px-3 py-2.5 sm:py-2 text-sm text-slate-200 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all hover:bg-slate-800/60"
         >
             {options.map(opt => (
                 <option key={opt} value={opt}><TranslatedText text={opt} /></option>
@@ -276,24 +276,29 @@ function SettingCard({ settingKey, meta, value, onChange, config, isCommunityDef
     }
 
     const sliderStep = meta.step ?? (meta.min !== undefined && meta.max !== undefined && (meta.max - meta.min) <= 2 ? 0.01 : 1);
+    const stacksOnMobile = isDropdown || isSlider;
+    const rawCommunityBadge = t('cw.badge.community') || 'Community';
+    const communityBadgeLabel = rawCommunityBadge.startsWith('★') ? rawCommunityBadge : `★ ${rawCommunityBadge}`;
 
     return (
         <div className={`cw-setting-card rounded-xl border border-slate-700/50 bg-slate-800/40 p-4 ${isAdvanced ? 'border-l-2 border-l-purple-500/50' : ''}`}>
-            <div className="flex items-start justify-between gap-3">
+            <div className={`flex justify-between gap-3 ${stacksOnMobile ? 'flex-col sm:flex-row sm:items-start' : 'items-start'}`}>
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                         <h4 className="text-sm font-semibold text-slate-100"><TranslatedText text={label} /></h4>
                         {isCommunityDefault && (
-                            <span className="cw-badge-community text-[10px] px-1.5 py-0.5 rounded-full font-medium">★ {t('cw.badge.community') || 'Community'}</span>
+                            <span className="cw-badge-community text-[10px] px-1.5 py-0.5 rounded-full font-medium whitespace-nowrap">{communityBadgeLabel}</span>
                         )}
                         {isAdvanced && (
-                            <span className="cw-badge-advanced text-[10px] px-1.5 py-0.5 rounded-full font-medium">{t('cw.badge.advanced') || 'Expert'}</span>
+                            <span className="cw-badge-advanced text-[10px] px-1.5 py-0.5 rounded-full font-medium whitespace-nowrap">{t('cw.badge.advanced') || 'Expert'}</span>
                         )}
                         {meta.warning && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-red-500/20 border border-red-500/30 text-red-400">⚠ {t('toggles.warning') || 'Warning'}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-red-500/20 border border-red-500/30 text-red-400 whitespace-nowrap">⚠ {t('toggles.warning') || 'Warning'}</span>
                         )}
                     </div>
-                    <p className="text-xs text-slate-400 mt-1 leading-relaxed line-clamp-2"><TranslatedText text={desc} /></p>
+                    {desc && (
+                        <p className="text-xs text-slate-400 mt-1 leading-relaxed line-clamp-2"><TranslatedText text={desc} /></p>
+                    )}
 
                     {expanded && (
                         <div className="mt-3 space-y-2 animate-fade-in">
@@ -316,12 +321,16 @@ function SettingCard({ settingKey, meta, value, onChange, config, isCommunityDef
                         </div>
                     )}
 
-                    <button onClick={() => setExpanded(!expanded)} className="text-[11px] text-cyan-500 hover:text-cyan-400 mt-1.5 transition-colors">
+                    <button
+                        type="button"
+                        onClick={() => setExpanded(!expanded)}
+                        className="text-[11px] text-cyan-500 hover:text-cyan-400 mt-1.5 py-1 whitespace-nowrap transition-colors cursor-pointer"
+                    >
                         <TranslatedText text={expanded ? (t('cw.lessInfo') || '▲ Less info') : (t('cw.moreInfo') || '▼ More info')} />
                     </button>
                 </div>
 
-                <div className="flex-shrink-0">
+                <div className={stacksOnMobile ? 'w-full sm:w-auto sm:flex-shrink-0' : 'flex-shrink-0'}>
                     {isBool && (
                         <WizardToggle value={boolVal} onChange={v => onChange(settingKey, v ? 'True' : 'False')} />
                     )}
@@ -329,7 +338,7 @@ function SettingCard({ settingKey, meta, value, onChange, config, isCommunityDef
                         <WizardDropdown value={String(value)} options={meta.options} onChange={v => onChange(settingKey, v)} />
                     )}
                     {isSlider && (
-                        <div className="w-[180px]">
+                        <div className="w-full sm:w-[180px]">
                             <WizardSlider
                                 value={Number(value)}
                                 min={meta.min ?? 0} max={meta.max ?? 100}
@@ -408,7 +417,7 @@ function WelcomeStep({ onNext, syncedCarSummary }: { onNext: () => void; syncedC
                 <button
                     type="button"
                     onClick={onNext}
-                    className="w-full sm:w-auto min-h-12 px-8 py-3 rounded-xl font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-950/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                    className="w-full sm:w-auto min-h-12 px-8 py-3 rounded-xl font-semibold text-sm active:scale-[0.98] transition-[color,background-color,transform] inline-flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-950/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
                 >
                     <span><TranslatedText text={"Get Started →"} /></span>
                 </button>
@@ -560,7 +569,7 @@ function CarStep({
                             <button
                                 key={d.value}
                                 type="button"
-                                className={`cw-segmented-btn ${config.device === d.value ? 'active' : ''}`}
+                                className={`cw-segmented-btn active:scale-[0.98] transition-transform ${config.device === d.value ? 'active' : ''}`}
                                 onClick={() => onChange('device', d.value)}
                             >
                                 <span><TranslatedText text={d.label} /></span>
@@ -584,7 +593,7 @@ function CarStep({
             </div>
 
             <div className="flex justify-between max-w-xl mx-auto">
-                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 transition-all">
+                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 active:scale-[0.98] transition-all">
                     {t('cw.nav.back') || '← Back'}
                 </button>
                 <button 
@@ -593,7 +602,7 @@ function CarStep({
                     className={`px-8 py-2.5 rounded-xl font-semibold text-sm transition-all ${
                         !config.make || !String(config.model || '').trim()
                         ? 'bg-slate-700 text-slate-400 cursor-not-allowed opacity-50'
-                        : 'bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20'
+                        : 'bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20 active:scale-[0.98]'
                     }`}
                 >
                     {t('cw.nav.next') || 'Next →'}
@@ -682,11 +691,11 @@ function SettingsStep({
             </div>
 
             <div className="flex justify-between max-w-2xl mx-auto">
-                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 transition-all">
+                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 active:scale-[0.98] transition-all">
                     {t('cw.nav.back') || '← Back'}
                 </button>
                 <button onClick={onNext}
-                    className="px-8 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20 transition-all">
+                    className="px-8 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition-all">
                     {t('cw.nav.next') || 'Next →'}
                 </button>
             </div>
@@ -822,11 +831,11 @@ function ReviewStep({
             </div>
 
             <div className="flex justify-between max-w-2xl mx-auto pt-4">
-                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 transition-all">
+                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 active:scale-[0.98] transition-all">
                     {t('cw.nav.back') || '← Back'}
                 </button>
                 <button onClick={onNext}
-                    className="px-8 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20 transition-all">
+                    className="px-8 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition-all">
                     {t('cw.nav.next') || 'Next: Export →'}
                 </button>
             </div>
@@ -918,7 +927,7 @@ function ExportStep({ config, onBack, onRestart }: { config: ConfigValues; onBac
             {/* Action buttons */}
             <div className="max-w-2xl mx-auto flex flex-col sm:flex-row gap-3 flex-wrap justify-center">
                 <button onClick={handleDownload}
-                    className="px-8 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2">
+                    className="px-8 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:from-cyan-400 hover:to-cyan-500 shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
                     ⬇️ {t('cw.export.download') || 'Download JSON Config'}
                 </button>
             </div>
@@ -965,11 +974,11 @@ function ExportStep({ config, onBack, onRestart }: { config: ConfigValues; onBac
 
             {/* Navigation */}
             <div className="flex justify-between max-w-2xl mx-auto">
-                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 transition-all">
+                <button onClick={onBack} className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 active:scale-[0.98] transition-all">
                     {t('cw.nav.back') || '← Back'}
                 </button>
                 <button onClick={onRestart}
-                    className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 transition-all">
+                    className="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-100 border border-slate-700 hover:border-slate-500 active:scale-[0.98] transition-all">
                     🔄 {t('cw.nav.startOver') || 'Start Over'}
                 </button>
             </div>
@@ -1245,28 +1254,34 @@ export default function ConfigWizard() {
         });
     }, [enforceDependencies]);
 
+    const scrollToWizardTop = useCallback(() => {
+        if (typeof window === 'undefined') return;
+        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }, []);
+
     const goNext = useCallback(() => {
         const idx = activeSteps.findIndex(s => s.id === currentStepId);
         if (idx < activeSteps.length - 1) {
             setCurrentStepId(activeSteps[idx + 1].id);
-            containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            scrollToWizardTop();
         }
-    }, [activeSteps, currentStepId]);
+    }, [activeSteps, currentStepId, scrollToWizardTop]);
 
     const goBack = useCallback(() => {
         const idx = activeSteps.findIndex(s => s.id === currentStepId);
         if (idx > 0) {
             setCurrentStepId(activeSteps[idx - 1].id);
-            containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            scrollToWizardTop();
         }
-    }, [activeSteps, currentStepId]);
+    }, [activeSteps, currentStepId, scrollToWizardTop]);
 
     const restart = useCallback(() => {
         setCurrentStepId('welcome');
         setConfig({ ...DEFAULT_CONFIG });
         setCommunityKeys(new Set());
-        containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, []);
+        scrollToWizardTop();
+    }, [scrollToWizardTop]);
 
     // Setting keys per step
     const expertKeys = ['UseMetricUnits', 'QuietMode', 'Language', 'OnroadUploads', 'AlwaysOnDriverMonitor', 'RecordUploadDriverCamera', 'RecordUploadMicAudio', 'GsmApn', 'GsmRoaming', 'QuickBoot', 'DisablePowerDown', 'AlphaLongitudinal', 'DisableUpdates', 'EnableSsh', 'EnableAdb'];
@@ -1287,7 +1302,7 @@ export default function ConfigWizard() {
             {/* Advanced mode toggle (after welcome) */}
             {currentStepId !== 'welcome' && currentStepId !== 'export' && (
                 <div className="flex justify-between items-center max-w-2xl mx-auto px-4 md:px-0">
-                    <button onClick={restart} className="text-xs font-semibold text-red-500 hover:text-red-400 transition-colors flex items-center gap-1.5 py-1">
+                    <button onClick={restart} className="text-xs font-semibold text-red-500 hover:text-red-400 active:scale-[0.98] transition-[color,transform] flex items-center gap-1.5 py-1">
                         <RefreshCw className="w-3.5 h-3.5" />
                         {t('cw.reset') || 'Reset Config'}
                     </button>

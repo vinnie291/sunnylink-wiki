@@ -18,6 +18,7 @@ import MyCarSelector from './MyCarSelector';
 import { useViewMode } from '../hooks/useViewMode';
 import { useStickySearch } from '../hooks/useStickySearch';
 import { useDesktopSidebarSticky } from '../hooks/useDesktopSidebarSticky';
+import { useProgressiveList } from '../hooks/useProgressiveList';
 import { useLanguage } from '../lib/i18n';
 import { SYMPTOM_SEARCH_EXAMPLES } from '../lib/symptomSearch';
 
@@ -57,9 +58,6 @@ interface SettingsDatabaseProps {
     selectedVehicle: string | null;
 }
 
-// Ensure all settings render in SSR HTML for SEO / AI crawlers
-const INITIAL_RENDER_COUNT = 200;
-
 /**
  * A default of `''` is as absent as `null` — text settings such as GSM APN and
  * GitHub Username ship empty — so both render as N/A rather than a blank cell.
@@ -93,7 +91,6 @@ export default function SettingsDatabase({
     const { t } = useLanguage();
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [sortBy, setSortBy] = useState<string>('name-asc');
-    const [renderCount, setRenderCount] = useState(INITIAL_RENDER_COUNT);
     const [expandedListKey, setExpandedListKey] = useState<string | null>(highlightedKey);
     const [prevHighlightedKey, setPrevHighlightedKey] = useState<string | null>(highlightedKey);
 
@@ -133,18 +130,22 @@ export default function SettingsDatabase({
     }, [filteredSettings, sortBy, searchQuery]);
 
 
-    // Progressive rendering: render first batch immediately, rest after idle
-    useEffect(() => {
-        const resetId = requestAnimationFrame(() => {
-            setRenderCount(sortedSettings.length <= INITIAL_RENDER_COUNT ? INITIAL_RENDER_COUNT : sortedSettings.length);
-        });
+    const highlightedIndex = useMemo(() => {
+        if (!highlightedKey) return -1;
+        return sortedSettings.findIndex((s) => s.key === highlightedKey);
+    }, [sortedSettings, highlightedKey]);
 
-        return () => cancelAnimationFrame(resetId);
-    }, [sortedSettings.length, sortBy, searchQuery, activeCategories]);
-
-    const visibleSettings = useMemo(() => {
-        return sortedSettings.slice(0, renderCount);
-    }, [sortedSettings, renderCount]);
+    const listResetKey = `${searchQuery}|${activeCategories.join(',')}|${sortBy}|${selectedVehicle ?? ''}`;
+    const {
+        visibleItems: visibleSettings,
+        hasMore: hasMoreSettings,
+        loadMoreRef,
+    } = useProgressiveList(sortedSettings, {
+        initialCount: 18,
+        batchSize: 24,
+        mustIncludeIndex: highlightedIndex,
+        resetKey: listResetKey,
+    });
 
     const handleSort = (key: 'name' | 'category') => {
         // Toggle logic for table headers
@@ -270,10 +271,10 @@ export default function SettingsDatabase({
                 <div ref={sentinelRef} className="lg:hidden h-0" />
 
                 {/* Mobile Filters - Sticky only after scrolling past natural position */}
-                {/* Once it sticks, the bar rises into the row with the language, theme and
-                    search buttons — the space the referral buttons vacate on scroll. */}
-                <div className={`lg:hidden -mx-4 px-4 pb-4 space-y-3 mb-6 transition-all duration-300 sticky z-20 ${isSticky ? 'top-3 sm:top-8' : 'top-16 sm:top-24'}`}>
-                    <div className="flex items-center gap-2 transition-all duration-300" style={isSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
+                {/* Once it sticks, the bar rises into a frosted top-0 band shared with the
+                    language, theme and search buttons — the space the referral buttons vacate on scroll. */}
+                <div className={`lg:hidden -mx-4 px-4 mb-6 sticky z-20 ${isSticky ? 'top-0 pt-3 sm:pt-8 pb-3 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/60 shadow-sm' : 'top-16 sm:top-24 pb-4'}`}>
+                    <div className="flex items-center gap-2" style={isSticky ? { paddingLeft: 'max(0px, calc(var(--global-controls-right, 148px) - 4px))' } : undefined}>
                         <div className="flex-1 min-w-0">
                             <SearchFilter
                                 compact
@@ -290,14 +291,18 @@ export default function SettingsDatabase({
                             </div>
                         )}
                     </div>
-                    <div className={`transition-all duration-300 overflow-hidden ${effectiveIsSticky ? 'max-h-0 opacity-0 pointer-events-none' : 'max-h-[500px] opacity-100'}`}>
-                        <CategoryFilter
-                            categories={categoryMeta}
-                            activeCategories={activeCategories}
-                            onToggleCategory={onToggleCategory}
-                            onClearAll={onClearCategories}
-                            collapsible={true}
-                        />
+                    <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${effectiveIsSticky ? 'grid-rows-[0fr] opacity-0 pointer-events-none' : 'grid-rows-[1fr] opacity-100'}`}>
+                        <div className="overflow-hidden">
+                            <div className="pt-3">
+                                <CategoryFilter
+                                    categories={categoryMeta}
+                                    activeCategories={activeCategories}
+                                    onToggleCategory={onToggleCategory}
+                                    onClearAll={onClearCategories}
+                                    collapsible={true}
+                                />
+                            </div>
+                        </div>
                     </div>
                 </div >
                 {/* Car-First Tools Strip (horizontal scroll on mobile so settings stay above the fold) */}
@@ -405,7 +410,8 @@ export default function SettingsDatabase({
 
                 {
                     sortedSettings.length > 0 ? (
-                        viewMode === 'list' ? (
+                        <>
+                            {viewMode === 'list' ? (
                             <>
                                 {/* List view - desktop only */}
                                 <div className="hidden md:block bg-slate-900/50 rounded-2xl border border-slate-800 overflow-hidden">
@@ -548,7 +554,9 @@ export default function SettingsDatabase({
                                     );
                                 })}
                             </div>
-                        )
+                        )}
+                        {hasMoreSettings && <div ref={loadMoreRef} aria-hidden="true" className="h-1" />}
+                        </>
                     ) : (
                         <EmptyState
                             searchQuery={searchQuery}
