@@ -24,12 +24,12 @@
             "正值將汽車移向車道左側。",
             "負值會將汽車移向車道右側。"
           ],
-          "userNote": "預設 0.00。如果您感覺汽車向左或向右行駛太遠，請進行調整。社羣提示：如果在 Comma 4 上使用 Down to Ride v6 等模型並遇到「行駛距離目前車道右邊界太近」的情況，請嘗試使用 -0.05 到 -0.10 的偏移量。",
-          "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
-          "sourceLabel": "sunnypilot models.yaml (master)",
-          "lastHumanVerified": "2026-12-21"
+          "userNote": "默认 0.00 米（范围 -0.35 至 +0.35 米，步长 0.01 米）。从 v2026.003.000（PR #1813）起，comma 3X 设备端和 sunnylink 均可直接调整摄像头偏移。若支架变动请先重置校准。",
+          "deviceAvailability": "full",
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "Blendful",
@@ -37,12 +37,12 @@
           "type": "toggle",
           "default": false,
           "description": "車道線清楚時，在模型轉向上加入輕微的車道置中修正，遇到障礙物時減少介入。僅適用於已啟用的自訂模型；預設模型不可用。",
-          "userNote": "10 月 29 日透過 PR #2073 合併至 sunnypilot master。這是 Alpha 功能，尚未包含於最新標籤版本 v2026.002.002。",
-          "deepDive": "來源： https://github.com/sunnypilot/sunnypilot/pull/2073; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml. 已於 2026 年 10 月 31 日檢查 master 及開發分支狀態。",
-          "branchStatus": "master (alpha)",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2073",
-          "sourceLabel": "sunnypilot PR #2073",
-          "lastHumanVerified": "2026-10-31"
+          "userNote": "已在 v2026.003.000 中正式发布（默认关闭）。适用于包括 Chronos 在内的所有非默认模型，在屏幕上显示蓝色车道中心带并自动避让障碍物。",
+          "deepDive": "来源：PR #2073 及 v2026.003.000 发布说明。在起亚 Niro EV 仿真测试中，平均横向误差从 19 厘米降至 9 厘米，同时能自然避让停放车辆和弯道。",
+          "branchStatus": "v2026.003.000 (alpha)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
+          "sourceLabel": "sunnypilot models.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "LaneTurnDesire",
@@ -57,7 +57,7 @@
           ],
           "userNote": "啓用可在交叉路口實現更平穩的低速轉彎。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
           "sourceLabel": "sunnypilot models.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -84,7 +84,7 @@
           ],
           "userNote": "僅當啓用“使用車道轉彎需求”和“顯示高級控制”時纔會出現。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
           "sourceLabel": "sunnypilot models.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -151,7 +151,7 @@
           "deepDive": "測量命令轉向角和實際車輪運動之間的延遲，然後調整預測進行補償。",
           "userNote": "保持開啓以獲得最佳轉向響應。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
           "sourceLabel": "sunnypilot models.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -171,7 +171,7 @@
           "warning": "僅當禁用“實時學習轉向延遲”並啓用“顯示高級控制”時纔會出現。",
           "userNote": "僅當禁用實時學習轉向延遲時才進行修改。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/models.yaml",
           "sourceLabel": "sunnypilot models.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -212,7 +212,7 @@
           "useCase": "如果您希望設備默認以配置/維護模式啓動，請設置爲 Offroad。",
           "userNote": "此設置在重新啓動後仍然存在。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
           "sourceLabel": "sunnypilot device.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -226,7 +226,7 @@
           "useCase": "根據您所在地區的測量系統進行設置。",
           "userNote": "如果您喜歡公制單位，請啓用。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
           "sourceLabel": "sunnypilot toggles.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -240,7 +240,7 @@
           "useCase": "減少非關鍵音頻以獲得更安靜的駕駛體驗，同時保持安全警報處於活動狀態。",
           "userNote": "可以在駕駛時切換。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
           "sourceLabel": "sunnypilot device.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -254,7 +254,7 @@
           "useCase": "禁用以節省按流量計費或有限數據連接的帶寬。",
           "userNote": "默認啓用。如果使用按流量計費的移動熱點，請禁用。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
           "sourceLabel": "sunnypilot device.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -274,7 +274,7 @@
           "useCase": "選擇您喜歡的顯示語言。",
           "userNote": "選擇您喜歡的界面語言。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
           "sourceLabel": "sunnypilot device.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -292,7 +292,7 @@
           ],
           "userNote": "更改此開關需要設備處於停車模式狀態。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
           "sourceLabel": "sunnypilot toggles.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -310,7 +310,7 @@
           ],
           "userNote": "更改此開關需要設備處於停車模式狀態。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
           "sourceLabel": "sunnypilot toggles.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -324,7 +324,7 @@
           "useCase": "使用移動熱點或蜂窩連接時監控數據消耗。",
           "userNote": "保持打開狀態以跟蹤按流量計費的連接上的數據使用情況。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -342,7 +342,7 @@
           ],
           "warning": "可能會產生漫遊費。除非旅行，否則請保留 OFF。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -356,7 +356,7 @@
           "useCase": "爲您的移動運營商配置自定義 APN 設置。",
           "userNote": "僅當您的運營商需要特定的 APN 設置時才進行修改。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -429,7 +429,7 @@
           ],
           "userNote": "默認 30 小時。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/device.yaml",
           "sourceLabel": "sunnypilot device.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -443,7 +443,7 @@
           "useCase": "長時間離開車輛時請快速關閉電源。",
           "userNote": "用於立即關閉而不是等待超時。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -483,7 +483,7 @@
           "useCase": "鏈接您的 GitHub 帳戶以進行自定義分叉管理。",
           "userNote": "推送自定義更改或訪問私有分叉時需要。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -497,7 +497,7 @@
           "useCase": "保留特定的駕駛記錄以供證據或審查。",
           "userNote": "如果您需要保存特定驅動器作爲證據，則非常有用。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -521,7 +521,7 @@
           "description": "當前軟件版本哈希。",
           "userNote": "只讀。對於錯誤報告很有用。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -545,7 +545,7 @@
           "description": "當前 git 分支名稱。",
           "userNote": "只讀。顯示您正在運行哪個分支（例如“dev”、“release”）。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -557,7 +557,7 @@
           "description": "系統空閒時間（以秒爲單位）。",
           "userNote": "只讀。顯示設備在停車時已開啓的時間。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -581,7 +581,7 @@
           "description": "記錄的路線總數。",
           "userNote": "只讀。顯示已記錄的驅動器數量。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -593,7 +593,7 @@
           "description": "當前提交的日期。",
           "userNote": "只讀。顯示當前版本的構建時間。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -605,7 +605,7 @@
           "description": "會話駕駛時間（以秒爲單位）。",
           "userNote": "只讀。顯示當前會話的總駕駛時間。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -732,7 +732,7 @@
           "warning": "更改此開關需要設備處於停車模式狀態。需要重新啓動才能使更改生效。",
           "userNote": "保持 ON 即可正常運行。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
           "sourceLabel": "sunnypilot toggles.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -751,12 +751,12 @@
           ],
           "deepDive": "激活時，縱向 MPC 被世界模型中的 E2E 規劃取代。",
           "warning": "需要縱向控制。不適用於使用原廠自適應巡航控制系統的車輛。",
-          "userNote": "需要縱向控制。",
+          "userNote": "在 v2026.003.000（openpilot 1.0）中已结束测试并更名为 Autospeed，当 sunnypilot 控制纵向时始终开启。此开关仅适用于 v2026.002.x 及更早版本。",
           "deviceAvailability": "full",
-          "branchStatus": "v2026.002.004 (check master)",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.002.004/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
-          "sourceLabel": "sunnypilot cruise.yaml (v2026.002.004)",
-          "lastHumanVerified": "2026-12-22"
+          "branchStatus": "Removed in v2026.003.000 (replaced by Autospeed)",
+          "sourceUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243",
+          "sourceLabel": "sunnypilot v2026.003.000 release notes",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "DrivingPersonality",
@@ -769,18 +769,18 @@
           ],
           "default": "Standard",
           "helpText": "放鬆 = 更大的差距，標準 = 平衡，激進 = 更緊密的跟隨",
-          "description": "控制 sunnypilot 跟隨前方車輛的緊密程度以及加速和制動的積極程度。",
+          "description": "推荐使用 Standard。Aggressive 跟车更近且加减速更果断。Relaxed 与 Standard 保持相同跟车距离，但加速更柔和并遵循模型节奏。",
           "useCase": "定製駕駛感覺 - 放鬆以確保安全，積極進取以跟上交通。",
           "tradeoffs": [
             "在走走停停的交通中，激進模式可能會讓人感到不安全。",
             "放鬆模式可能會因爲車距過大而讓後面的司機感到沮喪。"
           ],
-          "userNote": "需要縱向控制。 “標準”是默認值。",
+          "userNote": "需要纵向控制。v2026.003.000（openpilot 1.0）更新：Relaxed 跟随模型节奏，Standard 和 Aggressive 在开阔道路上加速更快。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
-          "sourceLabel": "sunnypilot cruise.yaml (master)",
-          "lastHumanVerified": "2026-12-22"
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "LaneDepartureWarnings",
@@ -795,7 +795,7 @@
           ],
           "userNote": "對於長途高速公路駕駛保持警覺很有用。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
           "sourceLabel": "sunnypilot toggles.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -813,7 +813,7 @@
           ],
           "userNote": "如果您希望能夠在不取消轉向的情況下幫助汽車加速，請保留 OFF。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -831,7 +831,7 @@
           ],
           "userNote": "即使駕駛輔助功能關閉，也能監控駕駛員的注意力。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/toggles.yaml",
           "sourceLabel": "sunnypilot toggles.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -849,7 +849,7 @@
           ],
           "warning": "會耗盡汽車電池。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -868,7 +868,7 @@
           "userNote": "如果您找到自己喜歡的版本並且不想更改它，請使用它。已知問題 #2020：在點擊“立即安裝”之前啓動點火可能會放棄準備好的更新。停車時安裝，並在開始點火之前完成安裝/重新啓動。如果提示消失，請使用不限流量的 Wi-Fi 返回停車模式狀態，並讓更新程序再次獲取/準備；按流量計費的連接可能會延遲恢復。",
           "deviceAvailability": "config-hidden",
           "deepDive": "開放問題諮詢，未確認修復：https://github.com/sunnypilot/sunnypilot/issues/2020.",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/software.yaml",
           "sourceLabel": "sunnypilot software.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -896,7 +896,7 @@
           "deepDive": "將橫向控制狀態機與縱向巡航狀態分開。即使“巡航”狀態變爲“禁用”，MADS 仍保持“活動”狀態。公開提案：https://github.com/sunnypilot/sunnypilot/pull/2031 和 https://github.com/sunnypilot/sunnypilot/pull/2039.",
           "userNote": "至關重要。這是Sunnypilot的核心功能。繼續。制動保持行爲正在開發中：PR #2031 建議在制動已保持時暫停 MADS，PR #2039 建議在制動保持期間阻止 Honda 接合。不要假設任何一個提案都包含在您的構建中。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -924,12 +924,12 @@
             "可能會讓那些希望剎車時轉向停止的新用戶感到驚訝。",
             "有意改變車道時需要更多注意超控轉向。"
           ],
-          "userNote": "設置爲“保持活動”可在手動制動時保持車道居中。",
+          "userNote": "v2026.003.000（PR #1871）修复：Pause 模式不再在静止时重新启用转向，踩住刹车时也不再触发接管警报。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
-          "sourceLabel": "sunnypilot steering.yaml (master)",
-          "lastHumanVerified": "2026-12-22"
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "MadsMainCruiseAllowed",
@@ -946,7 +946,7 @@
           ],
           "userNote": "保持開啓。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -966,7 +966,7 @@
           "useCase": "簡化激活 - 一鍵按下即可實現速度控制和轉向。",
           "userNote": "方便一鍵激活。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -987,7 +987,7 @@
           "deepDive": "報告的設置和數據：https://github.com/sunnypilot/sunnypilot/issues/2019. UI 防護：https://github.com/sunnypilot/sunnypilot/pull/1863.",
           "userNote": "需要適用於車輛的訓練模型和扭矩式轉向；不支持角度式轉向車輛。請在停車時配置。NNLC 與 Enforce Torque Control 互斥。問題 #2019 報告了一套 Prius Prime/Chestnut 配置的低速振盪，並不能證明所有車輛都有此問題。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/1863",
           "sourceLabel": "sunnypilot PR #1863",
           "lastHumanVerified": "2026-12-21"
@@ -1007,12 +1007,12 @@
             "由於模式切換，使得評估特定模型變得更加困難。"
           ],
           "deepDive": "移除依據：https://github.com/sunnypilot/sunnypilot/pull/2056。請保留舊版本脈絡，不要假設各分支行為相同。",
-          "userNote": "master 已於 10 月 16 日透過 PR #2056 移除 DEC。檢查的 dev 也已移除，staging 則保留。使用舊設定前請查閱分支與版本說明。",
+          "userNote": "已在 v2026.003.000 中移除。openpilot 1.0 用 Autospeed 取代了实验模式和 DEC，在 sunnypilot 控制纵向时始终开启。仅存在于 v2026.002.x 及更早版本。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "Legacy (removed on master/dev/staging; present in v2026.002.004)",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2056",
-          "sourceLabel": "sunnypilot PR #2056",
-          "lastHumanVerified": "2026-12-21"
+          "branchStatus": "Removed in v2026.003.000 (replaced by Autospeed)",
+          "sourceUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243",
+          "sourceLabel": "sunnypilot v2026.003.000 release notes",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "EnforceTorqueControl",
@@ -1023,7 +1023,7 @@
           "useCase": "對於對直接扭矩命令比角度命令響應更好的車輛。",
           "userNote": "如果使用 NNLC，通常保留 OFF。在 sunnypilot 2026.002+ 中，強制扭矩控制和 NNLC 是互斥的。啓用其中一個會禁用另一個。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1042,7 +1042,7 @@
           ],
           "userNote": "當您駕駛更多時，保持開啓以獲得更好的性能。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1065,7 +1065,7 @@
           ],
           "warning": "謹慎使用；允許更快的學習，但可能有更狂野的價值。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1083,7 +1083,7 @@
           ],
           "warning": "僅限高級。除非您瞭解汽車的具體物理特性，否則請勿觸摸。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004 (check device UI)",
+          "branchStatus": "v2026.003.000 (check device UI)",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages",
           "sourceLabel": "sunnypilot settings UI (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1112,7 +1112,7 @@
           "userNote": "默認 0.10。更喜歡 0.01 的小變化。問題 #1847 報告 sunnylink 以粗略的 0.1 步長公開 TorqueParamsOverrideFriction，儘管需要更精細的十進制輸入。每次更改後檢查顯示和保存的值；不要假設每個 UI 都使用 0.01 增量。",
           "deviceAvailability": "config-hidden",
           "deepDive": "摩擦步進問題：https://github.com/sunnypilot/sunnypilot/issues/1847. 該報告涉及TorqueParamsOverrideFriction；本目錄使用 ManualTuneFriction 作爲其現有的摩擦條目。",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1122,11 +1122,11 @@
           "label": "扭矩控制調節版本",
           "type": "dropdown",
           "options": [
-            "Default",
+            "Default (v1.0)",
             "v1.0",
             "v0.0"
           ],
-          "default": "Default",
+          "default": "Default (v1.0)",
           "description": "在基於扭矩的轉向控制器的不同數學調整配置文件之間進行選擇。這些版本代表了 sunnypilot 如何計算轉向扭矩並將其應用到車輛機架的不同迭代。",
           "useCase": "解決彎道上的“乒乓”（迂迴）或“懶惰”轉向問題。 v0.0 是一個廣泛報道的社羣修復程序，用於解決與新的縱向/橫向邏輯相沖突的車輛的穩定性問題。",
           "tradeoffs": [
@@ -1135,12 +1135,12 @@
             "需要重置：切換版本會重置該控制器的“自調整”學習進度。"
           ],
           "deepDive": "該切換開關在 v0.0 和 v1.0 之間切換扭矩控制器的邏輯。 v1.0 是現代 openpilot 的標準化“扭矩”控制器，而 v0.0 保留了一些較舊的轉向固件仍需要穩定性的傳統數學模型。大多數用戶應保留默認值，除非排除橫向穩定性問題。",
-          "userNote": "社羣提示：如果您的汽車在車道上振盪或感覺不穩定，請先嚐試切換到 v1.0，如果問題仍然存在，則再切換到 v0.0。最好在啓用“自我調整”的情況下使用；允許行駛 20 英里以上，以便系統在更改後完全校準。",
+          "userNote": "v2026.003.000 更新：v1.0 现为默认扭矩控制调校版本（仍保留 v0.0 作为备选）。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
-          "sourceLabel": "sunnypilot steering.yaml (master)",
-          "lastHumanVerified": "2026-12-22"
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "BlinkerMinLateralControlSpeed",
@@ -1152,7 +1152,7 @@
           "useCase": "防止在交叉路口慢速轉彎時發生轉向打架。",
           "userNote": "防止車輪在交叉路口慢速轉彎時與您發生衝突。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1170,7 +1170,7 @@
           ],
           "userNote": "想要在變道過程中完全控制的駕駛員的首選。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1192,12 +1192,12 @@
             "對於某些用戶來說，動態可能會讓人感覺過於激進。",
             "可能會影響燃油效率。"
           ],
-          "userNote": "“動態”可以修復經濟/正常模式下加速緩慢的問題。",
+          "userNote": "适用于启用 Alpha 纵向控制的现代/起亚/捷尼赛思车型。v2026.003.000 用更简洁的纵向调校取代了旧版 Dynamic 调校，并为起亚 Optima 混动改款新增 Alpha 纵向控制。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
-          "sourceLabel": "sunnypilot vehicle.yaml (master)",
-          "lastHumanVerified": "2026-12-22"
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "TeslaCoopSteering",
@@ -1209,7 +1209,7 @@
           "deepDive": "啓用“扭矩混合”，系統與您的輸入混合，以獲得更直觀、更溫和的體驗。允許在沒有巡航控制的情況下激活轉向（MADS）。",
           "userNote": "車輛專用：僅適用於 Tesla 車輛。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
           "sourceLabel": "sunnypilot vehicle.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1233,7 +1233,7 @@
           "userNote": "官方推薦範圍：2.3 - 2.7 m/s²，適用於大多數轎車和跨界車。",
           "safetyLevel": "safe",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1250,6 +1250,57 @@
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2029",
           "sourceLabel": "sunnypilot PR #2029",
           "lastHumanVerified": "2026-12-22"
+        },
+        {
+          "key": "LateralJerkTorqueController",
+          "type": "toggle",
+          "default": false,
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27",
+          "label": "横向加加速度扭矩控制器",
+          "description": "前瞻规划的转向路径以减少突兀修正，使方向盘在过弯时更顺滑。支持与 Self-Tune 和自定义调校配合使用。",
+          "useCase": "在扭矩转向车型上获得更平顺柔和的过弯方向盘动作。",
+          "userNote": "v2026.003.000 新增（PR #693，默认关闭）。需要启用 Enforce Torque Lateral Control，且与 NNLC 互斥。请在离线停车时配置。"
+        },
+        {
+          "key": "BlinkerLateralReengageDelay",
+          "type": "slider",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "unit": "seconds",
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27",
+          "label": "转向灯结束后恢复延迟",
+          "description": "转向灯关闭后横向控制重新介入前的延迟时间。",
+          "useCase": "手动转弯结束后留出 0–10 秒缓冲时间以便回正方向盘。",
+          "userNote": "仅在启用“打转向灯时暂停横向控制”后可用，范围 0–10 秒（步长 1 秒）。"
+        },
+        {
+          "key": "TeslaMadsScreenButton",
+          "type": "dropdown",
+          "options": [
+            "Off",
+            "3-Finger",
+            "4-Finger",
+            "5-Finger"
+          ],
+          "default": "Off",
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27",
+          "label": "Tesla：MADS 屏幕激活",
+          "description": "在中控屏上使用多指按压切换 MADS。启用后可使用完整 MADS 功能，选择更多指数量可减少误触。",
+          "useCase": "在保留快捷切换 MADS 的同时防止在特斯拉中控屏上误触三指手势。",
+          "userNote": "v2026.003.000 新增（PR #1808）。默认关闭，可选 3/4/5 指。设为关闭会将 MADS 设置重置为默认值。"
         }
       ]
     },
@@ -1275,7 +1326,7 @@
           "deepDive": "根據模型路徑計算預計橫向加速度。降低速度以將橫向 G 力保持在約 0.3g 以下。",
           "userNote": "該功能僅在 sunnypilot 主動控制車輛縱向控制時可用。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1293,7 +1344,7 @@
           ],
           "userNote": "良好的備份，但 Vision 通常更快/反應更快。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1319,7 +1370,7 @@
           "deepDive": "當前源碼中的模式 0–3 爲 Off、Information、Warning、Assist。設備參數爲 SpeedLimitMode；此維基保留原有目錄鍵。來源：https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
           "userNote": "Assist 並非無條件自動更改 SET 的模式。根據車輛配置和速度，限速變化可能需要巡航按鈕確認。PR #2042 提議爲採用 openpilot 縱向控制和非 PCM 巡航的 Honda City 7G 增加可選的地圖 Auto SET 模式。該提案仍開放且未合併，實際儀表盤驗證尚未完成。來源：https://github.com/sunnypilot/sunnypilot/pull/2042",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/selfdrive/controls/lib/speed_limit/common.py",
           "sourceLabel": "sunnypilot speed_limit/common.py",
           "lastHumanVerified": "2026-12-21"
@@ -1346,7 +1397,7 @@
           ],
           "userNote": "在美國，“地圖數據優先”通常是最準確的。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1365,7 +1416,7 @@
           "useCase": "固定超速；比例調整的百分比。",
           "userNote": "設置爲“固定”以保持一致的超速。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1382,7 +1433,7 @@
           "deviceAvailability": "config-hidden",
           "min": -30,
           "max": 30,
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1409,7 +1460,7 @@
           ],
           "userNote": "“微移”是默認且最安全的選項。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1430,7 +1481,7 @@
           "useCase": "當車輛位於您的盲點時，防止嘗試變道。",
           "userNote": "僅當您的車輛支持 BSM 並且“自動變道”未設置爲“關閉”或“微移”時纔會出現。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1445,7 +1496,7 @@
           "useCase": "自動減速高速公路出口匝道建議速度。",
           "userNote": "爲了安全而在出口匝道上保持開啓狀態。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1459,7 +1510,7 @@
           "useCase": "微調速度調整 - 小敲擊以提高精度。",
           "userNote": "將短按自定義爲 ±1，長按自定義爲 ±5。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1483,7 +1534,7 @@
           "useCase": "微調小速度調整。",
           "userNote": "設置快速點擊巡航按鈕的速度變化。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1510,7 +1561,7 @@
             "5",
             "10"
           ],
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
           "sourceLabel": "sunnypilot cruise.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1522,12 +1573,12 @@
           "default": false,
           "description": "增強的巡航按鈕邏輯可實現更智能的速度控制。",
           "useCase": "更直觀的巡航控制按鈕行爲。",
-          "userNote": "啓用更智能的巡航按鈕行爲。",
+          "userNote": "适用于不支持原生 openpilot 纵向控制车型的 Alpha 功能。v2026.003.000 新增了对日产和大众车型的 ICBM 支持。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
-          "sourceLabel": "sunnypilot cruise.yaml (master)",
-          "lastHumanVerified": "2026-12-22"
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/cruise.yaml",
+          "sourceLabel": "sunnypilot cruise.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
         },
         {
           "key": "SmoothFinalStopBraking",
@@ -1541,6 +1592,20 @@
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/pull/2034",
           "sourceLabel": "sunnypilot PR #2034",
           "lastHumanVerified": "2026-12-22"
+        },
+        {
+          "key": "RoadEdgeLaneChangeEnabled",
+          "type": "toggle",
+          "default": false,
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
+          "sourceLabel": "sunnypilot steering.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27",
+          "label": "阻止变道：道路边缘检测",
+          "description": "当模型在打灯一侧检测到道路边缘时阻止自动变道。",
+          "useCase": "防止误向路肩、路缘或道路外侧发起自动变道。",
+          "userNote": "v2026.003.000 新增（PR #1085）。检测到道路边缘时暂缓自动变道，轻推方向盘即可覆盖。"
         }
       ]
     },
@@ -1563,7 +1628,7 @@
           ],
           "userNote": "有趣的美容效果。對駕駛沒有影響。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1577,7 +1642,7 @@
           "useCase": "在陌生區域導航時的態勢感知。",
           "userNote": "需要下載OSM地圖數據。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1592,7 +1657,7 @@
           "useCase": "停車時交通燈變爲綠色時發出警報。",
           "userNote": "僅在前方沒有引導車輛的情況下停止時觸發。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1607,7 +1672,7 @@
           "useCase": "防止在走走停停的交通中被按喇叭。",
           "userNote": "當領頭車輛開始移動時通知您。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1621,7 +1686,7 @@
           "useCase": "視覺確認信號燈處於活動狀態。",
           "userNote": "僅在 comma 3X/3 上支持。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1636,7 +1701,7 @@
           "useCase": "駕駛屏幕上有冗餘 BSM 警告。",
           "userNote": "所有設備均支持。 comma four 用戶必須使用 sunnylink 來更改此設置。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1656,7 +1721,7 @@
           "recommended": "Auto",
           "userNote": "“自動”通常效果最好。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1675,7 +1740,7 @@
           "description": "專門設置駕駛時的亮度。",
           "recommended": "Auto",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
           "sourceLabel": "sunnypilot display.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1693,7 +1758,7 @@
           "useCase": "控制駕駛開始後亮度變暗的速度。",
           "userNote": "根據您對屏幕變暗延遲的偏好進行調整。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
           "sourceLabel": "sunnypilot display.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1713,7 +1778,7 @@
           "useCase": "在屏幕上顯示技術調試信息。",
           "userNote": "僅適用於開發人員和高級用戶。僅在 comma 3X/3 上支持。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1734,7 +1799,7 @@
           "useCase": "顯示有關領先車輛的有用指標。",
           "userNote": "需要sunnypilot縱向控制。僅在 comma 3X/3 上支持。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1748,7 +1813,7 @@
           "useCase": "顯示您在紅燈處或交通堵塞中停留的時間。",
           "userNote": "僅在 comma 3X/3 上支持。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1762,7 +1827,7 @@
           "useCase": "通過隱藏速度顯示來最大程度地減少幹擾。",
           "userNote": "僅在 comma 3X/3 上支持。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1776,7 +1841,7 @@
           "useCase": "顯示車輛傳感器的真實車速表讀數。",
           "userNote": "僅在 comma 3X/3 上支持。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1790,7 +1855,7 @@
           "useCase": "可視化系統加速或制動的力度。",
           "userNote": "僅在 comma 3X/3 上支持。",
           "deviceAvailability": "comma-3x-only",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1804,7 +1869,7 @@
           "useCase": "轉向路徑的視覺反饋。",
           "userNote": "所有設備均支持。在comma four上，始終顯示轉向弧線。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/visuals.yaml",
           "sourceLabel": "sunnypilot visuals.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1822,10 +1887,52 @@
           "useCase": "減少夜間駕駛室眩光並管理設備散熱。",
           "safetyLevel": "safe",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
           "sourceLabel": "sunnypilot display.yaml (master)",
           "lastHumanVerified": "2026-12-22"
+        },
+        {
+          "key": "ScreenSaverEnabled",
+          "type": "toggle",
+          "default": true,
+          "safetyLevel": "safe",
+          "deviceAvailability": "full",
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
+          "sourceLabel": "sunnypilot display.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27",
+          "label": "屏幕保护程序",
+          "description": "设备处于离线空闲状态时显示屏幕保护程序，而不是直接关闭屏幕。",
+          "useCase": "在停车保持屏幕可见的同时防止 OLED 烧屏。",
+          "userNote": "v2026.003.000 新增（PR #1551）。默认在熄屏前显示 5 分钟弹跳的 sunnypilot 徽标。"
+        },
+        {
+          "key": "ScreenSaverTimeout",
+          "type": "dropdown",
+          "options": [
+            "1 m",
+            "2 m",
+            "3 m",
+            "4 m",
+            "5 m",
+            "6 m",
+            "7 m",
+            "8 m",
+            "9 m",
+            "10 m"
+          ],
+          "default": "5 m",
+          "safetyLevel": "safe",
+          "deviceAvailability": "full",
+          "branchStatus": "v2026.003.000",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/display.yaml",
+          "sourceLabel": "sunnypilot display.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27",
+          "label": "屏幕保护持续时间",
+          "description": "设置屏幕关闭前屏幕保护程序运行的时长。",
+          "useCase": "选择离线屏保在熄屏前保持激活的分钟数（1–10 分钟）。",
+          "userNote": "v2026.003.000 新增（PR #1551）。仅在启用屏幕保护程序时可用，默认 5 分钟。"
         }
       ]
     },
@@ -1845,7 +1952,7 @@
           "useCase": "訪問所有可用的配置選項。",
           "userNote": "保持打開可查看所有可用設置。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1859,7 +1966,7 @@
           "useCase": "開發者通過 USB 電纜訪問。",
           "userNote": "只能在設備停車模式時進行更改。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1878,7 +1985,7 @@
             "任何擁有已安裝密鑰的人都可以完全訪問該設備。"
           ],
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1906,7 +2013,7 @@
           "useCase": "測試和開發。",
           "userNote": "隱藏在發佈分支上。只能在設備停車模式時進行更改。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1924,7 +2031,7 @@
           ],
           "warning": "僅當啓用“顯示高級控件”且“禁用更新”處於活動狀態時纔會出現。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1938,7 +2045,7 @@
           "useCase": "通過 WiFi 下載駕駛視頻和日誌，無需 SSH。",
           "userNote": "僅當啓用“顯示高級控件”時纔會出現。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1952,7 +2059,7 @@
           "useCase": "允許將驅動器數據上傳到sunnylink服務器以進行雲存儲和分析。",
           "userNote": "啓用將您的驅動器上傳到 sunnylink。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1966,7 +2073,7 @@
           "useCase": "測試加速和制動行爲。",
           "userNote": "隱藏在發佈分支上。需要縱向控制並且設備必須是停車狀態的。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1985,7 +2092,7 @@
           "warning": "啓用此功能會禁用 AEB（自動緊急制動）。激活前會出現一個確認對話框。",
           "userNote": "隱藏在發佈分支上。僅當您的車輛支持 alpha 縱向控制時纔會出現。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -1999,7 +2106,7 @@
           "useCase": "在設備上運行 GitHub 操作運行程序。",
           "userNote": "僅當啓用“顯示高級控件”時纔會出現。隱藏在發佈分支上。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2027,7 +2134,7 @@
           "useCase": "在 UI 上顯示調試疊加層。",
           "userNote": "僅供開發人員使用。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2045,7 +2152,7 @@
           ],
           "warning": "節省空間，但如果發生事故，您就會失去證據。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2060,7 +2167,7 @@
           "safetyLevel": "批評的",
           "deviceAvailability": "config-hidden",
           "userNote": "對於 FRICTION，驗證實際保存的十進制值：問題 #1847 報告 0.1 UI 步進，其中需要 0.01 精度。 https://github.com/sunnypilot/sunnypilot/issues/1847",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/steering.yaml",
           "sourceLabel": "sunnypilot steering.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2092,7 +2199,7 @@
           "description": "启用用于测试转向机动的横向调试模式。",
           "warning": "隱藏在發佈分支上。只能在設備停車模式時進行更改。",
           "deviceAvailability": "full",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/developer.yaml",
           "sourceLabel": "sunnypilot developer.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2124,7 +2231,7 @@
           "description": "最後一次 AGNOS 電源監視器關閉事件的時間戳。",
           "userNote": "只讀。顯示設備上次因電源監控而關閉的時間。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2145,7 +2252,7 @@
           ],
           "userNote": "默認 1.0。如果汽車漂移太多則增加，如果乒乓球則減少。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004 (sunnylink)",
+          "branchStatus": "v2026.003.000 (sunnylink)",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/sunnypilot/sunnylink",
           "sourceLabel": "sunnypilot sunnylink (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2157,7 +2264,7 @@
           "description": "表明用戶是否已接受sunnypilot服務條款。",
           "userNote": "只讀。顯示接受狀態。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2170,7 +2277,7 @@
           "useCase": "檢查您的車輛是否受到官方支持。",
           "userNote": "打開所有兼容車輛的 JSON 列表。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004 (sunnylink)",
+          "branchStatus": "v2026.003.000 (sunnylink)",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/tree/master/openpilot/sunnypilot/sunnylink",
           "sourceLabel": "sunnypilot sunnylink (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2182,7 +2289,7 @@
           "description": "已完成的 sunnylink 同意書版本。",
           "userNote": "只讀。顯示您同意的同意版本。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2200,7 +2307,7 @@
           ],
           "userNote": "如果您更喜歡 Toyota 的庫存自適應巡航行爲，請啓用。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
           "sourceLabel": "sunnypilot vehicle.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2218,7 +2325,7 @@
           ],
           "userNote": "車輛特定：僅在 Subaru 車輛上可見。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
           "sourceLabel": "sunnypilot vehicle.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2236,7 +2343,7 @@
           ],
           "userNote": "車輛專用：僅適用於帶電子駐車制動器的 Subaru。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
           "sourceLabel": "sunnypilot vehicle.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2248,7 +2355,7 @@
           "description": "用於雲連接的唯一 sunnylink 設備標識符。",
           "userNote": "只讀。您的設備用於 sunnylink 服務的唯一 ID。",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2262,7 +2369,7 @@
           "useCase": "允許將設備連接到 sunnylink.ai 門戶網站以進行車隊管理和參數備份。",
           "safetyLevel": "safe",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/common/params_keys.h",
           "sourceLabel": "sunnypilot params_keys.h (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2276,7 +2383,7 @@
           "useCase": "較舊的 Toyota 普銳斯、RAV4、Corolla 車型沒有全速動態雷達巡航控制。",
           "safetyLevel": "批評的",
           "deviceAvailability": "config-hidden",
-          "branchStatus": "master / v2026.002.004",
+          "branchStatus": "v2026.003.000",
           "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
           "sourceLabel": "sunnypilot vehicle.yaml (master)",
           "lastHumanVerified": "2026-12-22"
@@ -2371,15 +2478,29 @@
           "type": "toggle",
           "default": false,
           "description": "以隨車速變化的積分增益曲線，改善 Toyota TSS2 在車流中的縱向控制平順度。需要 TSS2 能力及 sunnypilot 縱向控制；行駛中或強制使用原廠縱向控制時不顯示。",
-          "userNote": "10 月 27 日透過 PR #1774 合併至 master。預設關閉，變更後需要新的行駛週期。這是 Alpha 功能，尚未包含於最新標籤版本 v2026.002.002。",
-          "deepDive": "來源： https://github.com/sunnypilot/sunnypilot/pull/1774; https://github.com/sunnypilot/sunnypilot/blob/6f7a2c94c10dffcf9a83b120ab1e6985e4496868/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml. 已於 2026 年 10 月 31 日檢查 master 及開發分支狀態。",
-          "branchStatus": "master (not in v2026.002.004)",
-          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/master/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
-          "sourceLabel": "sunnypilot vehicle.yaml (master)",
-          "lastHumanVerified": "2026-12-22"
+          "userNote": "已在 v2026.003.000 中正式发布（PR #1774）。默认关闭，切换后需经历一次上路周期。面向支持的丰田 TSS2 车型的 Alpha 纵向平顺控制。",
+          "deepDive": "来源：PR #1774 及 v2026.003.000 vehicle.yaml。采用基于车速的自定义积分增益曲线，使拥堵路段跟车更平顺。",
+          "branchStatus": "v2026.003.000 (alpha)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27"
+        },
+        {
+          "key": "ToyotaEnhancedBsm",
+          "type": "toggle",
+          "default": false,
+          "deviceAvailability": "config-hidden",
+          "branchStatus": "v2026.003.000 (alpha)",
+          "sourceUrl": "https://github.com/sunnypilot/sunnypilot/blob/v2026.003.000/openpilot/sunnypilot/sunnylink/settings_ui_src/pages/vehicle.yaml",
+          "sourceLabel": "sunnypilot vehicle.yaml (v2026.003.000)",
+          "lastHumanVerified": "2026-12-27",
+          "label": "Toyota/Lexus：增强盲区监测 (Alpha)",
+          "description": "对于原本不上报盲区状态的车型，sunnypilot 将直接从盲区传感器读取状态。在 11 km/h（7 mph）以上生效。",
+          "useCase": "在未通过标准总线输出盲区信号的丰田/雷克萨斯车型上启用盲区预警与变道保护。",
+          "userNote": "v2026.003.000 新增。Alpha 功能（默认关闭），切换后需要一次上路周期，请自行评估风险。"
         }
       ]
     }
   ],
-  "lastUpdated": "2026-12-22"
+  "lastUpdated": "2026-12-27"
 }

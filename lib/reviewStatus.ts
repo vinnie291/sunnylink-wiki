@@ -19,6 +19,13 @@ export const LAST_HUMAN_VERIFICATION =
 
 export const RECENT_REVIEWED_CHANGES: ReviewedChange[] = [
   {
+    date: '2026-12-27',
+    scope: 'sunnypilot v2026.003.000 (openpilot 1.0) Parity',
+    summary:
+      'Synced toggles, features, models, and all 6 locales with v2026.003.000: documented Autospeed (replacing Experimental Mode & DEC), Chronos / Chronos 1.1 release support, Blendful (Alpha), TSS2 Smooth Longitudinal, Screen Saver, Lateral Jerk Torque Controller, Road Edge Lane Change, Tesla MADS Screen Activation, Toyota Enhanced BSM, Post-Blinker Delay, and Nissan/VW ICBM.',
+    href: '/features',
+  },
+  {
     date: '2026-12-21',
     scope: 'Dynamic Experimental Control (DEC)',
     summary:

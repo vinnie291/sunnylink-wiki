@@ -1,8 +1,8 @@
 {
   "appName": "Sunnylink Database",
-  "version": "2026.002",
+  "version": "2026.003.000",
   "dataSource": "Official Sunnypilot Documentation, release notes, and linked upstream development proposals / issue reports",
-  "lastUpdated": "2026-11-12",
+  "lastUpdated": "2026-12-27",
   "features": [
     {
       "id": "mads",
@@ -16,7 +16,8 @@
         "MadsEnabled",
         "MadsSteeringMode",
         "MadsMainCruiseAllowed",
-        "MadsUnifiedEngagementMode"
+        "MadsUnifiedEngagementMode",
+        "TeslaMadsScreenButton"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/modular-assistive-driving-system-m-a-d-s-features-and-functionality/245"
     },
@@ -43,7 +44,8 @@
       "userTranslation": "Geschwindigkeitsschwelle und Wiederaufnahmeverzögerung bestimmen, wann der Blinker Ihnen die Lenkung überlässt. Diese Funktion ist vom automatischen Spurwechsel getrennt.",
       "settingsKeys": [
         "BlinkerPauseLateralControl",
-        "BlinkerMinLateralControlSpeed"
+        "BlinkerMinLateralControlSpeed",
+        "BlinkerLateralReengageDelay"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/blinker-pause-lateral-control/3676"
     },
@@ -62,18 +64,32 @@
         "EnableCustomTorqueTuning",
         "ManualTuneFriction",
         "TorqueControlTuneVersion",
-        "ManualRealTimeTuning"
+        "ManualRealTimeTuning",
+        "LateralJerkTorqueController"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/torque-settings/3688"
+    },
+    {
+      "id": "autospeed",
+      "name": "Autospeed",
+      "fullName": "Autospeed (openpilot 1.0 Längsregelung)",
+      "officialDefinition": "In v2026.003.000 mit openpilot 1.0 enthalten. Der Experimental Mode wurde aus der Beta zu Autospeed befördert und ist bei sunnypilot-Längsregelung immer aktiv, womit Experimental Mode und DEC entfallen.",
+      "userSummary": "Immer aktive End-to-End-Geschwindigkeitsregelung statt Experimental Mode & DEC.",
+      "userTranslation": "Kein Umschalten mehr zwischen Experimental Mode und DEC nötig. Relaxed folgt dem Modelltempo, während Standard und Aggressive auf freier Straße schneller beschleunigen.",
+      "category": "Speed Control",
+      "settingsKeys": [
+        "DrivingPersonality"
+      ],
+      "docUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243"
     },
     {
       "id": "dec",
       "name": "DEC",
       "fullName": "Dynamische experimentelle Kontrolle",
       "category": "Core Control",
-      "officialDefinition": "Frühere situationsabhängige Umschaltung zwischen den Längsregelungsmodi Chill und Experimental. PR #2056 entfernte DEC am 16. Oktober 2026 aus master; auch der geprüfte dev-Build enthält es nicht mehr, staging dagegen weiterhin.",
-      "userSummary": "Frühere Modusumschaltung; aus aktuellem master und dev entfernt.",
-      "userTranslation": "Prüfen Sie den installierten Branch. DEC fehlt in geprüftem master/dev und bleibt in geprüftem staging erhalten. Daraus folgt keine Entfernung aus älteren getaggten Releases. Der Assistent empfiehlt diese branchabhängige Einstellung nicht mehr automatisch.",
+      "officialDefinition": "Früheres kontextabhängiges Umschalten zwischen Chill- und Experimental-Modus. In v2026.003.000 (PR #2056) entfernt und durch das stets aktive openpilot-1.0-Autospeed ersetzt.",
+      "userSummary": "In v2026.003.000 entfernt; durch Autospeed ersetzt.",
+      "userTranslation": "DEC existiert nur noch in v2026.002.x und älteren Versionen. Ab v2026.003.000 übernimmt Autospeed die Geschwindigkeitsregelung automatisch.",
       "settingsKeys": [
         "DynamicExperimentalControl"
       ],
@@ -186,7 +202,8 @@
       "userTranslation": "„Freihändiger Spurwechsel.“ Sie betätigen den Blinker, sunnypilot überprüft, ob der tote Winkel frei ist, wartet auf Ihren bevorzugten Verzögerungstimer und führt automatisch einen sanften Spurwechsel durch.",
       "settingsKeys": [
         "AutoLaneChangeTimer",
-        "AutoLaneChangeBsmDelay"
+        "AutoLaneChangeBsmDelay",
+        "RoadEdgeLaneChangeEnabled"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/auto-lane-change/240"
     },
@@ -357,14 +374,21 @@
     },
     {
       "id": "staging_2026_003",
-      "name": "2026.003.000 Entwicklungsmeilenstein",
-      "fullName": "2026.003.000 Entwicklungsmeilenstein",
+      "name": "v2026.003.000 Veröffentlichung (openpilot 1.0)",
+      "fullName": "sunnypilot v2026.003.000 Veröffentlichung (openpilot 1.0)",
       "category": "Device & Hardware",
-      "officialDefinition": "Meilenstein Nr. 6 umfasst die offene PR Nr. 1741 für einen konfigurierbaren Niederspannungs-Abschaltschwellenwert und die offene PR Nr. 1767 für eine detaillierte Straßenansicht comma four (MICI).",
-      "userSummary": "Geplante Arbeiten an der Stromversorgung und am Display werden noch geprüft.",
-      "userTranslation": "Überprüfen Sie Ihren Build und die einzelnen PRs. Der Meilenstein ist offen und bedeutet nicht, dass diese Änderungen in allen Staging- oder Release-Zweigen ausgeliefert wurden.",
-      "settingsKeys": [],
-      "docUrl": "https://github.com/sunnypilot/sunnypilot/milestone/6"
+      "officialDefinition": "Veröffentlicht am 27. Dezember 2026 auf Basis von openpilot 1.0. Bringt Autospeed (ersetzt Experimental Mode & DEC), die ersten eigenen Modelle Chronos & Chronos 1.1, Blendful (Alpha), 30+ Chestnut-Modelle, offiziellen ccNC-Support, Bildschirmschoner, Schlafwarnung und neues AGNOS mit 3× schnellerem Start.",
+      "userSummary": "Großes openpilot-1.0-Release mit Autospeed, Chronos, Blendful und vielen neuen Autos.",
+      "userTranslation": "Unterstützte ccNC-Fahrzeuge können von ccnc-port auf release-tizi (comma 3X) oder release-mici (comma four) wechseln. Chronos und Chronos 1.1 sind unter sunnypilot Models wählbar.",
+      "settingsKeys": [
+        "Blendful",
+        "ScreenSaverEnabled",
+        "LateralJerkTorqueController",
+        "RoadEdgeLaneChangeEnabled",
+        "TeslaMadsScreenButton",
+        "ToyotaEnhancedBsm"
+      ],
+      "docUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243"
     },
     {
       "id": "hkg_dynamic_torque",
@@ -393,7 +417,7 @@
     "ACC": "Adaptive Geschwindigkeitsregelung – Hält die eingestellte Geschwindigkeit bei und folgt dem Verkehr",
     "ALC": "Automatische Spurzentrierung/automatischer Spurwechsel – Hält das Fahrzeug in der Mitte oder wechselt automatisch die Spur",
     "BSM": "Überwachung des toten Winkels – Fahrzeugsensoren erkennen Autos auf Nebenspuren",
-    "DEC": "Dynamic Experimental Control — frühere Modusumschaltung; aus aktuellem master/dev entfernt, in geprüftem staging erhalten.",
+    "DEC": "Dynamic Experimental Control — frühere Modusumschaltung, in v2026.003.000 entfernt und durch Autospeed ersetzt.",
     "E2E": "End-to-End – KI-Neuronales Netzwerk, das den Fahrweg des Fahrzeugs direkt vorhersagt",
     "ESCC": "Verbesserte intelligente Geschwindigkeitsregelung – Hyundai/Kia Geschwindigkeitsregelung und Tastenintegration",
     "Firehose": "Groß angelegtes Telemetrie-Upload-System für automatisiertes Fahren, das zum Training von Fahrmodellen beiträgt",
@@ -415,6 +439,7 @@
     "TSR": "Verkehrszeichenerkennung – Kamerabasierte Erkennung von Geschwindigkeitsbegrenzungsschildern im Straßenverkehr",
     "UEM": "Einheitlicher Eingriffsmodus – Einzelknopf-Eingriffsoption für MADS",
     "WMI": "World Model Iteration – Erweiterte E2E-Modellarchitektur",
-    "ZSS": "Zorro Lenksensor – Hochauflösender optischer Lenkwinkelsensor für ältere Toyotas"
+    "ZSS": "Zorro Lenksensor – Hochauflösender optischer Lenkwinkelsensor für ältere Toyotas",
+    "Autospeed": "Stets aktive End-to-End-Längsregelung aus openpilot 1.0 in v2026.003.000, ersetzt Experimental Mode und DEC."
   }
 }

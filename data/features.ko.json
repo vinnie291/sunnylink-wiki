@@ -1,8 +1,8 @@
 {
   "appName": "Sunnylink Database",
-  "version": "2026.002",
+  "version": "2026.003.000",
   "dataSource": "Official Sunnypilot Documentation, release notes, and linked upstream development proposals / issue reports",
-  "lastUpdated": "2026-11-12",
+  "lastUpdated": "2026-12-27",
   "features": [
     {
       "id": "mads",
@@ -16,7 +16,8 @@
         "MadsEnabled",
         "MadsSteeringMode",
         "MadsMainCruiseAllowed",
-        "MadsUnifiedEngagementMode"
+        "MadsUnifiedEngagementMode",
+        "TeslaMadsScreenButton"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/modular-assistive-driving-system-m-a-d-s-features-and-functionality/245"
     },
@@ -43,7 +44,8 @@
       "userTranslation": "속도 기준과 재개 지연을 설정하여 방향지시등 사용 시 수동 조향으로 전환되는 시점을 정합니다. 자동 차선 변경과는 별개입니다.",
       "settingsKeys": [
         "BlinkerPauseLateralControl",
-        "BlinkerMinLateralControlSpeed"
+        "BlinkerMinLateralControlSpeed",
+        "BlinkerLateralReengageDelay"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/blinker-pause-lateral-control/3676"
     },
@@ -62,18 +64,32 @@
         "EnableCustomTorqueTuning",
         "ManualTuneFriction",
         "TorqueControlTuneVersion",
-        "ManualRealTimeTuning"
+        "ManualRealTimeTuning",
+        "LateralJerkTorqueController"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/torque-settings/3688"
+    },
+    {
+      "id": "autospeed",
+      "name": "Autospeed",
+      "fullName": "Autospeed (openpilot 1.0 종방향 제어)",
+      "officialDefinition": "openpilot 1.0 기반 v2026.003.000에 포함되었습니다. Experimental Mode가 베타를 졸업해 Autospeed로 통합되었으며, sunnypilot 종방향 제어 시 항상 활성화되어 기존 Experimental Mode 토글과 DEC를 대체합니다.",
+      "userSummary": "Experimental Mode와 DEC를 대체하는 상시 종방향 속도 제어.",
+      "userTranslation": "더 이상 Experimental Mode나 DEC를 켜고 끌 필요가 없습니다. Relaxed는 모델 페이스를 따르고, Standard와 Aggressive는 탁 트인 도로에서 더 빠르게 가속합니다.",
+      "category": "Speed Control",
+      "settingsKeys": [
+        "DrivingPersonality"
+      ],
+      "docUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243"
     },
     {
       "id": "dec",
       "name": "DEC",
       "fullName": "동적 실험 제어",
       "category": "Core Control",
-      "officialDefinition": "Chill과 Experimental 종방향 모드를 상황에 따라 전환하던 기존 기능입니다. PR #2056이 2026년 10월 16일 master에서 DEC를 제거했습니다. 확인한 dev에도 없지만 staging에는 남아 있습니다.",
-      "userSummary": "기존 모드 전환 기능이며 현재 master와 dev에서는 제거되었습니다.",
-      "userTranslation": "설치된 브랜치를 확인하세요. 확인한 master/dev에는 DEC가 없고 staging에는 남아 있습니다. 이것이 이전 태그 릴리스에서도 제거되었다는 뜻은 아닙니다. 설정 마법사는 이 브랜치별 기능을 더 이상 자동 권장하지 않습니다.",
+      "officialDefinition": "Chill 모드와 Experimental 종방향 모드 간 레거시 자동 전환 기능입니다. v2026.003.000(PR #2056)에서 제거되었으며 항상 작동하는 openpilot 1.0 Autospeed로 대체되었습니다.",
+      "userSummary": "v2026.003.000에서 제거되었으며 상시 Autospeed로 대체됨.",
+      "userTranslation": "DEC는 v2026.002.x 및 이전 버전에만 존재합니다. v2026.003.000 이상에서는 별도 DEC 토글 없이 Autospeed가 속도 제어를 자동으로 처리합니다.",
       "settingsKeys": [
         "DynamicExperimentalControl"
       ],
@@ -186,7 +202,8 @@
       "userTranslation": "\"핸즈프리 차선 변경.\" 방향 지시등을 켜면 sunnypilot가 사각지대가 없는지 확인하고 원하는 지연 타이머를 기다린 후 자동으로 부드러운 차선 변경을 실행합니다.",
       "settingsKeys": [
         "AutoLaneChangeTimer",
-        "AutoLaneChangeBsmDelay"
+        "AutoLaneChangeBsmDelay",
+        "RoadEdgeLaneChangeEnabled"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/auto-lane-change/240"
     },
@@ -357,14 +374,21 @@
     },
     {
       "id": "staging_2026_003",
-      "name": "2026.003.000 개발 마일스톤",
-      "fullName": "2026.003.000 개발 마일스톤",
+      "name": "v2026.003.000 정식 릴리스 (openpilot 1.0)",
+      "fullName": "sunnypilot v2026.003.000 정식 릴리스 (openpilot 1.0)",
       "category": "Device & Hardware",
-      "officialDefinition": "마일스톤 #6에는 구성 가능한 저전압 셧다운 임계값을 위한 공개 PR #1741과 자세한 comma four(MICI) 온로드 뷰를 위한 공개 PR #1767이 포함되어 있습니다.",
-      "userSummary": "계획된 전력 및 디스플레이 작업은 아직 검토 중입니다.",
-      "userTranslation": "빌드와 개별 ​​PR을 확인하세요. 이정표가 열려 있으며 이러한 변경 사항이 모든 스테이징 또는 릴리스 분기에 적용되었음을 의미하지는 않습니다.",
-      "settingsKeys": [],
-      "docUrl": "https://github.com/sunnypilot/sunnypilot/milestone/6"
+      "officialDefinition": "2026년 12월 27일 openpilot 1.0 기반으로 출시되었습니다. Autospeed(Experimental Mode 및 DEC 대체), sunnypilot 최초 자체 모델(Chronos 및 Chronos 1.1), Blendful(Alpha), 30종 이상의 Chestnut 모델, ccNC 공식 지원, 화면 보호기, 졸음 경고, 새로운 알림음과 트레이닝 가이드, 3배 빨라진 AGNOS 부팅을 포함합니다.",
+      "userSummary": "Autospeed, Chronos, Blendful, 신규 차량이 포함된 openpilot 1.0 메이저 릴리스.",
+      "userTranslation": "지원되는 ccNC 차량 사용자는 ccnc-port에서 release-tizi(comma 3X) 또는 release-mici(comma four)로 전환할 수 있습니다. Chronos와 Chronos 1.1은 sunnypilot Models에서 선택할 수 있습니다.",
+      "settingsKeys": [
+        "Blendful",
+        "ScreenSaverEnabled",
+        "LateralJerkTorqueController",
+        "RoadEdgeLaneChangeEnabled",
+        "TeslaMadsScreenButton",
+        "ToyotaEnhancedBsm"
+      ],
+      "docUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243"
     },
     {
       "id": "hkg_dynamic_torque",
@@ -393,7 +417,7 @@
     "ACC": "적응형 크루즈 컨트롤 - 설정 속도를 유지하고 교통 상황을 따라갑니다.",
     "ALC": "자동 차선 센터링/자동 차선 변경 - 차량을 중앙에 유지하거나 차선을 자동으로 변경합니다.",
     "BSM": "사각지대 모니터링 - 인접 차선의 차량을 감지하는 차량 센서",
-    "DEC": "Dynamic Experimental Control — 기존 모드 전환 기능으로 현재 master/dev에서 제거되었으며 확인한 staging에는 남아 있습니다.",
+    "DEC": "Dynamic Experimental Control — v2026.003.000에서 제거되고 openpilot 1.0 Autospeed로 대체된 레거시 모드 전환 기능입니다.",
     "E2E": "End-to-End - 차량 주행 경로를 직접 예측하는 AI 신경망",
     "ESCC": "향상된 스마트 크루즈 컨트롤 - Hyundai/Kia 크루즈 관리 및 버튼 통합",
     "Firehose": "운전 모델 훈련에 기여하는 대규모 자율주행 텔레메트리 업로드 시스템",
@@ -415,6 +439,7 @@
     "TSR": "교통 표지판 인식 - 카메라 기반의 도로 속도 제한 표지판 감지",
     "UEM": "통합 참여 모드 - MADS에 대한 단일 버튼 참여 옵션",
     "WMI": "World Model Iteration - 고급 E2E 모델 아키텍처",
-    "ZSS": "Zorro 조향 센서 - 구형 Toyota용 고해상도 광학 조향 각도 센서"
+    "ZSS": "Zorro 조향 센서 - 구형 Toyota용 고해상도 광학 조향 각도 센서",
+    "Autospeed": "v2026.003.000에 도입된 openpilot 1.0 상시 종방향 속도 제어로, Experimental Mode와 DEC를 대체합니다."
   }
 }

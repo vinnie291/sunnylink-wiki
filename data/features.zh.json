@@ -1,8 +1,8 @@
 {
   "appName": "Sunnylink Database",
-  "version": "2026.002",
+  "version": "2026.003.000",
   "dataSource": "Official Sunnypilot Documentation, release notes, and linked upstream development proposals / issue reports",
-  "lastUpdated": "2026-11-12",
+  "lastUpdated": "2026-12-27",
   "features": [
     {
       "id": "mads",
@@ -16,7 +16,8 @@
         "MadsEnabled",
         "MadsSteeringMode",
         "MadsMainCruiseAllowed",
-        "MadsUnifiedEngagementMode"
+        "MadsUnifiedEngagementMode",
+        "TeslaMadsScreenButton"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/modular-assistive-driving-system-m-a-d-s-features-and-functionality/245"
     },
@@ -43,7 +44,8 @@
       "userTranslation": "通過速度閾值和恢復延遲控制打轉向燈時何時交還手動轉向。此功能與自動變道不同。",
       "settingsKeys": [
         "BlinkerPauseLateralControl",
-        "BlinkerMinLateralControlSpeed"
+        "BlinkerMinLateralControlSpeed",
+        "BlinkerLateralReengageDelay"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/blinker-pause-lateral-control/3676"
     },
@@ -62,18 +64,32 @@
         "EnableCustomTorqueTuning",
         "ManualTuneFriction",
         "TorqueControlTuneVersion",
-        "ManualRealTimeTuning"
+        "ManualRealTimeTuning",
+        "LateralJerkTorqueController"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/torque-settings/3688"
+    },
+    {
+      "id": "autospeed",
+      "name": "Autospeed",
+      "fullName": "Autospeed（openpilot 1.0 纵向控制）",
+      "officialDefinition": "随基于 openpilot 1.0 的 v2026.003.000 发布。实验模式正式结束测试并升级为 Autospeed，在 sunnypilot 控制纵向时始终开启，取代了原有的实验模式开关与 DEC。",
+      "userSummary": "始终开启的端到端车速控制，取代实验模式与 DEC。",
+      "userTranslation": "不再需要手动切换实验模式或 DEC。使用 Autospeed 时，Relaxed 遵循模型节奏，而 Standard 和 Aggressive 在开阔道路上加速更快。",
+      "category": "Speed Control",
+      "settingsKeys": [
+        "DrivingPersonality"
+      ],
+      "docUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243"
     },
     {
       "id": "dec",
       "name": "DEC",
       "fullName": "動態實驗控制",
       "category": "Core Control",
-      "officialDefinition": "依情境切換 Chill 和 Experimental 縱向模式的舊功能。PR #2056 於 2026 年 10 月 16 日從 master 移除 DEC；檢查的 dev 版本也已移除，但 staging 仍保留。",
-      "userSummary": "舊版模式切換功能；目前 master 和 dev 已移除。",
-      "userTranslation": "請確認已安裝分支。檢查的 master/dev 不含 DEC，staging 則仍保留。此變更不代表舊標籤版本也已移除。設定精靈不再自動建議這個依分支而定的設定。",
+      "officialDefinition": "旧版在 Chill 与实验纵向模式之间的上下文切换功能。已在 v2026.003.000（PR #2056）中移除，并由始终开启的 openpilot 1.0 Autospeed 取代。",
+      "userSummary": "已在 v2026.003.000 中移除，由始终开启的 Autospeed 取代。",
+      "userTranslation": "DEC 仅存在于 v2026.002.x 及更早版本。在 v2026.003.000 及更新版本中，Autospeed 会自动处理车速行为，无需单独开关 DEC。",
       "settingsKeys": [
         "DynamicExperimentalControl"
       ],
@@ -186,7 +202,8 @@
       "userTranslation": "“免提變道。”您輕按轉向燈，sunnypilot 驗證盲點是否清晰，等待您首選的延遲計時器，並自動執行平滑的變道。",
       "settingsKeys": [
         "AutoLaneChangeTimer",
-        "AutoLaneChangeBsmDelay"
+        "AutoLaneChangeBsmDelay",
+        "RoadEdgeLaneChangeEnabled"
       ],
       "docUrl": "https://community.sunnypilot.ai/t/auto-lane-change/240"
     },
@@ -357,14 +374,21 @@
     },
     {
       "id": "staging_2026_003",
-      "name": "2026.003.000 發展里程碑",
-      "fullName": "2026.003.000 發展里程碑",
+      "name": "v2026.003.000 正式版 (openpilot 1.0)",
+      "fullName": "sunnypilot v2026.003.000 正式版 (openpilot 1.0)",
       "category": "Device & Hardware",
-      "officialDefinition": "里程碑 #6 包括用於可配置低壓關閉閾值的開放 PR #1741 和用於詳細 comma four (MICI) 道路視圖的開放 PR #1767。",
-      "userSummary": "計劃中的電源和顯示工作仍在審查中。",
-      "userTranslation": "檢查您的構建和個人 PR。里程碑是開放的，並不意味着這些更改已在所有暫存或發佈分支中發佈。",
-      "settingsKeys": [],
-      "docUrl": "https://github.com/sunnypilot/sunnypilot/milestone/6"
+      "officialDefinition": "于 2026 年 12 月 27 日基于 openpilot 1.0 发布。带来 Autospeed（取代实验模式与 DEC）、sunnypilot 首个自研模型（Chronos 与 Chronos 1.1）、Blendful (Alpha)、30+ 款 Chestnut 大模型、ccNC 官方支持、屏幕保护、瞌睡警告、新提示音与培训指南以及启动速度提升 3 倍的新版 AGNOS。",
+      "userSummary": "基于 openpilot 1.0 的重大版本，带来 Autospeed、Chronos、Blendful 与更多新车。",
+      "userTranslation": "受支持的 ccNC 车主可从 ccnc-port 切换至 release-tizi（comma 3X）或 release-mici（comma four）。Chronos 与 Chronos 1.1 可在 sunnypilot Models 中手动选择。",
+      "settingsKeys": [
+        "Blendful",
+        "ScreenSaverEnabled",
+        "LateralJerkTorqueController",
+        "RoadEdgeLaneChangeEnabled",
+        "TeslaMadsScreenButton",
+        "ToyotaEnhancedBsm"
+      ],
+      "docUrl": "https://community.sunnypilot.ai/t/v2026-003-000-is-out-openpilot-1-0-our-first-driving-model-and-a-lot-more-cars/9243"
     },
     {
       "id": "hkg_dynamic_torque",
@@ -393,7 +417,7 @@
     "ACC": "自適應巡航控制 - 保持設定速度並跟隨交通",
     "ALC": "自動車道居中/自動變道 - 保持車輛居中或自動變道",
     "BSM": "盲點監控 - 車輛傳感器檢測相鄰車道上的車輛",
-    "DEC": "Dynamic Experimental Control — 舊版模式切換；目前 master/dev 已移除，檢查的 staging 仍保留。",
+    "DEC": "Dynamic Experimental Control — 旧版模式切换功能，已在 v2026.003.000 中移除并由 Autospeed 取代。",
     "E2E": "端到端——直接預測車輛行駛路徑的AI神經網絡",
     "ESCC": "增強型智能巡航控制 - Hyundai/Kia 巡航管理和按鈕集成",
     "Firehose": "大規模自動駕駛遙測上傳系統助力駕駛模型訓練",
@@ -415,6 +439,7 @@
     "TSR": "交通標誌識別 - 基於攝像頭的道路限速標誌檢測",
     "UEM": "統一參與模式 - MADS 的單按鈕參與選項",
     "WMI": "世界模型迭代 - 高級 E2E 模型架構",
-    "ZSS": "Zorro 轉向傳感器 - 適用於舊款 Toyota 的高分辨率光學轉向角傳感器"
+    "ZSS": "Zorro 轉向傳感器 - 適用於舊款 Toyota 的高分辨率光學轉向角傳感器",
+    "Autospeed": "v2026.003.000 引入的 openpilot 1.0 常开端到端纵向车速控制，取代实验模式与 DEC。"
   }
 }

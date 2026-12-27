@@ -164,7 +164,7 @@ export function buildSunnylinkExport(config: ConfigValues) {
                 branch: 'release-tizi',
                 hardware,
                 activeModel: drivingModel === 'Default' ? '' : drivingModel,
-                sunnypilotVersion: '2026.002.004',
+                sunnypilotVersion: '2026.003.000',
             },
             interface: {
                 devUI: String(config.DeveloperUIInfo) !== 'Off',
