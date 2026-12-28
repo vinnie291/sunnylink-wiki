@@ -17,16 +17,16 @@ export default function Header({ asPrimaryHeading = true }: HeaderProps) {
     const Title = asPrimaryHeading ? 'h1' : 'p';
 
     return (
-        <header className={`text-center pt-2 sm:pt-4 ${asPrimaryHeading ? 'mb-6' : 'mb-4'}`}>
-            <Title className={`font-bold tracking-tight animate-gradient-text ${asPrimaryHeading ? 'text-3xl sm:text-4xl md:text-5xl mb-3' : 'text-2xl sm:text-3xl md:text-4xl mb-3'}`}>
+        <header className="text-center pt-2 sm:pt-4 mb-8">
+            <Title className={`font-bold tracking-tight leading-tight pb-1 animate-gradient-text ${asPrimaryHeading ? 'text-3xl sm:text-4xl md:text-5xl mb-4' : 'text-2xl sm:text-3xl md:text-4xl mb-6'}`}>
                 {t('header.title')}
             </Title>
             {asPrimaryHeading && (
-                <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-5 leading-relaxed">
+                <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
                     <TranslatedText text="Car-, device-, and branch-aware reference for Sunnypilot settings, driving models, and hardware compatibility. Check what applies to your vehicle before changing settings." />
                 </p>
             )}
-            <div className={asPrimaryHeading ? 'mb-4' : 'mb-2.5'}>
+            <div className="mb-5">
                 <Navigation />
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-400">
