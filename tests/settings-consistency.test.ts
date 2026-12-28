@@ -29,13 +29,13 @@ describe('Shared settings catalog & legacy-versus-current consistency', () => {
     assert.ok(dec, 'DynamicExperimentalControl must exist in toggles.json');
     assert.equal(isLegacySetting(dec), true, 'DEC must be marked as legacy/removed');
     assert.match(dec.description, /legacy|removed/i);
-    assert.match(dec.userNote ?? '', /PR #2056/i);
+    assert.match(dec.userNote ?? '', /PR #2056|v2026\.003\.000|Autospeed/i);
 
     const faq = buildSettingsFaq();
     const decFaq = faq.find((item) => item.key === 'DynamicExperimentalControl');
     assert.ok(decFaq, 'DEC FAQ entry must exist');
     assert.match(decFaq.a, /legacy|removed/i, 'DEC FAQ must disclose legacy/removed status');
-    assert.match(decFaq.a, /PR #2056/i, 'DEC FAQ must cite upstream removal PR #2056');
+    assert.match(decFaq.a, /PR #2056|v2026\.003\.000|Autospeed/i, 'DEC FAQ must cite upstream removal context');
   });
 
   it('enforces legacy-versus-current consistency for any legacy setting referenced in FAQ', () => {

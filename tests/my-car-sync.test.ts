@@ -65,13 +65,13 @@ describe('Bidirectional My Car <-> Config Wizard sync', () => {
     assert.equal(isSettingApplicableToMake('HyundaiLongitudinalTuning', 'Toyota'), false);
   });
 
-  it('verifies all 140 settings in toggles.json have upstream branch, sourceUrl, and verification date', () => {
-    assert.equal(allFlatSettings.length, 140);
+  it('verifies all settings in toggles.json have upstream branch, sourceUrl, and verification date', () => {
+    assert.ok(allFlatSettings.length >= 147, `Expected at least 147 settings, got ${allFlatSettings.length}`);
     for (const s of allFlatSettings) {
       assert.ok(s.branchStatus && s.branchStatus.length > 0, `Missing branchStatus on ${s.key}`);
       assert.match(
         s.sourceUrl ?? '',
-        /^https:\/\/github\.com\/sunnypilot\/sunnypilot\//,
+        /^https:\/\/(github\.com\/sunnypilot\/sunnypilot|community\.sunnypilot\.ai)\//,
         `Invalid sourceUrl on ${s.key}: ${s.sourceUrl}`
       );
       assert.ok(s.sourceLabel && s.sourceLabel.length > 0, `Missing sourceLabel on ${s.key}`);

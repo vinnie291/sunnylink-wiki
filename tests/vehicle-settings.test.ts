@@ -76,7 +76,7 @@ test('wizard export targets current stable metadata and maps canonical toggle ke
     } as unknown as ConfigValues);
 
     assert.equal(exported.exportVersion, 1);
-    assert.equal(exported.config.metadata.sunnypilotVersion, '2026.002.004');
+    assert.equal(exported.config.metadata.sunnypilotVersion, '2026.003.000');
     assert.equal(exported.config.metadata.branch, 'release-tizi');
     assert.equal(exported.config.commaAI.mads, true);
     assert.equal(exported.config.commaAI.ldwEnabled, true);
